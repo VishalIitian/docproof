@@ -1,0 +1,115 @@
+{
+  "invoice_number": "INV/2026-27/0436",
+  "invoice_date": "2026-04-04",
+  "seller_name": "Kaveri Electricals",
+  "seller_gstin": "29QUCWB8435I1ZP",
+  "buyer_name": "Peacock Foods Pvt Ltd",
+  "buyer_gstin": "07QBSYZ2196Q1ZC",
+  "currency": "INR",
+  "line_items": [
+    {
+      "description": "Corrugated boxes, pack of 50",
+      "hsn_sac": "4819",
+      "quantity": 7,
+      "unit_price": 690.5,
+      "amount": 4833.5
+    },
+    {
+      "description": "Printer toner cartridge",
+      "hsn_sac": "8443",
+      "quantity": 10,
+      "unit_price": 2690,
+      "amount": 26900
+    }
+  ],
+  "subtotal": 31733.5,
+  "cgst": null,
+  "sgst": null,
+  "igst": 1586.67,
+  "total": 33320.0,
+  "_meta": {
+    "variant": "digital",
+    "template": "classic",
+    "special": null
+  },
+  "_boxes": {
+    "seller_name": [
+      0.0672,
+      0.0464,
+      0.2913,
+      0.0664
+    ],
+    "seller_gstin": [
+      0.1218,
+      0.0863,
+      0.2621,
+      0.0976
+    ],
+    "invoice_number": [
+      0.8096,
+      0.0792,
+      0.9323,
+      0.0904
+    ],
+    "invoice_date": [
+      0.8483,
+      0.0947,
+      0.9323,
+      0.1059
+    ],
+    "buyer_name": [
+      0.0672,
+      0.146,
+      0.2399,
+      0.1584
+    ],
+    "buyer_gstin": [
+      0.1218,
+      0.1754,
+      0.2638,
+      0.1867
+    ],
+    "line_items[0].description": [
+      0.1008,
+      0.2289,
+      0.2991,
+      0.2401
+    ],
+    "line_items[0].amount": [
+      0.8735,
+      0.2289,
+      0.9323,
+      0.2401
+    ],
+    "line_items[1].description": [
+      0.1008,
+      0.2503,
+      0.247,
+      0.2615
+    ],
+    "line_items[1].amount": [
+      0.8651,
+      0.2503,
+      0.9323,
+      0.2615
+    ],
+    "subtotal": [
+      0.8651,
+      0.2693,
+      0.9323,
+      0.2805
+    ],
+    "igst": [
+      0.8735,
+      0.2883,
+      0.9323,
+      0.2995
+    ],
+    "total": [
+      0.8132,
+      0.3315,
+      0.9323,
+      0.3452
+    ]
+  }
+}

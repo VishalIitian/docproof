@@ -1,0 +1,153 @@
+{
+  "invoice_number": "INV/2026-27/0700",
+  "invoice_date": "2026-07-03",
+  "seller_name": "Kaveri Electricals",
+  "seller_gstin": "29CDRAV1215T1ZA",
+  "buyer_name": "Example Retail Pvt Ltd",
+  "buyer_gstin": "27OYRNQ6087V1ZH",
+  "currency": "INR",
+  "line_items": [
+    {
+      "description": "A4 copier paper, 500 sheets",
+      "hsn_sac": "4802",
+      "quantity": 12,
+      "unit_price": 260,
+      "amount": 3120
+    },
+    {
+      "description": "Ergonomic office chair",
+      "hsn_sac": "9401",
+      "quantity": 8,
+      "unit_price": 4865,
+      "amount": 38920
+    },
+    {
+      "description": "Printer toner cartridge",
+      "hsn_sac": "8443",
+      "quantity": 7,
+      "unit_price": 2790,
+      "amount": 19530
+    },
+    {
+      "description": "Laptop repair service",
+      "hsn_sac": "998713",
+      "quantity": 1,
+      "unit_price": 3960.5,
+      "amount": 3960.5
+    }
+  ],
+  "subtotal": 65530.5,
+  "cgst": null,
+  "sgst": null,
+  "igst": 7863.66,
+  "total": 73394.16,
+  "_meta": {
+    "variant": "digital",
+    "template": "modern",
+    "special": null
+  },
+  "_boxes": {
+    "seller_name": [
+      0.0672,
+      0.1034,
+      0.2213,
+      0.1172
+    ],
+    "seller_gstin": [
+      0.1302,
+      0.135,
+      0.2705,
+      0.1463
+    ],
+    "buyer_name": [
+      0.5376,
+      0.1034,
+      0.7368,
+      0.1172
+    ],
+    "buyer_gstin": [
+      0.6006,
+      0.135,
+      0.7451,
+      0.1463
+    ],
+    "invoice_number": [
+      0.0672,
+      0.1864,
+      0.2035,
+      0.1988
+    ],
+    "invoice_date": [
+      0.336,
+      0.1864,
+      0.42,
+      0.1988
+    ],
+    "line_items[0].description": [
+      0.0672,
+      0.2526,
+      0.2563,
+      0.2639
+    ],
+    "line_items[0].amount": [
+      0.8735,
+      0.2526,
+      0.9323,
+      0.2639
+    ],
+    "line_items[1].description": [
+      0.0672,
+      0.274,
+      0.2168,
+      0.2852
+    ],
+    "line_items[1].amount": [
+      0.8651,
+      0.274,
+      0.9323,
+      0.2852
+    ],
+    "line_items[2].description": [
+      0.0672,
+      0.2954,
+      0.2134,
+      0.3066
+    ],
+    "line_items[2].amount": [
+      0.8651,
+      0.2954,
+      0.9323,
+      0.3066
+    ],
+    "line_items[3].description": [
+      0.0672,
+      0.3168,
+      0.2084,
+      0.328
+    ],
+    "line_items[3].amount": [
+      0.8735,
+      0.3168,
+      0.9323,
+      0.328
+    ],
+    "subtotal": [
+      0.8651,
+      0.3358,
+      0.9323,
+      0.347
+    ],
+    "igst": [
+      0.8735,
+      0.3548,
+      0.9323,
+      0.366
+    ],
+    "total": [
+      0.8132,
+      0.3814,
+      0.9323,
+      0.3951
+    ]
+  }
+}

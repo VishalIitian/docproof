@@ -1,0 +1,153 @@
+{
+  "invoice_number": "INV/2026-27/0044",
+  "invoice_date": "2026-11-21",
+  "seller_name": "Saffron Textiles",
+  "seller_gstin": "24BPJVV8089M1ZH",
+  "buyer_name": "Sunrise Hospitals LLP",
+  "buyer_gstin": "29CFCAW8686J1Z7",
+  "currency": "INR",
+  "line_items": [
+    {
+      "description": "Whiteboard markers (box)",
+      "hsn_sac": "9608",
+      "quantity": 1,
+      "unit_price": 155,
+      "amount": 155
+    },
+    {
+      "description": "Laptop repair service",
+      "hsn_sac": "998713",
+      "quantity": 1,
+      "unit_price": 3365,
+      "amount": 3365
+    },
+    {
+      "description": "LED panel light 18W",
+      "hsn_sac": "9405",
+      "quantity": 6,
+      "unit_price": 890.5,
+      "amount": 5343.0
+    },
+    {
+      "description": "Annual software support",
+      "hsn_sac": "998314",
+      "quantity": 1,
+      "unit_price": 12515,
+      "amount": 12515
+    }
+  ],
+  "subtotal": 21378.0,
+  "cgst": null,
+  "sgst": null,
+  "igst": 1068.9,
+  "total": 22546.9,
+  "_meta": {
+    "variant": "digital",
+    "template": "classic",
+    "special": "tampered"
+  },
+  "_boxes": {
+    "seller_name": [
+      0.0672,
+      0.0464,
+      0.2688,
+      0.0664
+    ],
+    "seller_gstin": [
+      0.1218,
+      0.0863,
+      0.2613,
+      0.0976
+    ],
+    "invoice_number": [
+      0.8096,
+      0.0792,
+      0.9323,
+      0.0904
+    ],
+    "invoice_date": [
+      0.8567,
+      0.0947,
+      0.9323,
+      0.1059
+    ],
+    "buyer_name": [
+      0.0672,
+      0.146,
+      0.2324,
+      0.1584
+    ],
+    "buyer_gstin": [
+      0.1218,
+      0.1754,
+      0.2613,
+      0.1867
+    ],
+    "line_items[0].description": [
+      0.1008,
+      0.2289,
+      0.2755,
+      0.2401
+    ],
+    "line_items[0].amount": [
+      0.8861,
+      0.2289,
+      0.9323,
+      0.2401
+    ],
+    "line_items[1].description": [
+      0.1008,
+      0.2503,
+      0.242,
+      0.2615
+    ],
+    "line_items[1].amount": [
+      0.8735,
+      0.2503,
+      0.9323,
+      0.2615
+    ],
+    "line_items[2].description": [
+      0.1008,
+      0.2716,
+      0.2386,
+      0.2829
+    ],
+    "line_items[2].amount": [
+      0.8735,
+      0.2716,
+      0.9323,
+      0.2829
+    ],
+    "line_items[3].description": [
+      0.1008,
+      0.293,
+      0.2638,
+      0.3042
+    ],
+    "line_items[3].amount": [
+      0.8651,
+      0.293,
+      0.9323,
+      0.3042
+    ],
+    "subtotal": [
+      0.8651,
+      0.312,
+      0.9323,
+      0.3232
+    ],
+    "igst": [
+      0.8735,
+      0.331,
+      0.9323,
+      0.3423
+    ],
+    "total": [
+      0.8163,
+      0.3553,
+      0.9323,
+      0.369
+    ]
+  }
+}

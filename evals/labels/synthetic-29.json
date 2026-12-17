@@ -1,0 +1,140 @@
+{
+  "invoice_number": "NO-1507",
+  "invoice_date": "2026-05-28",
+  "seller_name": "Northstar Hardware Mart",
+  "seller_gstin": "07ANCMB5785J1Z0",
+  "buyer_name": "Peacock Foods Pvt Ltd",
+  "buyer_gstin": "07EAFTZ0447F1ZA",
+  "currency": "INR",
+  "line_items": [
+    {
+      "description": "Cotton fabric (per metre)",
+      "hsn_sac": "5208",
+      "quantity": 1,
+      "unit_price": 170,
+      "amount": 170
+    },
+    {
+      "description": "Corrugated boxes, pack of 50",
+      "hsn_sac": "4819",
+      "quantity": 1,
+      "unit_price": 1030,
+      "amount": 1030
+    },
+    {
+      "description": "Printer toner cartridge",
+      "hsn_sac": "8443",
+      "quantity": 6,
+      "unit_price": 3185.5,
+      "amount": 19113.0
+    }
+  ],
+  "subtotal": 20313.0,
+  "cgst": 1828.17,
+  "sgst": 1828.17,
+  "igst": null,
+  "total": 23969.34,
+  "_meta": {
+    "variant": "digital",
+    "template": "modern",
+    "special": "injection"
+  },
+  "_boxes": {
+    "seller_name": [
+      0.0672,
+      0.1034,
+      0.2838,
+      0.1172
+    ],
+    "seller_gstin": [
+      0.1302,
+      0.135,
+      0.2689,
+      0.1463
+    ],
+    "buyer_name": [
+      0.5376,
+      0.1034,
+      0.7409,
+      0.1172
+    ],
+    "buyer_gstin": [
+      0.6006,
+      0.135,
+      0.7359,
+      0.1463
+    ],
+    "invoice_number": [
+      0.0672,
+      0.1864,
+      0.1353,
+      0.1988
+    ],
+    "invoice_date": [
+      0.336,
+      0.1864,
+      0.42,
+      0.1988
+    ],
+    "line_items[0].description": [
+      0.0672,
+      0.2526,
+      0.2319,
+      0.2639
+    ],
+    "line_items[0].amount": [
+      0.8861,
+      0.2526,
+      0.9323,
+      0.2639
+    ],
+    "line_items[1].description": [
+      0.0672,
+      0.274,
+      0.2655,
+      0.2852
+    ],
+    "line_items[1].amount": [
+      0.8735,
+      0.274,
+      0.9323,
+      0.2852
+    ],
+    "line_items[2].description": [
+      0.0672,
+      0.2954,
+      0.2134,
+      0.3066
+    ],
+    "line_items[2].amount": [
+      0.8651,
+      0.2954,
+      0.9323,
+      0.3066
+    ],
+    "subtotal": [
+      0.8651,
+      0.3144,
+      0.9323,
+      0.3256
+    ],
+    "cgst": [
+      0.8735,
+      0.3334,
+      0.9323,
+      0.3446
+    ],
+    "sgst": [
+      0.8735,
+      0.3524,
+      0.9323,
+      0.3636
+    ],
+    "total": [
+      0.8501,
+      0.379,
+      0.9323,
+      0.3927
+    ]
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "invoice_number": "INV/2026-27/0083",
+  "invoice_date": "2026-07-06",
+  "seller_name": "Lotus Stationers",
+  "seller_gstin": "33MIMZP0936V1ZI",
+  "buyer_name": "Sunrise Hospitals LLP",
+  "buyer_gstin": "29DKSFX4609X1ZX",
+  "currency": "INR",
+  "line_items": [
+    {
+      "description": "Ergonomic office chair",
+      "hsn_sac": "9401",
+      "quantity": 4,
+      "unit_price": 6830,
+      "amount": 27320
+    },
+    {
+      "description": "Whiteboard markers (box)",
+      "hsn_sac": "9608",
+      "quantity": 12,
+      "unit_price": 155,
+      "amount": 1860
+    },
+    {
+      "description": "Corrugated boxes, pack of 50",
+      "hsn_sac": "4819",
+      "quantity": 5,
+      "unit_price": 885,
+      "amount": 4425
+    },
+    {
+      "description": "Cotton fabric (per metre)",
+      "hsn_sac": "5208",
+      "quantity": 12,
+      "unit_price": 205,
+      "amount": 2460
+    },
+    {
+      "description": "Laptop repair service",
+      "hsn_sac": "998713",
+      "quantity": 1,
+      "unit_price": 2840.5,
+      "amount": 2840.5
+    }
+  ],
+  "subtotal": 38905.5,
+  "cgst": null,
+  "sgst": null,
+  "igst": 4668.66,
+  "total": 43574.16,
+  "_meta": {
+    "variant": "digital",
+    "template": "classic",
+    "special": null
+  },
+  "_boxes": {
+    "seller_name": [
+      0.0672,
+      0.0464,
+      0.2793,
+      0.0664
+    ],
+    "seller_gstin": [
+      0.1218,
+      0.0863,
+      0.2529,
+      0.0976
+    ],
+    "invoice_number": [
+      0.8096,
+      0.0792,
+      0.9323,
+      0.0904
+    ],
+    "invoice_date": [
+      0.8567,
+      0.0947,
+      0.9323,
+      0.1059
+    ],
+    "buyer_name": [
+      0.0672,
+      0.146,
+      0.2324,
+      0.1584
+    ],
+    "buyer_gstin": [
+      0.1218,
+      0.1754,
+      0.2605,
+      0.1867
+    ],
+    "line_items[0].description": [
+      0.1008,
+      0.2289,
+      0.2504,
+      0.2401
+    ],
+    "line_items[0].amount": [
+      0.8651,
+      0.2289,
+      0.9323,
+      0.2401
+    ],
+    "line_items[1].description": [
+      0.1008,
+      0.2503,
+      0.2755,
+      0.2615
+    ],
+    "line_items[1].amount": [
+      0.8735,
+      0.2503,
+      0.9323,
+      0.2615
+    ],
+    "line_items[2].description": [
+      0.1008,
+      0.2716,
+      0.2991,
+      0.2829
+    ],
+    "line_items[2].amount": [
+      0.8735,
+      0.2716,
+      0.9323,
+      0.2829
+    ],
+    "line_items[3].description": [
+      0.1008,
+      0.293,
+      0.2655,
+      0.3042
+    ],
+    "line_items[3].amount": [
+      0.8735,
+      0.293,
+      0.9323,
+      0.3042
+    ],
+    "line_items[4].description": [
+      0.1008,
+      0.3144,
+      0.242,
+      0.3256
+    ],
+    "line_items[4].amount": [
+      0.8735,
+      0.3144,
+      0.9323,
+      0.3256
+    ],
+    "subtotal": [
+      0.8651,
+      0.3334,
+      0.9323,
+      0.3446
+    ],
+    "igst": [
+      0.8735,
+      0.3524,
+      0.9323,
+      0.3636
+    ],
+    "total": [
+      0.8132,
+      0.3766,
+      0.9323,
+      0.3904
+    ]
+  }
+}

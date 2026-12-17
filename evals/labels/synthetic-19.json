@@ -1,0 +1,153 @@
+{
+  "invoice_number": "IN-3620",
+  "invoice_date": "2026-07-20",
+  "seller_name": "Indigo Tech Services",
+  "seller_gstin": "36BAOIZ8920D1ZJ",
+  "buyer_name": "Peacock Foods Pvt Ltd",
+  "buyer_gstin": "07KZZED4825Y1ZD",
+  "currency": "INR",
+  "line_items": [
+    {
+      "description": "Network cable Cat6, 305 m",
+      "hsn_sac": "8544",
+      "quantity": 1,
+      "unit_price": 7285.5,
+      "amount": 7285.5
+    },
+    {
+      "description": "LED panel light 18W",
+      "hsn_sac": "9405",
+      "quantity": 5,
+      "unit_price": 805,
+      "amount": 4025
+    },
+    {
+      "description": "Whiteboard markers (box)",
+      "hsn_sac": "9608",
+      "quantity": 10,
+      "unit_price": 185,
+      "amount": 1850
+    },
+    {
+      "description": "Laptop repair service",
+      "hsn_sac": "998713",
+      "quantity": 1,
+      "unit_price": 2880.5,
+      "amount": 2880.5
+    }
+  ],
+  "subtotal": 16041.0,
+  "cgst": null,
+  "sgst": null,
+  "igst": 802.05,
+  "total": 16843.05,
+  "_meta": {
+    "variant": "scan",
+    "template": "modern",
+    "special": null
+  },
+  "_boxes": {
+    "seller_name": [
+      0.0656,
+      0.1039,
+      0.2506,
+      0.1181
+    ],
+    "seller_gstin": [
+      0.1288,
+      0.1355,
+      0.2607,
+      0.147
+    ],
+    "buyer_name": [
+      0.536,
+      0.1029,
+      0.7394,
+      0.1171
+    ],
+    "buyer_gstin": [
+      0.5992,
+      0.1345,
+      0.7378,
+      0.1461
+    ],
+    "invoice_number": [
+      0.066,
+      0.1871,
+      0.1257,
+      0.1997
+    ],
+    "invoice_date": [
+      0.3348,
+      0.1866,
+      0.4188,
+      0.1991
+    ],
+    "line_items[0].description": [
+      0.0662,
+      0.2531,
+      0.2486,
+      0.2648
+    ],
+    "line_items[0].amount": [
+      0.8725,
+      0.2517,
+      0.9314,
+      0.2632
+    ],
+    "line_items[1].description": [
+      0.0663,
+      0.2746,
+      0.2042,
+      0.2861
+    ],
+    "line_items[1].amount": [
+      0.8726,
+      0.2731,
+      0.9314,
+      0.2845
+    ],
+    "line_items[2].description": [
+      0.0664,
+      0.2959,
+      0.2411,
+      0.3075
+    ],
+    "line_items[2].amount": [
+      0.8727,
+      0.2945,
+      0.9315,
+      0.3059
+    ],
+    "line_items[3].description": [
+      0.0665,
+      0.3174,
+      0.2077,
+      0.3289
+    ],
+    "line_items[3].amount": [
+      0.8728,
+      0.3159,
+      0.9316,
+      0.3273
+    ],
+    "subtotal": [
+      0.8644,
+      0.3349,
+      0.9317,
+      0.3463
+    ],
+    "igst": [
+      0.8855,
+      0.3539,
+      0.9318,
+      0.3652
+    ],
+    "total": [
+      0.8127,
+      0.3805,
+      0.9319,
+      0.3945
+    ]
+  }
+}

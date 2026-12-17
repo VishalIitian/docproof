@@ -1,0 +1,191 @@
+{
+  "invoice_number": "BL-2889",
+  "invoice_date": "2026-08-31",
+  "seller_name": "Bluefin Office Supplies",
+  "seller_gstin": "29ZMMCC3281A1ZD",
+  "buyer_name": "Harbor Logistics",
+  "buyer_gstin": "33FYJRX7260I1ZN",
+  "currency": "INR",
+  "line_items": [
+    {
+      "description": "Corrugated boxes, pack of 50",
+      "hsn_sac": "4819",
+      "quantity": 3,
+      "unit_price": 665.5,
+      "amount": 1996.5
+    },
+    {
+      "description": "A4 copier paper, 500 sheets",
+      "hsn_sac": "4802",
+      "quantity": 1,
+      "unit_price": 250.5,
+      "amount": 250.5
+    },
+    {
+      "description": "Ergonomic office chair",
+      "hsn_sac": "9401",
+      "quantity": 3,
+      "unit_price": 6915,
+      "amount": 20745
+    },
+    {
+      "description": "Annual software support",
+      "hsn_sac": "998314",
+      "quantity": 1,
+      "unit_price": 23045,
+      "amount": 23045
+    },
+    {
+      "description": "Laptop repair service",
+      "hsn_sac": "998713",
+      "quantity": 1,
+      "unit_price": 4125.5,
+      "amount": 4125.5
+    },
+    {
+      "description": "Network cable Cat6, 305 m",
+      "hsn_sac": "8544",
+      "quantity": 7,
+      "unit_price": 5585,
+      "amount": 39095
+    }
+  ],
+  "subtotal": 89257.5,
+  "cgst": null,
+  "sgst": null,
+  "igst": 10710.9,
+  "total": 99968.4,
+  "_meta": {
+    "variant": "scan",
+    "template": "classic",
+    "special": null
+  },
+  "_boxes": {
+    "seller_name": [
+      0.0663,
+      0.0465,
+      0.3606,
+      0.0668
+    ],
+    "seller_gstin": [
+      0.121,
+      0.0865,
+      0.2663,
+      0.098
+    ],
+    "invoice_number": [
+      0.8744,
+      0.0788,
+      0.9315,
+      0.09
+    ],
+    "invoice_date": [
+      0.8256,
+      0.0943,
+      0.9315,
+      0.1056
+    ],
+    "buyer_name": [
+      0.0665,
+      0.1463,
+      0.1879,
+      0.1588
+    ],
+    "buyer_gstin": [
+      0.1212,
+      0.1756,
+      0.2523,
+      0.1871
+    ],
+    "line_items[0].description": [
+      0.1003,
+      0.2291,
+      0.2986,
+      0.2405
+    ],
+    "line_items[0].amount": [
+      0.873,
+      0.2285,
+      0.9318,
+      0.2397
+    ],
+    "line_items[1].description": [
+      0.1003,
+      0.2505,
+      0.2894,
+      0.2619
+    ],
+    "line_items[1].amount": [
+      0.8856,
+      0.2499,
+      0.9318,
+      0.2611
+    ],
+    "line_items[2].description": [
+      0.1004,
+      0.2718,
+      0.25,
+      0.2833
+    ],
+    "line_items[2].amount": [
+      0.8647,
+      0.2712,
+      0.9319,
+      0.2825
+    ],
+    "line_items[3].description": [
+      0.1004,
+      0.2932,
+      0.2634,
+      0.3046
+    ],
+    "line_items[3].amount": [
+      0.8647,
+      0.2926,
+      0.9319,
+      0.3038
+    ],
+    "line_items[4].description": [
+      0.1004,
+      0.3146,
+      0.2417,
+      0.326
+    ],
+    "line_items[4].amount": [
+      0.8731,
+      0.314,
+      0.932,
+      0.3252
+    ],
+    "line_items[5].description": [
+      0.1005,
+      0.336,
+      0.2828,
+      0.3474
+    ],
+    "line_items[5].amount": [
+      0.8648,
+      0.3354,
+      0.932,
+      0.3466
+    ],
+    "subtotal": [
+      0.8648,
+      0.3544,
+      0.932,
+      0.3656
+    ],
+    "igst": [
+      0.8649,
+      0.3734,
+      0.9321,
+      0.3846
+    ],
+    "total": [
+      0.813,
+      0.3976,
+      0.9321,
+      0.4114
+    ]
+  }
+}

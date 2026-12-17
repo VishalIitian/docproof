@@ -1,0 +1,191 @@
+{
+  "invoice_number": "INV/2026-27/0386",
+  "invoice_date": "2026-02-23",
+  "seller_name": "Kaveri Electricals",
+  "seller_gstin": "29QQRMA7755V1Z8",
+  "buyer_name": "Peacock Foods Pvt Ltd",
+  "buyer_gstin": "07NTMVV2726O1Z6",
+  "currency": "INR",
+  "line_items": [
+    {
+      "description": "Whiteboard markers (box)",
+      "hsn_sac": "9608",
+      "quantity": 11,
+      "unit_price": 215.5,
+      "amount": 2370.5
+    },
+    {
+      "description": "LED panel light 18W",
+      "hsn_sac": "9405",
+      "quantity": 9,
+      "unit_price": 425.5,
+      "amount": 3829.5
+    },
+    {
+      "description": "A4 copier paper, 500 sheets",
+      "hsn_sac": "4802",
+      "quantity": 9,
+      "unit_price": 285,
+      "amount": 2565
+    },
+    {
+      "description": "Corrugated boxes, pack of 50",
+      "hsn_sac": "4819",
+      "quantity": 11,
+      "unit_price": 950.5,
+      "amount": 10455.5
+    },
+    {
+      "description": "Cotton fabric (per metre)",
+      "hsn_sac": "5208",
+      "quantity": 11,
+      "unit_price": 255.5,
+      "amount": 2810.5
+    },
+    {
+      "description": "Printer toner cartridge",
+      "hsn_sac": "8443",
+      "quantity": 4,
+      "unit_price": 1955,
+      "amount": 7820
+    }
+  ],
+  "subtotal": 29851.0,
+  "cgst": null,
+  "sgst": null,
+  "igst": 1492.55,
+  "total": 31343.55,
+  "_meta": {
+    "variant": "scan",
+    "template": "modern",
+    "special": null
+  },
+  "_boxes": {
+    "seller_name": [
+      0.0576,
+      0.1068,
+      0.212,
+      0.1225
+    ],
+    "seller_gstin": [
+      0.1214,
+      0.1378,
+      0.2653,
+      0.1508
+    ],
+    "buyer_name": [
+      0.528,
+      0.1005,
+      0.7316,
+      0.1168
+    ],
+    "buyer_gstin": [
+      0.5917,
+      0.1321,
+      0.7331,
+      0.1451
+    ],
+    "invoice_number": [
+      0.0596,
+      0.1901,
+      0.1962,
+      0.2041
+    ],
+    "invoice_date": [
+      0.3284,
+      0.1874,
+      0.4127,
+      0.2008
+    ],
+    "line_items[0].description": [
+      0.0612,
+      0.2558,
+      0.2362,
+      0.2692
+    ],
+    "line_items[0].amount": [
+      0.8674,
+      0.2474,
+      0.9265,
+      0.2594
+    ],
+    "line_items[1].description": [
+      0.0618,
+      0.2776,
+      0.1998,
+      0.2905
+    ],
+    "line_items[1].amount": [
+      0.8679,
+      0.2688,
+      0.927,
+      0.2807
+    ],
+    "line_items[2].description": [
+      0.0623,
+      0.2984,
+      0.2516,
+      0.3119
+    ],
+    "line_items[2].amount": [
+      0.8685,
+      0.2902,
+      0.9275,
+      0.3021
+    ],
+    "line_items[3].description": [
+      0.0628,
+      0.3197,
+      0.2614,
+      0.3333
+    ],
+    "line_items[3].amount": [
+      0.8606,
+      0.3116,
+      0.9281,
+      0.3236
+    ],
+    "line_items[4].description": [
+      0.0633,
+      0.3415,
+      0.2283,
+      0.3547
+    ],
+    "line_items[4].amount": [
+      0.8695,
+      0.333,
+      0.9286,
+      0.3449
+    ],
+    "line_items[5].description": [
+      0.0638,
+      0.363,
+      0.2103,
+      0.3761
+    ],
+    "line_items[5].amount": [
+      0.87,
+      0.3543,
+      0.9291,
+      0.3663
+    ],
+    "subtotal": [
+      0.8621,
+      0.3733,
+      0.9296,
+      0.3854
+    ],
+    "igst": [
+      0.871,
+      0.3923,
+      0.93,
+      0.4043
+    ],
+    "total": [
+      0.8144,
+      0.419,
+      0.9307,
+      0.4341
+    ]
+  }
+}

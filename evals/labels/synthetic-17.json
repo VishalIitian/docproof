@@ -1,0 +1,191 @@
+{
+  "invoice_number": "INV/2026-27/0945",
+  "invoice_date": "2026-03-16",
+  "seller_name": "Indigo Tech Services",
+  "seller_gstin": "36APKSE4731C1Z3",
+  "buyer_name": "Peacock Foods Pvt Ltd",
+  "buyer_gstin": "07YIEYT0633K1ZZ",
+  "currency": "INR",
+  "line_items": [
+    {
+      "description": "Corrugated boxes, pack of 50",
+      "hsn_sac": "4819",
+      "quantity": 2,
+      "unit_price": 725,
+      "amount": 1450
+    },
+    {
+      "description": "Ergonomic office chair",
+      "hsn_sac": "9401",
+      "quantity": 5,
+      "unit_price": 7945,
+      "amount": 39725
+    },
+    {
+      "description": "A4 copier paper, 500 sheets",
+      "hsn_sac": "4802",
+      "quantity": 4,
+      "unit_price": 275,
+      "amount": 1100
+    },
+    {
+      "description": "Whiteboard markers (box)",
+      "hsn_sac": "9608",
+      "quantity": 5,
+      "unit_price": 165.5,
+      "amount": 827.5
+    },
+    {
+      "description": "LED panel light 18W",
+      "hsn_sac": "9405",
+      "quantity": 8,
+      "unit_price": 685,
+      "amount": 5480
+    },
+    {
+      "description": "Printer toner cartridge",
+      "hsn_sac": "8443",
+      "quantity": 8,
+      "unit_price": 2550.5,
+      "amount": 20404.0
+    }
+  ],
+  "subtotal": 68986.5,
+  "cgst": null,
+  "sgst": null,
+  "igst": 3449.32,
+  "total": 72435.82,
+  "_meta": {
+    "variant": "photo",
+    "template": "classic",
+    "special": null
+  },
+  "_boxes": {
+    "seller_name": [
+      0.088,
+      0.0364,
+      0.3577,
+      0.0628
+    ],
+    "seller_gstin": [
+      0.1411,
+      0.0776,
+      0.2793,
+      0.0921
+    ],
+    "invoice_number": [
+      0.8288,
+      0.0868,
+      0.952,
+      0.1009
+    ],
+    "invoice_date": [
+      0.8752,
+      0.1034,
+      0.9513,
+      0.1164
+    ],
+    "buyer_name": [
+      0.0836,
+      0.1359,
+      0.2568,
+      0.1524
+    ],
+    "buyer_gstin": [
+      0.1369,
+      0.1666,
+      0.2684,
+      0.181
+    ],
+    "line_items[0].description": [
+      0.1133,
+      0.2196,
+      0.3121,
+      0.2355
+    ],
+    "line_items[0].amount": [
+      0.8856,
+      0.2379,
+      0.9449,
+      0.2505
+    ],
+    "line_items[1].description": [
+      0.1123,
+      0.241,
+      0.2624,
+      0.2557
+    ],
+    "line_items[1].amount": [
+      0.8762,
+      0.2591,
+      0.9439,
+      0.2719
+    ],
+    "line_items[2].description": [
+      0.1113,
+      0.2623,
+      0.3008,
+      0.278
+    ],
+    "line_items[2].amount": [
+      0.8836,
+      0.2806,
+      0.9429,
+      0.2933
+    ],
+    "line_items[3].description": [
+      0.1103,
+      0.2837,
+      0.2854,
+      0.299
+    ],
+    "line_items[3].amount": [
+      0.8952,
+      0.3023,
+      0.9419,
+      0.3145
+    ],
+    "line_items[4].description": [
+      0.1093,
+      0.305,
+      0.2475,
+      0.3195
+    ],
+    "line_items[4].amount": [
+      0.8816,
+      0.3234,
+      0.9409,
+      0.3359
+    ],
+    "line_items[5].description": [
+      0.1083,
+      0.3264,
+      0.2549,
+      0.3411
+    ],
+    "line_items[5].amount": [
+      0.8721,
+      0.3445,
+      0.9398,
+      0.3573
+    ],
+    "subtotal": [
+      0.8712,
+      0.3635,
+      0.9389,
+      0.3763
+    ],
+    "igst": [
+      0.8787,
+      0.3827,
+      0.938,
+      0.3953
+    ],
+    "total": [
+      0.8203,
+      0.4055,
+      0.9369,
+      0.422
+    ]
+  }
+}

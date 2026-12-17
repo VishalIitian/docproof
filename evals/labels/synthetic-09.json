@@ -1,0 +1,96 @@
+{
+  "invoice_number": "SA-8778",
+  "invoice_date": "2026-04-08",
+  "seller_name": "Saffron Textiles",
+  "seller_gstin": "24CVLMV3569K1ZX",
+  "buyer_name": "Peacock Foods Pvt Ltd",
+  "buyer_gstin": "07FWSDZ9806I1Z0",
+  "currency": "INR",
+  "line_items": [
+    {
+      "description": "Printer toner cartridge",
+      "hsn_sac": "8443",
+      "quantity": 1,
+      "unit_price": 1830.5,
+      "amount": 1830.5
+    }
+  ],
+  "subtotal": 1830.5,
+  "cgst": null,
+  "sgst": null,
+  "igst": 329.49,
+  "total": 2159.99,
+  "_meta": {
+    "variant": "photo",
+    "template": "classic",
+    "special": null
+  },
+  "_boxes": {
+    "seller_name": [
+      0.0363,
+      0.0549,
+      0.2391,
+      0.0819
+    ],
+    "seller_gstin": [
+      0.0936,
+      0.095,
+      0.2345,
+      0.1112
+    ],
+    "invoice_number": [
+      0.8439,
+      0.0647,
+      0.9034,
+      0.078
+    ],
+    "invoice_date": [
+      0.8282,
+      0.0802,
+      0.9045,
+      0.094
+    ],
+    "buyer_name": [
+      0.0432,
+      0.1554,
+      0.2166,
+      0.1738
+    ],
+    "buyer_gstin": [
+      0.0998,
+      0.1842,
+      0.2348,
+      0.2002
+    ],
+    "line_items[0].description": [
+      0.0825,
+      0.238,
+      0.2293,
+      0.2542
+    ],
+    "line_items[0].amount": [
+      0.8543,
+      0.2143,
+      0.9138,
+      0.2275
+    ],
+    "subtotal": [
+      0.8556,
+      0.2332,
+      0.9151,
+      0.2465
+    ],
+    "igst": [
+      0.8695,
+      0.2522,
+      0.9164,
+      0.265
+    ],
+    "total": [
+      0.8116,
+      0.2764,
+      0.9183,
+      0.2937
+    ]
+  }
+}

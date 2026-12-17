@@ -90,9 +90,18 @@ class CheckResult(BaseModel):
 
 class Usage(BaseModel):
     model: str = ""
+    calls: int = 0
     input_tokens: int = 0
     output_tokens: int = 0
+    cost_usd: float | None = None  # reported by FastRouter; None when the provider doesn't say
     seconds: float = 0.0
+
+    def __add__(self, other: Usage) -> Usage:
+        costs = [c for c in (self.cost_usd, other.cost_usd) if c is not None]
+        return Usage(model=self.model or other.model, calls=self.calls + other.calls,
+                     input_tokens=self.input_tokens + other.input_tokens,
+                     output_tokens=self.output_tokens + other.output_tokens,
+                     cost_usd=sum(costs) if costs else None, seconds=self.seconds + other.seconds)
 
 
 class ExtractionResult(BaseModel):
@@ -100,6 +109,11 @@ class ExtractionResult(BaseModel):
     citations: dict[str, Citation] = Field(default_factory=dict)
     checks: list[CheckResult] = Field(default_factory=list)
     confidence: dict[str, Confidence] = Field(default_factory=dict)
+    needs_review: bool = False
+    review_reasons: list[str] = Field(default_factory=list)
+    injection_flags: list[str] = Field(default_factory=list)  # text on the page that tried to instruct the model
+    pages: int = 0
+    document_id: str | None = None  # set once the result is stored
     usage: Usage = Field(default_factory=Usage)
     warnings: list[str] = Field(default_factory=list)
 

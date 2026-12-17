@@ -1,11 +1,8 @@
-"""The spec for milestone 4. Delete the xfail marker below once checks.py is written."""
+"""Arithmetic and GST checks, and the confidence tiers built on them."""
 
-import pytest
 
 from invoicelens.checks import run_all, score_confidence
 from invoicelens.models import BBox, Citation, Invoice, LineItem
-
-pytestmark = pytest.mark.xfail(raises=NotImplementedError, reason="milestone 4: checks not built yet")
 
 
 def good_invoice(**changes):

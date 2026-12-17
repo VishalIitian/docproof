@@ -4,4 +4,4 @@ from .models import ExtractionResult, Invoice, LineItem
 from .pipeline import extract
 
 __all__ = ["extract", "ExtractionResult", "Invoice", "LineItem"]
-__version__ = "0.0.1"
+__version__ = "0.1.0"

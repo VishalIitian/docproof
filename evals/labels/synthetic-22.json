@@ -1,0 +1,140 @@
+{
+  "invoice_number": "829/11/26",
+  "invoice_date": "2026-11-22",
+  "seller_name": "Kaveri Electricals",
+  "seller_gstin": "29RXQWQ6145B1Z9",
+  "buyer_name": "Sunrise Hospitals LLP",
+  "buyer_gstin": "29KNJDG7805Y1Z8",
+  "currency": "INR",
+  "line_items": [
+    {
+      "description": "Printer toner cartridge",
+      "hsn_sac": "8443",
+      "quantity": 2,
+      "unit_price": 1995,
+      "amount": 3990
+    },
+    {
+      "description": "LED panel light 18W",
+      "hsn_sac": "9405",
+      "quantity": 4,
+      "unit_price": 515,
+      "amount": 2060
+    },
+    {
+      "description": "Annual software support",
+      "hsn_sac": "998314",
+      "quantity": 1,
+      "unit_price": 29560,
+      "amount": 29560
+    }
+  ],
+  "subtotal": 35610,
+  "cgst": 2136.6,
+  "sgst": 2136.6,
+  "igst": null,
+  "total": 39883.0,
+  "_meta": {
+    "variant": "digital",
+    "template": "modern",
+    "special": null
+  },
+  "_boxes": {
+    "seller_name": [
+      0.0672,
+      0.1034,
+      0.2213,
+      0.1172
+    ],
+    "seller_gstin": [
+      0.1302,
+      0.135,
+      0.2756,
+      0.1463
+    ],
+    "buyer_name": [
+      0.5376,
+      0.1034,
+      0.7337,
+      0.1172
+    ],
+    "buyer_gstin": [
+      0.6006,
+      0.135,
+      0.7384,
+      0.1463
+    ],
+    "invoice_number": [
+      0.0672,
+      0.1864,
+      0.1419,
+      0.1988
+    ],
+    "invoice_date": [
+      0.336,
+      0.1864,
+      0.42,
+      0.1988
+    ],
+    "line_items[0].description": [
+      0.0672,
+      0.2526,
+      0.2134,
+      0.2639
+    ],
+    "line_items[0].amount": [
+      0.8735,
+      0.2526,
+      0.9323,
+      0.2639
+    ],
+    "line_items[1].description": [
+      0.0672,
+      0.274,
+      0.205,
+      0.2852
+    ],
+    "line_items[1].amount": [
+      0.8735,
+      0.274,
+      0.9323,
+      0.2852
+    ],
+    "line_items[2].description": [
+      0.0672,
+      0.2954,
+      0.2302,
+      0.3066
+    ],
+    "line_items[2].amount": [
+      0.8651,
+      0.2954,
+      0.9323,
+      0.3066
+    ],
+    "subtotal": [
+      0.8651,
+      0.3144,
+      0.9323,
+      0.3256
+    ],
+    "cgst": [
+      0.8735,
+      0.3334,
+      0.9323,
+      0.3446
+    ],
+    "sgst": [
+      0.8735,
+      0.3524,
+      0.9323,
+      0.3636
+    ],
+    "total": [
+      0.8163,
+      0.398,
+      0.9323,
+      0.4117
+    ]
+  }
+}

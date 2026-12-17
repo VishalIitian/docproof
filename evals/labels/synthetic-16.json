@@ -1,0 +1,115 @@
+{
+  "invoice_number": "328/04/26",
+  "invoice_date": "2026-04-09",
+  "seller_name": "Acme Traders",
+  "seller_gstin": "27ANZHI8255A1Z3",
+  "buyer_name": "Peacock Foods Pvt Ltd",
+  "buyer_gstin": "07YSHAM6426L1ZJ",
+  "currency": "INR",
+  "line_items": [
+    {
+      "description": "Printer toner cartridge",
+      "hsn_sac": "8443",
+      "quantity": 11,
+      "unit_price": 2585,
+      "amount": 28435
+    },
+    {
+      "description": "Annual software support",
+      "hsn_sac": "998314",
+      "quantity": 1,
+      "unit_price": 13790,
+      "amount": 13790
+    }
+  ],
+  "subtotal": 42225,
+  "cgst": null,
+  "sgst": null,
+  "igst": 7600.5,
+  "total": 49825.5,
+  "_meta": {
+    "variant": "digital",
+    "template": "modern",
+    "special": null
+  },
+  "_boxes": {
+    "seller_name": [
+      0.0672,
+      0.1034,
+      0.1904,
+      0.1172
+    ],
+    "seller_gstin": [
+      0.1302,
+      0.135,
+      0.2621,
+      0.1463
+    ],
+    "buyer_name": [
+      0.5376,
+      0.1034,
+      0.7409,
+      0.1172
+    ],
+    "buyer_gstin": [
+      0.6006,
+      0.135,
+      0.7384,
+      0.1463
+    ],
+    "invoice_number": [
+      0.0672,
+      0.1864,
+      0.1419,
+      0.1988
+    ],
+    "invoice_date": [
+      0.336,
+      0.1864,
+      0.4293,
+      0.1988
+    ],
+    "line_items[0].description": [
+      0.0672,
+      0.2526,
+      0.2134,
+      0.2639
+    ],
+    "line_items[0].amount": [
+      0.8651,
+      0.2526,
+      0.9323,
+      0.2639
+    ],
+    "line_items[1].description": [
+      0.0672,
+      0.274,
+      0.2302,
+      0.2852
+    ],
+    "line_items[1].amount": [
+      0.8651,
+      0.274,
+      0.9323,
+      0.2852
+    ],
+    "subtotal": [
+      0.8651,
+      0.293,
+      0.9323,
+      0.3042
+    ],
+    "igst": [
+      0.8735,
+      0.312,
+      0.9323,
+      0.3232
+    ],
+    "total": [
+      0.8163,
+      0.3386,
+      0.9323,
+      0.3523
+    ]
+  }
+}

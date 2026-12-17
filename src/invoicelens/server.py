@@ -1,37 +1,119 @@
-"""HTTP API: POST /extract with a file, get an ExtractionResult back.
+"""HTTP API and the demo page.
 
-Run with `invoicelens serve`. It listens on 127.0.0.1 only; before exposing it, add authentication and rate limits.
+    invoicelens serve             # http://127.0.0.1:8000
+
+Routes: POST /api/extract (upload), GET /api/documents, GET /api/documents/{id}, GET /api/documents/{id}/pages/{n},
+POST /api/ask, GET /api/review, POST /api/documents/{id}/review, GET /api/stats. If INVOICELENS_API_KEY is set,
+every /api route needs "Authorization: Bearer <key>". It listens on 127.0.0.1 unless told otherwise.
 """
 
 from __future__ import annotations
 
+import hmac
+import os
 import tempfile
+from collections.abc import Callable
+from importlib import resources
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import FileResponse, HTMLResponse
+from pydantic import BaseModel
 
-from . import ingest, pipeline
+from . import guardrails, ingest, rag, service
 from .models import ExtractionResult
-
-MAX_UPLOAD_BYTES = 20 * 1024 * 1024
-
-app = FastAPI(title="invoicelens")
+from .providers import LLM, ModelError, get_llm
+from .store import Store
 
 
-@app.post("/extract")
-async def extract(file: Annotated[UploadFile, File()]) -> ExtractionResult:
-    suffix = Path(file.filename or "").suffix.lower()
-    if suffix not in ingest.SUPPORTED_SUFFIXES:
-        raise HTTPException(415, f"expected one of {sorted(ingest.SUPPORTED_SUFFIXES)}")
-    data = await file.read(MAX_UPLOAD_BYTES + 1)
-    if len(data) > MAX_UPLOAD_BYTES:
-        raise HTTPException(413, "file too large")
-    with tempfile.TemporaryDirectory() as tmp:
-        path = Path(tmp) / f"upload{suffix}"
-        path.write_bytes(data)
+class AskRequest(BaseModel):
+    question: str
+
+
+class ReviewRequest(BaseModel):
+    status: Literal["approved", "rejected", "pending"]
+
+
+def create_app(store: Store | None = None, llm_factory: Callable[[], LLM] | None = None) -> FastAPI:
+    store = store or Store()
+    make_llm = llm_factory or get_llm
+    app = FastAPI(title="invoicelens", description="Invoice extraction with citations, checks and RAG")
+
+    def require_key(request: Request) -> None:
+        key = os.environ.get("INVOICELENS_API_KEY")
+        if not key:
+            return
+        scheme, _, token = request.headers.get("authorization", "").partition(" ")
+        if scheme.lower() != "bearer" or not hmac.compare_digest(token.strip().encode(), key.encode()):
+            raise HTTPException(401, "missing or wrong API key", headers={"WWW-Authenticate": "Bearer"})
+
+    auth = [Depends(require_key)]
+
+    @app.get("/", response_class=HTMLResponse, include_in_schema=False)
+    def index() -> str:
+        return resources.files("invoicelens").joinpath("static/index.html").read_text()
+
+    @app.post("/api/extract", dependencies=auth)
+    async def extract(file: Annotated[UploadFile, File()]) -> ExtractionResult:
+        suffix = Path(file.filename or "").suffix.lower()
+        if suffix not in ingest.SUPPORTED_SUFFIXES:
+            raise HTTPException(415, f"expected one of {sorted(ingest.SUPPORTED_SUFFIXES)}")
+        data = await file.read(guardrails.MAX_FILE_BYTES + 1)
+        if len(data) > guardrails.MAX_FILE_BYTES:
+            raise HTTPException(413, "file too large")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / f"upload{suffix}"
+            path.write_bytes(data)
+            try:
+                return await run_in_threadpool(service.process, path, store, make_llm(), Path(file.filename).name)
+            except guardrails.InputRejected as e:
+                raise HTTPException(422, str(e)) from e
+            except ingest.UnsupportedFile as e:
+                raise HTTPException(415, str(e)) from e
+            except ModelError as e:
+                raise HTTPException(502, f"model error: {e}") from e
+
+    @app.get("/api/documents", dependencies=auth)
+    def documents() -> list[dict]:
+        return store.list_documents()
+
+    @app.get("/api/documents/{doc_id}", dependencies=auth)
+    def document(doc_id: str) -> ExtractionResult:
+        result = store.get(doc_id)
+        if result is None:
+            raise HTTPException(404, "no such document")
+        return result
+
+    @app.get("/api/documents/{doc_id}/pages/{page}", dependencies=auth)
+    def page_image(doc_id: str, page: int) -> FileResponse:
+        path = store.page_image(doc_id, page)
+        if path is None:
+            raise HTTPException(404, "no such page")
+        return FileResponse(path, media_type="image/png")
+
+    @app.post("/api/documents/{doc_id}/review", dependencies=auth)
+    def review(doc_id: str, body: ReviewRequest) -> dict:
+        if not store.set_review(doc_id, body.status):
+            raise HTTPException(404, "no such document")
+        return {"id": doc_id, "review_status": body.status}
+
+    @app.get("/api/review", dependencies=auth)
+    def review_queue() -> list[dict]:
+        return store.list_documents(needs_review=True)
+
+    @app.post("/api/ask", dependencies=auth)
+    async def ask(body: AskRequest) -> rag.Answer:
         try:
-            return await run_in_threadpool(pipeline.extract, path)
-        except NotImplementedError as e:
-            raise HTTPException(501, str(e)) from e
+            return await run_in_threadpool(rag.ask, body.question, store, make_llm())
+        except ValueError as e:
+            raise HTTPException(422, str(e)) from e
+        except ModelError as e:
+            raise HTTPException(502, f"model error: {e}") from e
+
+    @app.get("/api/stats", dependencies=auth)
+    def stats() -> dict:
+        return store.stats()
+
+    return app

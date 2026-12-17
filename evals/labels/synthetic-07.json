@@ -1,0 +1,153 @@
+{
+  "invoice_number": "266/02/26",
+  "invoice_date": "2026-02-18",
+  "seller_name": "Bluefin Office Supplies",
+  "seller_gstin": "29VELNI1370R1ZD",
+  "buyer_name": "Harbor Logistics",
+  "buyer_gstin": "33LSJNH9192D1ZH",
+  "currency": "INR",
+  "line_items": [
+    {
+      "description": "Cotton fabric (per metre)",
+      "hsn_sac": "5208",
+      "quantity": 2,
+      "unit_price": 150,
+      "amount": 300
+    },
+    {
+      "description": "Laptop repair service",
+      "hsn_sac": "998713",
+      "quantity": 1,
+      "unit_price": 3850,
+      "amount": 3850
+    },
+    {
+      "description": "Ergonomic office chair",
+      "hsn_sac": "9401",
+      "quantity": 12,
+      "unit_price": 7395,
+      "amount": 88740
+    },
+    {
+      "description": "Network cable Cat6, 305 m",
+      "hsn_sac": "8544",
+      "quantity": 3,
+      "unit_price": 5860,
+      "amount": 17580
+    }
+  ],
+  "subtotal": 110470,
+  "cgst": null,
+  "sgst": null,
+  "igst": 13256.4,
+  "total": 123726.0,
+  "_meta": {
+    "variant": "scan",
+    "template": "classic",
+    "special": null
+  },
+  "_boxes": {
+    "seller_name": [
+      0.0564,
+      0.0481,
+      0.351,
+      0.0717
+    ],
+    "seller_gstin": [
+      0.1119,
+      0.0893,
+      0.2458,
+      0.1022
+    ],
+    "invoice_number": [
+      0.8549,
+      0.0741,
+      0.9224,
+      0.0861
+    ],
+    "invoice_date": [
+      0.8469,
+      0.0896,
+      0.9228,
+      0.1017
+    ],
+    "buyer_name": [
+      0.0588,
+      0.1498,
+      0.1804,
+      0.1637
+    ],
+    "buyer_gstin": [
+      0.114,
+      0.1783,
+      0.2521,
+      0.1913
+    ],
+    "line_items[0].description": [
+      0.0943,
+      0.2318,
+      0.2593,
+      0.2449
+    ],
+    "line_items[0].amount": [
+      0.8795,
+      0.2237,
+      0.926,
+      0.2355
+    ],
+    "line_items[1].description": [
+      0.0949,
+      0.2534,
+      0.2363,
+      0.2663
+    ],
+    "line_items[1].amount": [
+      0.8674,
+      0.2451,
+      0.9265,
+      0.257
+    ],
+    "line_items[2].description": [
+      0.0954,
+      0.2746,
+      0.2452,
+      0.2877
+    ],
+    "line_items[2].amount": [
+      0.8596,
+      0.2664,
+      0.927,
+      0.2785
+    ],
+    "line_items[3].description": [
+      0.0959,
+      0.2956,
+      0.2784,
+      0.309
+    ],
+    "line_items[3].amount": [
+      0.8601,
+      0.2878,
+      0.9275,
+      0.2998
+    ],
+    "subtotal": [
+      0.8521,
+      0.3068,
+      0.928,
+      0.3189
+    ],
+    "igst": [
+      0.861,
+      0.3258,
+      0.9284,
+      0.3379
+    ],
+    "total": [
+      0.7998,
+      0.3691,
+      0.9295,
+      0.3844
+    ]
+  }
+}

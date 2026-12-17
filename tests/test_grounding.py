@@ -1,12 +1,10 @@
-"""The spec for milestone 2. Delete the xfail marker below once grounding.ground is written."""
+"""Grounding: each value is found on the page, using context when it is printed more than once."""
 
 import pytest
 from PIL import Image
 
 from invoicelens.grounding import ground
 from invoicelens.models import BBox, Invoice, LineItem, Page, Word
-
-pytestmark = pytest.mark.xfail(raises=NotImplementedError, reason="milestone 2: grounding not built yet")
 
 
 def word(text, x0, y0, x1, y1):
@@ -56,3 +54,18 @@ def test_values_not_on_the_page_get_no_citation(page):
     citations = ground(Invoice(invoice_number="INV-9999", total=1575.0), [page])
     assert "invoice_number" not in citations
     assert "total" in citations
+
+
+def test_quantity_one_rows_cite_the_amount_column(tmp_path):
+    from conftest import make_pdf
+
+    from invoicelens import ingest
+    from invoicelens.models import Invoice, LineItem
+
+    path = tmp_path / "q1.pdf"
+    path.write_bytes(make_pdf([(72, 600, "Laptop repair"), (250, 600, "1"), (320, 600, "2,145.00"),
+                               (450, 600, "2,145.00")]))
+    invoice = Invoice(line_items=[LineItem(description="Laptop repair", quantity=1, unit_price=2145.0, amount=2145.0)])
+    citations = ground(invoice, ingest.load(path))
+    assert citations["line_items[0].amount"].bbox.x0 > 0.7
+    assert citations["line_items[0].unit_price"].bbox.x0 < 0.6

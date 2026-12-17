@@ -6,6 +6,7 @@ Each page gets an image (what the model reads) and, when the PDF has a text laye
 
 from __future__ import annotations
 
+import threading
 from pathlib import Path
 
 import pdfplumber
@@ -17,34 +18,44 @@ from .models import BBox, Page, Word
 RENDER_DPI = 150  # an A4 page becomes about 1240 x 1754 px: sharp enough for small print, cheap enough to send
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff"}
 SUPPORTED_SUFFIXES = IMAGE_SUFFIXES | {".pdf"}
+# pdfium is not thread-safe: two threads inside it at once can crash the whole process (the web server and the
+# eval runner both extract in threads), so every pdfium call goes through this lock.
+_PDFIUM = threading.Lock()
 
 
 class UnsupportedFile(ValueError):
     pass
 
 
-def load(path: str | Path) -> list[Page]:
+class TooManyPages(ValueError):
+    pass
+
+
+def load(path: str | Path, max_pages: int | None = None) -> list[Page]:
+    """max_pages is checked before anything is rendered, so a huge PDF is refused cheaply."""
     path = Path(path)
     suffix = path.suffix.lower()
     if suffix == ".pdf":
-        return _load_pdf(path)
+        return _load_pdf(path, max_pages)
     if suffix in IMAGE_SUFFIXES:
         return [_load_image(path)]
     raise UnsupportedFile(f"{path.name}: expected a PDF or an image ({', '.join(sorted(SUPPORTED_SUFFIXES))})")
 
 
-def _load_pdf(path: Path) -> list[Page]:
+def _load_pdf(path: Path, max_pages: int | None) -> list[Page]:
+    with _PDFIUM:
+        pdf = pdfium.PdfDocument(path)
+        try:
+            if max_pages is not None and len(pdf) > max_pages:
+                raise TooManyPages(f"{len(pdf)} pages; the limit is {max_pages}")
+            images = [pdf[i].render(scale=RENDER_DPI / 72).to_pil().convert("RGB") for i in range(len(pdf))]
+        finally:
+            pdf.close()
     pages: list[Page] = []
-    pdf = pdfium.PdfDocument(path)
-    try:
-        with pdfplumber.open(path) as plumber:
-            for i in range(len(pdf)):
-                image = pdf[i].render(scale=RENDER_DPI / 72).to_pil().convert("RGB")
-                words = _text_layer_words(plumber.pages[i], number=i + 1)
-                pages.append(Page(number=i + 1, image=image, words=words,
-                                  words_source="text_layer" if words else "none"))
-    finally:
-        pdf.close()
+    with pdfplumber.open(path) as plumber:
+        for i, image in enumerate(images):
+            words = _text_layer_words(plumber.pages[i], number=i + 1)
+            pages.append(Page(number=i + 1, image=image, words=words, words_source="text_layer" if words else "none"))
     return pages
 
 

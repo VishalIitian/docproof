@@ -1,0 +1,172 @@
+{
+  "invoice_number": "INV/2026-27/0476",
+  "invoice_date": "2026-05-27",
+  "seller_name": "Saffron Textiles",
+  "seller_gstin": "24ZOICM2059I1ZY",
+  "buyer_name": "Example Retail Pvt Ltd",
+  "buyer_gstin": "27KXYBC7236U1ZS",
+  "currency": "INR",
+  "line_items": [
+    {
+      "description": "Ergonomic office chair",
+      "hsn_sac": "9401",
+      "quantity": 11,
+      "unit_price": 7845,
+      "amount": 86295
+    },
+    {
+      "description": "Laptop repair service",
+      "hsn_sac": "998713",
+      "quantity": 1,
+      "unit_price": 3365,
+      "amount": 3365
+    },
+    {
+      "description": "LED panel light 18W",
+      "hsn_sac": "9405",
+      "quantity": 1,
+      "unit_price": 615,
+      "amount": 615
+    },
+    {
+      "description": "Network cable Cat6, 305 m",
+      "hsn_sac": "8544",
+      "quantity": 5,
+      "unit_price": 7730,
+      "amount": 38650
+    },
+    {
+      "description": "Corrugated boxes, pack of 50",
+      "hsn_sac": "4819",
+      "quantity": 12,
+      "unit_price": 730,
+      "amount": 8760
+    }
+  ],
+  "subtotal": 137685,
+  "cgst": null,
+  "sgst": null,
+  "igst": 16522.2,
+  "total": 154207.2,
+  "_meta": {
+    "variant": "digital",
+    "template": "modern",
+    "special": null
+  },
+  "_boxes": {
+    "seller_name": [
+      0.0672,
+      0.1034,
+      0.2058,
+      0.1172
+    ],
+    "seller_gstin": [
+      0.1302,
+      0.135,
+      0.2613,
+      0.1463
+    ],
+    "buyer_name": [
+      0.5376,
+      0.1034,
+      0.7368,
+      0.1172
+    ],
+    "buyer_gstin": [
+      0.6006,
+      0.135,
+      0.7409,
+      0.1463
+    ],
+    "invoice_number": [
+      0.0672,
+      0.1864,
+      0.2035,
+      0.1988
+    ],
+    "invoice_date": [
+      0.336,
+      0.1864,
+      0.4331,
+      0.1988
+    ],
+    "line_items[0].description": [
+      0.0672,
+      0.2526,
+      0.2168,
+      0.2639
+    ],
+    "line_items[0].amount": [
+      0.8651,
+      0.2526,
+      0.9323,
+      0.2639
+    ],
+    "line_items[1].description": [
+      0.0672,
+      0.274,
+      0.2084,
+      0.2852
+    ],
+    "line_items[1].amount": [
+      0.8735,
+      0.274,
+      0.9323,
+      0.2852
+    ],
+    "line_items[2].description": [
+      0.0672,
+      0.2954,
+      0.205,
+      0.3066
+    ],
+    "line_items[2].amount": [
+      0.8861,
+      0.2954,
+      0.9323,
+      0.3066
+    ],
+    "line_items[3].description": [
+      0.0672,
+      0.3168,
+      0.2495,
+      0.328
+    ],
+    "line_items[3].amount": [
+      0.8651,
+      0.3168,
+      0.9323,
+      0.328
+    ],
+    "line_items[4].description": [
+      0.0672,
+      0.3382,
+      0.2655,
+      0.3494
+    ],
+    "line_items[4].amount": [
+      0.8735,
+      0.3382,
+      0.9323,
+      0.3494
+    ],
+    "subtotal": [
+      0.8525,
+      0.3572,
+      0.9323,
+      0.3684
+    ],
+    "igst": [
+      0.8651,
+      0.3762,
+      0.9323,
+      0.3874
+    ],
+    "total": [
+      0.8347,
+      0.4028,
+      0.9323,
+      0.4165
+    ]
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "invoice_number": "265/04/26",
+  "invoice_date": "2026-04-12",
+  "seller_name": "Saffron Textiles",
+  "seller_gstin": "24YRXEU1563O1ZR",
+  "buyer_name": "Harbor Logistics",
+  "buyer_gstin": "33OPWCZ6372L1Z3",
+  "currency": "INR",
+  "line_items": [
+    {
+      "description": "Printer toner cartridge",
+      "hsn_sac": "8443",
+      "quantity": 8,
+      "unit_price": 2175,
+      "amount": 17400
+    },
+    {
+      "description": "Annual software support",
+      "hsn_sac": "998314",
+      "quantity": 1,
+      "unit_price": 23085,
+      "amount": 23085
+    }
+  ],
+  "subtotal": 40485,
+  "cgst": null,
+  "sgst": null,
+  "igst": 4858.2,
+  "total": 45343.0,
+  "_meta": {
+    "variant": "digital",
+    "template": "classic",
+    "special": null
+  },
+  "_boxes": {
+    "seller_name": [
+      0.0672,
+      0.0464,
+      0.2688,
+      0.0664
+    ],
+    "seller_gstin": [
+      0.1218,
+      0.0863,
+      0.2647,
+      0.0976
+    ],
+    "invoice_number": [
+      0.8651,
+      0.0792,
+      0.9323,
+      0.0904
+    ],
+    "invoice_date": [
+      0.8483,
+      0.0947,
+      0.9323,
+      0.1059
+    ],
+    "buyer_name": [
+      0.0672,
+      0.146,
+      0.1886,
+      0.1584
+    ],
+    "buyer_gstin": [
+      0.1218,
+      0.1754,
+      0.263,
+      0.1867
+    ],
+    "line_items[0].description": [
+      0.1008,
+      0.2289,
+      0.247,
+      0.2401
+    ],
+    "line_items[0].amount": [
+      0.8651,
+      0.2289,
+      0.9323,
+      0.2401
+    ],
+    "line_items[1].description": [
+      0.1008,
+      0.2503,
+      0.2638,
+      0.2615
+    ],
+    "line_items[1].amount": [
+      0.8651,
+      0.2503,
+      0.9323,
+      0.2615
+    ],
+    "subtotal": [
+      0.8651,
+      0.2693,
+      0.9323,
+      0.2805
+    ],
+    "igst": [
+      0.8735,
+      0.2883,
+      0.9323,
+      0.2995
+    ],
+    "total": [
+      0.8132,
+      0.3315,
+      0.9323,
+      0.3452
+    ]
+  }
+}

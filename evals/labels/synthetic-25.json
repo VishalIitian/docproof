@@ -1,0 +1,115 @@
+{
+  "invoice_number": "INV/2026-27/0766",
+  "invoice_date": "2026-01-01",
+  "seller_name": "Ganga Packaging Co",
+  "seller_gstin": "19HQKJB4600S1ZM",
+  "buyer_name": "Sunrise Hospitals LLP",
+  "buyer_gstin": "29JCJFP5264E1ZN",
+  "currency": "INR",
+  "line_items": [
+    {
+      "description": "Whiteboard markers (box)",
+      "hsn_sac": "9608",
+      "quantity": 5,
+      "unit_price": 275,
+      "amount": 1375
+    },
+    {
+      "description": "A4 copier paper, 500 sheets",
+      "hsn_sac": "4802",
+      "quantity": 5,
+      "unit_price": 290.5,
+      "amount": 1452.5
+    }
+  ],
+  "subtotal": 2827.5,
+  "cgst": null,
+  "sgst": null,
+  "igst": 508.95,
+  "total": 3336.45,
+  "_meta": {
+    "variant": "digital",
+    "template": "classic",
+    "special": null
+  },
+  "_boxes": {
+    "seller_name": [
+      0.0672,
+      0.0464,
+      0.3361,
+      0.0664
+    ],
+    "seller_gstin": [
+      0.1218,
+      0.0863,
+      0.263,
+      0.0976
+    ],
+    "invoice_number": [
+      0.8096,
+      0.0792,
+      0.9323,
+      0.0904
+    ],
+    "invoice_date": [
+      0.8567,
+      0.0947,
+      0.9323,
+      0.1059
+    ],
+    "buyer_name": [
+      0.0672,
+      0.146,
+      0.2324,
+      0.1584
+    ],
+    "buyer_gstin": [
+      0.1218,
+      0.1754,
+      0.2562,
+      0.1867
+    ],
+    "line_items[0].description": [
+      0.1008,
+      0.2289,
+      0.2755,
+      0.2401
+    ],
+    "line_items[0].amount": [
+      0.8735,
+      0.2289,
+      0.9323,
+      0.2401
+    ],
+    "line_items[1].description": [
+      0.1008,
+      0.2503,
+      0.2899,
+      0.2615
+    ],
+    "line_items[1].amount": [
+      0.8735,
+      0.2503,
+      0.9323,
+      0.2615
+    ],
+    "subtotal": [
+      0.8735,
+      0.2693,
+      0.9323,
+      0.2805
+    ],
+    "igst": [
+      0.8861,
+      0.2883,
+      0.9323,
+      0.2995
+    ],
+    "total": [
+      0.8604,
+      0.3125,
+      0.9323,
+      0.3262
+    ]
+  }
+}

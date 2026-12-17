@@ -1,0 +1,134 @@
+{
+  "invoice_number": "535/01/26",
+  "invoice_date": "2026-01-12",
+  "seller_name": "Acme Traders",
+  "seller_gstin": "27TUZMB9954O1Z1",
+  "buyer_name": "Harbor Logistics",
+  "buyer_gstin": "33GCENR9767O1ZM",
+  "currency": "INR",
+  "line_items": [
+    {
+      "description": "Whiteboard markers (box)",
+      "hsn_sac": "9608",
+      "quantity": 11,
+      "unit_price": 225.5,
+      "amount": 2480.5
+    },
+    {
+      "description": "Cotton fabric (per metre)",
+      "hsn_sac": "5208",
+      "quantity": 4,
+      "unit_price": 135,
+      "amount": 540
+    },
+    {
+      "description": "LED panel light 18W",
+      "hsn_sac": "9405",
+      "quantity": 7,
+      "unit_price": 570,
+      "amount": 3990
+    }
+  ],
+  "subtotal": 7010.5,
+  "cgst": null,
+  "sgst": null,
+  "igst": 841.26,
+  "total": 7851.76,
+  "_meta": {
+    "variant": "scan",
+    "template": "classic",
+    "special": null
+  },
+  "_boxes": {
+    "seller_name": [
+      0.0741,
+      0.043,
+      0.2536,
+      0.0644
+    ],
+    "seller_gstin": [
+      0.1282,
+      0.0833,
+      0.2687,
+      0.0957
+    ],
+    "invoice_number": [
+      0.8716,
+      0.0821,
+      0.9389,
+      0.0938
+    ],
+    "invoice_date": [
+      0.8629,
+      0.0976,
+      0.9387,
+      0.1093
+    ],
+    "buyer_name": [
+      0.0726,
+      0.1426,
+      0.1942,
+      0.156
+    ],
+    "buyer_gstin": [
+      0.1268,
+      0.1724,
+      0.274,
+      0.1849
+    ],
+    "line_items[0].description": [
+      0.1049,
+      0.2258,
+      0.2798,
+      0.2383
+    ],
+    "line_items[0].amount": [
+      0.8776,
+      0.2319,
+      0.9366,
+      0.2435
+    ],
+    "line_items[1].description": [
+      0.1046,
+      0.2472,
+      0.2695,
+      0.2597
+    ],
+    "line_items[1].amount": [
+      0.8899,
+      0.2534,
+      0.9362,
+      0.2649
+    ],
+    "line_items[2].description": [
+      0.1043,
+      0.2685,
+      0.2422,
+      0.2808
+    ],
+    "line_items[2].amount": [
+      0.8769,
+      0.2746,
+      0.9359,
+      0.2863
+    ],
+    "subtotal": [
+      0.8766,
+      0.2936,
+      0.9356,
+      0.3053
+    ],
+    "igst": [
+      0.8889,
+      0.3127,
+      0.9353,
+      0.3243
+    ],
+    "total": [
+      0.8289,
+      0.3365,
+      0.9349,
+      0.351
+    ]
+  }
+}

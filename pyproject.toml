@@ -1,7 +1,7 @@
 [project]
 name = "invoicelens"
-version = "0.0.1"
-description = "Extract invoice fields from PDFs, scans and photos with a vision model, with a box on the page for every value"
+version = "0.1.0"
+description = "Invoice extraction with citations, checks, guardrails, RAG and an MCP server"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12"
@@ -15,13 +15,22 @@ dependencies = [
     "fastapi>=0.110",
     "uvicorn>=0.29",
     "python-multipart>=0.0.9",
+    "openai>=3.72.0",
+    "numpy>=2.5.5",
+    "mcp>=2.3.0",
+    "pytesseract>=0.3.13",
 ]
 
 [project.scripts]
 invoicelens = "invoicelens.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=8",
+    "reportlab>=5.1.3",
+    "ruff>=0.6",
+]
 
 [build-system]
 requires = ["hatchling"]

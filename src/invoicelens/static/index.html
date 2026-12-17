@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>invoicelens</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #fff; --ink: #1d232b; --muted: #66707c; --line: #e3e6ea; --accent: #2f5bd3;
+    --high: #1f9d55; --medium: #d69400; --low: #d64545;
+    font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); }
+  header { display: flex; align-items: center; gap: 16px; padding: 12px 20px; background: var(--panel);
+           border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 17px; margin: 0; }
+  header .stats { color: var(--muted); font-size: 13px; margin-left: auto; }
+  .layout { display: grid; grid-template-columns: 280px 1fr; min-height: calc(100vh - 53px); }
+  aside { background: var(--panel); border-right: 1px solid var(--line); padding: 16px; overflow: auto; }
+  main { padding: 20px; overflow: auto; }
+  .drop { border: 1.5px dashed #b9c0c9; border-radius: 10px; padding: 18px; text-align: center; color: var(--muted);
+          cursor: pointer; }
+  .drop.over { border-color: var(--accent); background: #eef2fd; }
+  .doc { padding: 8px 10px; border-radius: 8px; cursor: pointer; margin-top: 4px; }
+  .doc:hover, .doc.active { background: #eef2fd; }
+  .doc .t { font-weight: 600; }
+  .doc .s { color: var(--muted); font-size: 12px; }
+  .pill { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 99px; font-weight: 600; }
+  .pill.review { background: #fdecec; color: var(--low); }
+  .pill.ok { background: #e7f6ee; color: var(--high); }
+  .pill.high { background: #e7f6ee; color: var(--high); }
+  .pill.medium { background: #fdf4e0; color: #9a6b00; }
+  .pill.low { background: #fdecec; color: var(--low); }
+  .ask { display: flex; gap: 8px; margin-bottom: 16px; }
+  .ask input { flex: 1; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+  button { padding: 9px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel);
+           font: inherit; cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px;
+          margin-bottom: 16px; }
+  .answer p { margin: 0 0 8px; }
+  .answer ul { margin: 0 0 8px; padding-left: 20px; }
+  .answer li { margin: 3px 0; }
+  .answer .cite { color: var(--accent); }
+  .answer .src { display: inline-block; margin: 6px 6px 0 0; padding: 3px 8px; border-radius: 6px;
+                 background: #eef2fd; color: var(--accent); cursor: pointer; font-size: 12px; }
+  .viewer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 16px; align-items: start; }
+  @media (max-width: 1100px) { .viewer { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } aside { border-right: 0; } }
+  .page { position: relative; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+  .page img { display: block; width: 100%; }
+  .box { position: absolute; border: 2px solid; border-radius: 3px; pointer-events: none; transition: .15s; }
+  .box.high { border-color: var(--high); background: #1f9d5512; }
+  .box.medium { border-color: var(--medium); background: #d6940012; }
+  .box.low { border-color: var(--low); background: #d6454512; }
+  .box.focus { box-shadow: 0 0 0 4px #2f5bd355; border-color: var(--accent); background: #2f5bd322; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 5px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.path { color: var(--muted); font-family: ui-monospace, Menlo, monospace; font-size: 12px; word-break: break-all; }
+  td.tier { white-space: nowrap; text-align: right; }
+  tr.f:hover { background: #f3f5fb; cursor: default; }
+  .banner { padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; }
+  .banner.review { background: #fdecec; }
+  .banner.ok { background: #e7f6ee; }
+  .banner ul { margin: 6px 0 0; padding-left: 18px; }
+  .muted { color: var(--muted); }
+  .check { margin: 3px 0; }
+  h3 { margin: 0 0 8px; font-size: 14px; }
+  .error { color: var(--low); }
+</style>
+</head>
+<body>
+<header>
+  <h1>invoicelens</h1>
+  <span class="muted">invoice fields with a source box for every value</span>
+  <span class="stats" id="stats"></span>
+</header>
+<div class="layout">
+  <aside>
+    <div class="drop" id="drop">Drop an invoice here or click to upload<br><small>PDF, PNG, JPG, TIFF, WebP</small></div>
+    <input type="file" id="file" accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff,.webp" hidden>
+    <div id="status" class="muted" style="margin:10px 0"></div>
+    <h3 style="margin-top:12px">Invoices</h3>
+    <div id="docs"></div>
+  </aside>
+  <main>
+    <form class="ask" id="askForm">
+      <input id="question" placeholder="Ask about your invoices, e.g. How much did we pay Acme Traders in total?" maxlength="500">
+      <button class="primary">Ask</button>
+    </form>
+    <div id="answer"></div>
+    <div id="view"><div class="card muted">Upload an invoice or pick one from the list.</div></div>
+  </main>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+let current = null, currentPage = 1;
+const STATUS = {pending: "needs review", not_needed: "checks passed", approved: "approved", rejected: "rejected"};
+
+async function api(path, options = {}) {
+  const key = localStorage.getItem("invoicelens-key");
+  options.headers = {...(options.headers || {}), ...(key ? {Authorization: `Bearer ${key}`} : {})};
+  const res = await fetch(path, options);
+  if (res.status === 401) {
+    const entered = prompt("This server needs an API key (INVOICELENS_API_KEY):");
+    if (entered) { localStorage.setItem("invoicelens-key", entered); return api(path, options); }
+  }
+  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).detail || res.statusText);
+  return res;
+}
+
+async function refresh() {
+  const [docs, stats] = await Promise.all([api("/api/documents").then(r => r.json()), api("/api/stats").then(r => r.json())]);
+  $("stats").textContent = `${stats.documents} invoices · ${stats.pending_review} to review · ${stats.chunks} indexed chunks`;
+  $("docs").innerHTML = docs.map(d => `
+    <div class="doc ${current && current.document_id === d.id ? "active" : ""}" data-id="${d.id}">
+      <div class="t">${esc(d.seller_name || d.filename)}</div>
+      <div class="s">${esc(d.invoice_number || "")} · ${esc(d.invoice_date || "")} · ${esc(d.currency || "")} ${money(d.total)}</div>
+      <span class="pill ${d.review_status === "pending" || d.review_status === "rejected" ? "review" : "ok"}">${STATUS[d.review_status] || esc(d.review_status)}</span>
+    </div>`).join("") || '<div class="muted">No invoices yet.</div>';
+  document.querySelectorAll(".doc").forEach(el => el.onclick = () => openDoc(el.dataset.id));
+}
+
+async function upload(file) {
+  $("status").textContent = `Reading ${file.name}… (the model takes 10-60 s)`;
+  const form = new FormData(); form.append("file", file);
+  try {
+    const result = await (await api("/api/extract", {method: "POST", body: form})).json();
+    $("status").textContent = "";
+    current = result; currentPage = 1; render(); refresh();
+  } catch (e) { $("status").innerHTML = `<span class="error">${esc(e.message)}</span>`; }
+}
+
+async function openDoc(id, page = 1, focusBox = null) {
+  current = await (await api(`/api/documents/${id}`)).json();
+  currentPage = page; render(focusBox); refresh();
+}
+
+function money(v) { return typeof v === "number" ? v.toLocaleString("en-IN", {minimumFractionDigits: 2, maximumFractionDigits: 2}) : esc(v ?? ""); }
+function show(path, v) {
+  if (typeof v !== "number") return esc(v);
+  return /quantity$/.test(path) ? v.toLocaleString("en-IN") : money(v);
+}
+
+function render(focusBox = null) {
+  const r = current, inv = r.invoice;
+  const flat = [];
+  const walk = (v, p) => {
+    if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${p}[${i}]`));
+    else if (v && typeof v === "object") Object.entries(v).forEach(([k, x]) => walk(x, p ? `${p}.${k}` : k));
+    else if (v !== null && v !== undefined) flat.push([p, v]);
+  };
+  walk(inv, "");
+  const boxes = Object.values(r.citations).filter(c => c.bbox.page === currentPage).map(c => {
+    const b = c.bbox, tier = r.confidence[c.path] || "medium";
+    return `<div class="box ${tier}" data-path="${esc(c.path)}" style="left:${b.x0 * 100}%;top:${b.y0 * 100}%;width:${(b.x1 - b.x0) * 100}%;height:${(b.y1 - b.y0) * 100}%"></div>`;
+  }).join("");
+  const focus = focusBox && focusBox.page === currentPage ? `<div class="box focus" style="left:${focusBox.x0 * 100}%;top:${focusBox.y0 * 100}%;width:${(focusBox.x1 - focusBox.x0) * 100}%;height:${(focusBox.y1 - focusBox.y0) * 100}%"></div>` : "";
+  const tabs = r.pages > 1 ? `<div class="tabs">${Array.from({length: r.pages}, (_, i) => `<button data-page="${i + 1}" class="${i + 1 === currentPage ? "primary" : ""}">Page ${i + 1}</button>`).join("")}</div>` : "";
+  const u = r.usage;
+  $("view").innerHTML = `
+    <div class="viewer">
+      <div>${tabs}<div class="page"><img id="pageImg" alt="page ${currentPage}">${boxes}${focus}</div></div>
+      <div>
+        <div class="banner ${r.needs_review ? "review" : "ok"}">
+          <b>${r.needs_review ? "Needs review" : "All checks passed"}</b>
+          ${r.needs_review ? `<ul>${r.review_reasons.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+            <div style="margin-top:8px"><button data-review="approved">Approve</button> <button data-review="rejected">Reject</button></div>` : ""}
+        </div>
+        <div class="card"><h3>Fields</h3><table>${flat.map(([p, v]) => `
+          <tr class="f" data-path="${esc(p)}"><td class="path">${esc(p)}</td><td>${show(p, v)}</td>
+          <td class="tier"><span class="pill ${r.confidence[p] || "medium"}">${r.confidence[p] || "-"}</span>${r.citations[p] ? "" : ' <span class="muted" title="not found on the page">∅</span>'}</td></tr>`).join("")}
+        </table></div>
+        <div class="card"><h3>Checks</h3>${r.checks.map(c => `<div class="check">${c.passed ? "✅" : "❌"} <b>${esc(c.name)}</b> <span class="muted">${esc(c.detail)}</span></div>`).join("") || '<span class="muted">No checks applied.</span>'}</div>
+        <div class="muted">${u.model} · ${u.calls} call(s) · ${u.input_tokens} in / ${u.output_tokens} out tokens${u.cost_usd != null ? ` · $${u.cost_usd.toFixed(4)}` : ""} · ${u.seconds.toFixed(1)} s</div>
+      </div>
+    </div>`;
+  api(`/api/documents/${r.document_id}/pages/${currentPage}`).then(res => res.blob())
+    .then(blob => { $("pageImg").src = URL.createObjectURL(blob); });  // fetched, so the API key header is sent
+  document.querySelectorAll("[data-page]").forEach(b => b.onclick = () => { currentPage = +b.dataset.page; render(); });
+  document.querySelectorAll("[data-review]").forEach(b => b.onclick = async () => {
+    await api(`/api/documents/${r.document_id}/review`, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({status: b.dataset.review})});
+    r.needs_review = false; r.review_reasons = []; render(); refresh();
+  });
+  document.querySelectorAll("tr.f").forEach(row => {
+    row.onmouseenter = () => { const c = r.citations[row.dataset.path]; if (c && c.bbox.page !== currentPage) { currentPage = c.bbox.page; render(); }
+      document.querySelectorAll(`.box[data-path="${CSS.escape(row.dataset.path)}"]`).forEach(b => b.classList.add("focus")); };
+    row.onmouseleave = () => document.querySelectorAll(".box.focus").forEach(b => b.dataset.path && b.classList.remove("focus"));
+  });
+}
+
+function renderAnswer(md) {
+  // a small, safe subset of markdown: escape everything first, then bold, bullets and [S1] badges
+  const lines = esc(md).split("\n");
+  let html = "", inList = false;
+  for (const raw of lines) {
+    const line = raw.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[(S\d+)\]/g, '<b class="cite">[$1]</b>');
+    const item = line.match(/^\s*[-*] (.*)/);
+    if (item) { if (!inList) { html += "<ul>"; inList = true; } html += `<li>${item[1]}</li>`; continue; }
+    if (inList) { html += "</ul>"; inList = false; }
+    html += line.trim() ? `<p>${line}</p>` : "";
+  }
+  return html + (inList ? "</ul>" : "");
+}
+
+$("askForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const q = $("question").value.trim(); if (!q) return;
+  $("answer").innerHTML = '<div class="card muted">Thinking…</div>';
+  try {
+    const a = await (await api("/api/ask", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: q})})).json();
+    const text = renderAnswer(a.answer);
+    $("answer").innerHTML = `<div class="card answer"><div>${text}</div>
+      ${a.computed ? `<div class="muted" style="margin-top:6px">Computed in code: ${Object.entries(a.computed).map(([k, v]) => `${esc(k)} = ${v}`).join(", ")}</div>` : ""}
+      <div>${a.sources.map((s, i) => `<span class="src" data-i="${i}">${s.id} · ${s.kind === "summary" ? "invoice" : `page ${s.page}`}</span>`).join("")}</div></div>`;
+    document.querySelectorAll(".src").forEach(el => el.onclick = () => { const s = a.sources[+el.dataset.i]; openDoc(s.document_id, s.page || 1, s.bbox); });
+  } catch (err) { $("answer").innerHTML = `<div class="card error">${esc(err.message)}</div>`; }
+};
+
+const drop = $("drop");
+drop.onclick = () => $("file").click();
+$("file").onchange = () => $("file").files[0] && upload($("file").files[0]);
+drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
+drop.ondragleave = () => drop.classList.remove("over");
+drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("over"); e.dataTransfer.files[0] && upload(e.dataTransfer.files[0]); };
+refresh().catch(e => $("status").innerHTML = `<span class="error">${esc(e.message)}</span>`);
+</script>
+</body>
+</html>
