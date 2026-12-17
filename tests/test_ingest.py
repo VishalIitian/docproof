@@ -9,8 +9,10 @@ def test_pdf_text_layer_words_and_image(text_pdf):
     page = pages[0]
     assert page.words_source == "text_layer"
     assert [w.text for w in page.words] == ["INVOICE", "INV-2041", "Total", "1,575.00"]
-    # 612 x 792 pt rendered at 150 DPI
-    assert page.image.size == (round(612 * 150 / 72), round(792 * 150 / 72))
+    # 612 x 792 pt rendered at 150 DPI (the renderer may round up by a pixel)
+    width, height = page.image.size
+    assert width == pytest.approx(612 * 150 / 72, abs=1)
+    assert height == pytest.approx(792 * 150 / 72, abs=1)
 
 
 def test_boxes_are_normalized_from_the_top_left(text_pdf):
