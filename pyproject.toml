@@ -6,7 +6,7 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
-    "anthropic",
+    "anthropic>=2.22",  # messages.parse (structured outputs)
     "pydantic>=2.6",
     "pypdfium2>=4.30",
     "pdfplumber>=0.11",
