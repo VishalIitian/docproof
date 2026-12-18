@@ -160,10 +160,18 @@ def get_logger() -> logging.Logger:
 
 
 def review_reasons(result: ExtractionResult) -> list[str]:
-    reasons = [f"possible prompt injection: {flag}" for flag in result.injection_flags]
+    reasons = [f"possible duplicate of {d.document_id} ({d.reason}: invoice {d.invoice_number or '?'}, "
+               f"{d.invoice_date or '?'}, total {d.total if d.total is not None else '?'})" for d in result.duplicates]
+    reasons += [f"possible prompt injection: {flag}" for flag in result.injection_flags]
     reasons += [f"check failed: {c.name} ({c.detail})" for c in result.checks if not c.passed]
     low = [path for path, tier in result.confidence.items() if tier == "low"]
     if low:
         reasons.append(f"low confidence: {', '.join(low[:8])}" + (" ..." if len(low) > 8 else ""))
     reasons += result.warnings
     return reasons
+
+
+def finalize_review(result: ExtractionResult) -> ExtractionResult:
+    result.review_reasons = review_reasons(result)
+    result.needs_review = bool(result.review_reasons)
+    return result

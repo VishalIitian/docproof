@@ -34,6 +34,16 @@
   .pill.high { background: #e7f6ee; color: var(--high); }
   .pill.medium { background: #fdf4e0; color: #9a6b00; }
   .pill.low { background: #fdecec; color: var(--low); }
+  .pill.corrected { background: #eef2fd; color: var(--accent); }
+  .card h3 .tools { float: right; font-weight: normal; }
+  .card h3 .tools button, .banner button { padding: 5px 10px; font-size: 13px; }
+  td input { width: 100%; box-sizing: border-box; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px;
+             font: inherit; }
+  td input.changed { border-color: var(--accent); background: #eef2fd; }
+  .note { width: 100%; box-sizing: border-box; margin-top: 8px; padding: 6px 8px; border: 1px solid var(--line);
+          border-radius: 6px; font: inherit; }
+  .linkish { border: 0; background: none; padding: 0 !important; color: var(--accent); text-decoration: underline;
+             cursor: pointer; font-size: inherit !important; }
   .ask { display: flex; gap: 8px; margin-bottom: 16px; }
   .ask input { flex: 1; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
   button { padding: 9px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel);
@@ -106,7 +116,7 @@
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-let current = null, currentPage = 1;
+let current = null, currentPage = 1, editing = false;
 const STATUS = {pending: "needs review", not_needed: "checks passed", approved: "approved", rejected: "rejected"};
 
 async function api(path, options = {}) {
@@ -145,7 +155,7 @@ async function upload(file) {
 
 async function openDoc(id, page = 1, focusBox = null) {
   current = await (await api(`/api/documents/${id}`)).json();
-  currentPage = page; render(focusBox); refresh();
+  currentPage = page; editing = false; render(focusBox); refresh();
 }
 
 function money(v) { return typeof v === "number" ? v.toLocaleString("en-IN", {minimumFractionDigits: 2, maximumFractionDigits: 2}) : esc(v ?? ""); }
@@ -157,12 +167,29 @@ function show(path, v) {
 function render(focusBox = null) {
   const r = current, inv = r.invoice;
   const flat = [];
-  const walk = (v, p) => {
+  const walk = (v, p) => {  // in edit mode, empty fields are listed too, so a missing value can be filled in
     if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${p}[${i}]`));
     else if (v && typeof v === "object") Object.entries(v).forEach(([k, x]) => walk(x, p ? `${p}.${k}` : k));
-    else if (v !== null && v !== undefined) flat.push([p, v]);
+    else if ((v !== null && v !== undefined) || editing) flat.push([p, v]);
   };
   walk(inv, "");
+  const status = r.review_status || (r.needs_review ? "pending" : "not_needed");
+  const corrected = new Set(r.corrected || []);
+  const dupes = (r.duplicates || []).map(d => `<li>Possible duplicate of <button class="linkish" data-open="${esc(d.document_id)}">invoice ${esc(d.invoice_number || "?")}, ${esc(d.invoice_date || "?")}, ${money(d.total)}</button> (${esc(d.reason)})</li>`).join("");
+  const reasons = r.review_reasons.filter(x => !x.startsWith("possible duplicate of")).map(x => `<li>${esc(x)}</li>`).join("");
+  const banner = {
+    approved: ["ok", "Approved by a person"], rejected: ["review", "Rejected"], not_needed: ["ok", "All checks passed"],
+    pending: ["review", corrected.size && !r.review_reasons.length ? "Corrected: approve to confirm" : "Needs review"],
+  }[status] || ["review", status];
+  const decide = status === "pending" || status === "rejected"
+    ? `<div style="margin-top:8px"><button data-review="approved">Approve</button> ${status === "pending" ? '<button data-review="rejected">Reject</button>' : ""}</div>` : "";
+  const fieldRows = flat.map(([p, v]) => editing
+    ? `<tr><td class="path">${esc(p)}</td><td colspan="2"><input data-edit="${esc(p)}" data-orig="${esc(v ?? "")}" value="${esc(v ?? "")}" placeholder="empty"></td></tr>`
+    : `<tr class="f" data-path="${esc(p)}"><td class="path">${esc(p)}</td><td>${show(p, v)}</td>
+       <td class="tier">${corrected.has(p) ? '<span class="pill corrected" title="changed by a person">corrected</span>' : `<span class="pill ${r.confidence[p] || "medium"}">${r.confidence[p] || "-"}</span>`}${r.citations[p] || corrected.has(p) ? "" : ' <span class="muted" title="not found on the page">∅</span>'}</td></tr>`).join("");
+  const fieldTools = editing
+    ? '<span class="tools"><button class="primary" id="saveEdits">Save</button> <button id="cancelEdits">Cancel</button></span>'
+    : '<span class="tools"><button id="startEdits" title="Fix values the model got wrong">Correct values</button></span>';
   const boxes = Object.values(r.citations).filter(c => c.bbox.page === currentPage).map(c => {
     const b = c.bbox, tier = r.confidence[c.path] || "medium";
     return `<div class="box ${tier}" data-path="${esc(c.path)}" style="left:${b.x0 * 100}%;top:${b.y0 * 100}%;width:${(b.x1 - b.x0) * 100}%;height:${(b.y1 - b.y0) * 100}%"></div>`;
@@ -174,15 +201,15 @@ function render(focusBox = null) {
     <div class="viewer">
       <div>${tabs}<div class="page"><img id="pageImg" alt="page ${currentPage}">${boxes}${focus}</div></div>
       <div>
-        <div class="banner ${r.needs_review ? "review" : "ok"}">
-          <b>${r.needs_review ? "Needs review" : "All checks passed"}</b>
-          ${r.needs_review ? `<ul>${r.review_reasons.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-            <div style="margin-top:8px"><button data-review="approved">Approve</button> <button data-review="rejected">Reject</button></div>` : ""}
+        <div class="banner ${banner[0]}">
+          <b>${banner[1]}</b>
+          ${dupes || (status !== "not_needed" && reasons) ? `<ul>${dupes}${status !== "not_needed" ? reasons : ""}</ul>` : ""}
+          ${corrected.size ? `<div class="muted" style="margin-top:4px">Changed by a person: ${[...corrected].map(esc).join(", ")}</div>` : ""}
+          ${decide}
         </div>
-        <div class="card"><h3>Fields</h3><table>${flat.map(([p, v]) => `
-          <tr class="f" data-path="${esc(p)}"><td class="path">${esc(p)}</td><td>${show(p, v)}</td>
-          <td class="tier"><span class="pill ${r.confidence[p] || "medium"}">${r.confidence[p] || "-"}</span>${r.citations[p] ? "" : ' <span class="muted" title="not found on the page">∅</span>'}</td></tr>`).join("")}
-        </table></div>
+        <div class="card"><h3>Fields ${fieldTools}</h3><table>${fieldRows}</table>
+          ${editing ? '<input class="note" id="editNote" placeholder="Note for the audit trail (optional)" maxlength="500"><div id="editError" class="error" style="margin-top:6px"></div>' : ""}
+        </div>
         <div class="card"><h3>Checks</h3>${r.checks.map(c => `<div class="check">${c.passed ? "✅" : "❌"} <b>${esc(c.name)}</b> <span class="muted">${esc(c.detail)}</span></div>`).join("") || '<span class="muted">No checks applied.</span>'}</div>
         <div class="muted">${u.model} · ${u.calls} call(s) · ${u.input_tokens} in / ${u.output_tokens} out tokens${u.cost_usd != null ? ` · $${u.cost_usd.toFixed(4)}` : ""} · ${u.seconds.toFixed(1)} s</div>
       </div>
@@ -192,13 +219,33 @@ function render(focusBox = null) {
   document.querySelectorAll("[data-page]").forEach(b => b.onclick = () => { currentPage = +b.dataset.page; render(); });
   document.querySelectorAll("[data-review]").forEach(b => b.onclick = async () => {
     await api(`/api/documents/${r.document_id}/review`, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({status: b.dataset.review})});
-    r.needs_review = false; r.review_reasons = []; render(); refresh();
+    r.review_status = b.dataset.review; render(); refresh();
   });
+  document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openDoc(b.dataset.open));
+  if ($("startEdits")) $("startEdits").onclick = () => { editing = true; render(); };
+  if ($("cancelEdits")) $("cancelEdits").onclick = () => { editing = false; render(); };
+  document.querySelectorAll("[data-edit]").forEach(i => i.oninput = () => i.classList.toggle("changed", i.value.trim() !== i.dataset.orig));
+  if ($("saveEdits")) $("saveEdits").onclick = async () => {
+    const changes = {};
+    document.querySelectorAll("[data-edit]").forEach(i => { if (i.value.trim() !== i.dataset.orig) changes[i.dataset.edit] = i.value.trim() || null; });
+    if (!Object.keys(changes).length) { editing = false; render(); return; }
+    try {
+      const res = await api(`/api/documents/${r.document_id}`, {method: "PATCH", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({changes, note: $("editNote").value.trim() || null})});
+      current = await res.json(); editing = false; render(); refresh();
+    } catch (e) { $("editError").textContent = e.message; }
+  };
   document.querySelectorAll("tr.f").forEach(row => {
     row.onmouseenter = () => { const c = r.citations[row.dataset.path]; if (c && c.bbox.page !== currentPage) { currentPage = c.bbox.page; render(); }
       document.querySelectorAll(`.box[data-path="${CSS.escape(row.dataset.path)}"]`).forEach(b => b.classList.add("focus")); };
     row.onmouseleave = () => document.querySelectorAll(".box.focus").forEach(b => b.dataset.path && b.classList.remove("focus"));
   });
+}
+
+function computedValue(v) {  // by_seller / by_month breakdowns are lists: show the top few
+  if (!Array.isArray(v)) return esc(v);
+  const top = v.slice(0, 5).map(g => `${esc(g.seller ?? g.buyer ?? g.month)}: ${money(g.sum_total)} (${g.invoice_count})`);
+  return `[${top.join("; ")}${v.length > 5 ? `; +${v.length - 5} more` : ""}]`;
 }
 
 function renderAnswer(md) {
@@ -223,7 +270,7 @@ $("askForm").onsubmit = async (e) => {
     const a = await (await api("/api/ask", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: q})})).json();
     const text = renderAnswer(a.answer);
     $("answer").innerHTML = `<div class="card answer"><div>${text}</div>
-      ${a.computed ? `<div class="muted" style="margin-top:6px">Computed in code: ${Object.entries(a.computed).map(([k, v]) => `${esc(k)} = ${v}`).join(", ")}</div>` : ""}
+      ${a.computed ? `<div class="muted" style="margin-top:6px">Computed in code: ${Object.entries(a.computed).map(([k, v]) => `${esc(k)} = ${computedValue(v)}`).join(", ")}</div>` : ""}
       <div>${a.sources.map((s, i) => `<span class="src" data-i="${i}">${s.id} · ${s.kind === "summary" ? "invoice" : `page ${s.page}`}</span>`).join("")}</div></div>`;
     document.querySelectorAll(".src").forEach(el => el.onclick = () => { const s = a.sources[+el.dataset.i]; openDoc(s.document_id, s.page || 1, s.bbox); });
   } catch (err) { $("answer").innerHTML = `<div class="card error">${esc(err.message)}</div>`; }

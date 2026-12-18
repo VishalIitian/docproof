@@ -1,8 +1,9 @@
 # invoicelens
 
 Read Indian GST invoices (PDFs, scans, phone photos) with a vision model, and **don't trust the answer blindly**:
-every value is found on the page and boxed, the arithmetic and GSTINs are checked, uncertain invoices go to a review
-queue, and you can ask questions across all of them with cited, computed-in-code answers.
+every value is found on the page and boxed, the arithmetic and GSTINs are checked, uncertain invoices and possible
+duplicates go to a review queue where a person corrects and approves them, and you can ask questions across all of
+them with cited, computed-in-code answers. Every correction is recorded and becomes eval data.
 
 ```
 $ invoicelens extract invoice.pdf          → JSON, with a source box and a confidence level for every value
@@ -21,6 +22,9 @@ $ invoicelens mcp                           → the same as tools for Claude Des
 | Wrong values caught by checks or low confidence | 2 of 2 | (none wrong) |
 | Tampered total / prompt injection flagged | ✅ / ✅ | ✅ / ✅ |
 | Cost per invoice | $0.0008 | $0.025 |
+
+Question answering, 13 questions over the same invoices (totals, rankings, averages, item lists, lookups, questions
+with no answer): **13 of 13** right with Haiku 5.5, about a cent in all ([details](evals/results/rag-claude-haiku-5-5.md)).
 
 ## Why not just paste invoices into ChatGPT?
 
@@ -51,12 +55,14 @@ without copying anything by hand. The gap grows with volume; at 30 invoices the 
 | OCR | Tesseract for scans and photos, after evening out lighting and straightening the tilt | `ocr.py` |
 | Checks + confidence | line items add up, tax adds up, CGST = SGST, GSTIN checksum; high / medium / low per field | `checks.py` |
 | Guardrails | file-type sniffing and size/page limits, prompt-injection scan, sanity checks, PII masked in logs, review queue | `guardrails.py` |
+| Duplicates | the same bill arriving again as a different file (same seller + invoice number, or same seller + date + total) goes to review | `duplicates.py` |
+| Corrections | a person fixes a value: re-checked, found on the page, recorded in an audit trail, approved again; approved invoices become eval labels | `corrections.py` |
 | Storage | SQLite: invoices, line items, page images, a full-text index and embeddings | `store.py` |
-| RAG | question → query plan → SQL for totals and per-supplier/month breakdowns (summed in code) or hybrid search (BM25 + embeddings, rank fusion) → cited answer | `rag.py` |
+| RAG | question → query plan → SQL for totals, averages, per-supplier/month breakdowns and item questions (computed in code) or hybrid search (BM25 + embeddings, rank fusion) → cited answer | `rag.py` |
 | Export | Excel (invoices + line items), CSV, and Tally XML (supplier ledgers and purchase vouchers) | `export.py` |
 | Web + API | FastAPI with optional API key; a single-page UI with boxes, review buttons, export and an ask box | `server.py`, `static/` |
 | MCP server | `extract_invoice`, `ask_invoices`, `search_invoices`, `list_invoices`, `review_queue` | `mcp_server.py` |
-| Evals | a synthetic invoice generator with known answers, and a scorer | `evals/` |
+| Evals | synthetic invoices with known answers; scorers for extraction and for question answering; a chat-app comparison | `evals/` |
 
 How the pieces fit, and why each design choice was made: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -86,10 +92,32 @@ uv run invoicelens extract scan.jpg --model claude-haiku-5-5
 uv run invoicelens ask "Which invoices included office chairs?"
 uv run invoicelens list
 uv run invoicelens review
+uv run invoicelens correct <document-id> total=1575 seller_gstin=27AAPFU0939F1ZV --note "checked the PDF"
+uv run invoicelens approve <document-id>                  # or --reject
+uv run invoicelens corrections                            # what people fixed, and how often the model was right
 uv run invoicelens export --format xlsx --out invoices.xlsx   # or csv, csv-items, tally, tally-ledgers
 uv run invoicelens serve                                # http://127.0.0.1:8000
-uv run pytest -q                                        # 91 tests, no network or key needed
+uv run pytest -q                                        # 105 tests, no network or key needed
 ```
+
+### Review, corrections and the feedback loop
+
+An invoice goes to review when a check fails, a value can't be found on the page, the page holds text aimed at the AI,
+or it may be a **duplicate**: an earlier invoice from the same seller with the same number, or the same date and total
+(caught even when the copy is a different file, like a photo of a PDF you already have).
+
+On the web page, open it, click **Correct values**, fix what's wrong, **Save**, then **Approve**. Each correction:
+
+- is checked (numbers must be numbers, dates YYYY-MM-DD) and looked for on the page, and every check runs again
+- is recorded with the old value, the new value, the time and your note (`GET /api/documents/{id}/corrections`)
+- puts the invoice back in review until someone approves it, even if it was approved before
+- updates the search index, the answers and the exports
+
+The corrections are also the most useful data the project collects: each one is a measured model error.
+`invoicelens corrections` shows which fields get fixed most and how often the model was right on the invoices people
+approved, and `invoicelens corrections --export-labels evals/real` turns approved invoices into an eval set
+(`uv run python evals/run_eval.py --set evals/real`). That's how the evals move from synthetic invoices to your own,
+without labeling anything by hand. `evals/real/` is gitignored: it holds real documents.
 
 ### Getting the data out
 
@@ -144,12 +172,15 @@ src/invoicelens/
   store.py         SQLite: documents, invoices, chunks, full-text and vector search
   rag.py           query planning, hybrid retrieval, cited answers
   service.py       extract + store + index, with de-duplication
+  duplicates.py    the same invoice arriving as a different file
+  corrections.py   human fixes: re-check, audit trail, feedback stats, eval labels
   export.py        Excel, CSV and Tally XML
   server.py        FastAPI
   static/          the web page
   mcp_server.py    MCP tools
   cli.py           the `invoicelens` command
-evals/             generate.py (synthetic invoices), run_eval.py (scoring), labels/, results/
+evals/             generate.py (synthetic invoices), run_eval.py (extraction), rag_eval.py (questions),
+                   vs_chat.py (vs a chat app), labels/, results/
 tests/             unit and end-to-end tests with a fake model
 ```
 
@@ -160,6 +191,8 @@ tests/             unit and end-to-end tests with a fake model
 - Single-user: there are no accounts or per-user document access. Anyone with the API key sees every invoice.
 - Phone photos: OCR still misses about a third of the values on hard photos, so those invoices often go to review
   even when the model read them right.
+- Corrections change values but can't add or remove line items.
+- The duplicate check matches sellers by GSTIN or name: a copy where both were misread would slip through.
 - The Tally export hasn't been imported into a real Tally yet, and it books each invoice to one purchase ledger
   (no per-item stock entries or per-rate ledgers).
 

@@ -14,6 +14,7 @@
 from __future__ import annotations
 
 import json
+import re
 from datetime import date
 from typing import Any, Literal
 
@@ -21,13 +22,14 @@ from pydantic import BaseModel, Field
 from rapidfuzz import fuzz
 
 from .models import BBox, ExtractionResult, Page, Usage
-from .providers import LLM, strict_schema
+from .providers import LLM, ModelError, strict_schema
 from .store import Chunk, Store
 from .textutil import page_lines
 
 MAX_QUESTION_CHARS = 500
 LINES_PER_CHUNK = 12
 RRF_K = 60
+ITEM_MATCH = 90  # rapidfuzz partial_ratio for item questions
 
 
 class QueryPlan(BaseModel):
@@ -38,6 +40,8 @@ class QueryPlan(BaseModel):
     date_to: str | None = Field(None, description="YYYY-MM-DD, inclusive")
     group_by: Literal["seller", "buyer", "month"] | None = Field(
         None, description="for aggregates broken down per seller, buyer or month (which supplier is the biggest?)")
+    item: str | None = Field(None, description="the product or service the question is about, as written ('office "
+                             "chairs'), when it asks which invoices include it or how much was spent on it")
     search_text: str = Field(description="keywords to search the invoice text for")
 
 
@@ -73,7 +77,9 @@ PLAN_SYSTEM = """You turn a question about a company's stored invoices into a qu
 - intent "aggregate": totals, sums, counts or averages ("how much did we pay Acme in March?"). Set group_by when \
 the question compares or ranks sellers, buyers or months ("which supplier did we spend most with?", "spend per month").
 - intent "list": which invoices match some filter ("show invoices from Acme this year").
-- intent "search": anything about what invoices contain (items, descriptions, addresses, terms, numbers).
+- Set item when the question is about a product or service: which invoices include it ("which invoices had office \
+chairs?": list) or how much was spent on it ("what did we spend on cables?": aggregate).
+- intent "search": anything else about what invoices say (addresses, terms, payment details, a specific number).
 - Fill seller, buyer and dates only when the question states them. Today is {today}; resolve relative dates \
 ("last month", "in March") to YYYY-MM-DD ranges, assuming the most recent such period.
 - search_text: the important words of the question, for a keyword search.
@@ -121,10 +127,24 @@ def build_chunks(doc_id: str, result: ExtractionResult, pages: list[Page]) -> li
     return chunks
 
 
-def index_document(store: Store, llm: LLM, doc_id: str, result: ExtractionResult, pages: list[Page]) -> list[str]:
+def index_document(store: Store, llm: LLM | None, doc_id: str, result: ExtractionResult,
+                   pages: list[Page]) -> list[str]:
     """Add a stored document to the RAG index. Returns warnings (embeddings are optional)."""
-    chunks = build_chunks(doc_id, result, pages)
+    return _add(store, llm, build_chunks(doc_id, result, pages))
+
+
+def reindex_document(store: Store, llm: LLM | None, doc_id: str, result: ExtractionResult,
+                     pages: list[Page] | None) -> list[str]:
+    """After a correction: rebuild the document's chunks from the corrected values. For documents stored before
+    page words were kept (pages is None), only the summary chunk can be rebuilt."""
+    store.delete_chunks(doc_id, kind="summary" if pages is None else None)
+    return _add(store, llm, build_chunks(doc_id, result, pages or []))
+
+
+def _add(store: Store, llm: LLM | None, chunks: list[Chunk]) -> list[str]:
     try:
+        if llm is None:
+            raise ModelError("no model available")
         embeddings = llm.embed([c.text for c in chunks])
         warnings = []
     except Exception as e:  # keyword search still works without embeddings
@@ -182,6 +202,16 @@ def diversify(ranked: list[Chunk], k: int) -> list[Chunk]:
     return [c for r in rounds for c in r][:k]
 
 
+def matching_items(store: Store, item: str) -> list[dict]:
+    """Line items whose description matches `item`. partial_ratio lets "office chairs" match "Ergonomic office chair"
+    and "cotton fabric" match "Cotton fabric (per metre)" without a list of synonyms."""
+    query = re.sub(r"^(?:a|an|the|any)\s+", "", item.lower().strip())
+    if len(query) < 3:
+        return []
+    return [r for r in store.line_item_rows()
+            if fuzz.partial_ratio(query, (r["description"] or "").lower()) >= ITEM_MATCH]
+
+
 def group_totals(rows: list[dict], by: str) -> list[dict]:
     """Per-group count, total and tax, largest total first, summed in code."""
     def key(r: dict) -> str:
@@ -231,15 +261,26 @@ def ask(question: str, store: Store, llm: LLM, k: int = 6) -> Answer:
                                     buyers=_resolve(plan.buyer, store.buyer_names()),
                                     date_from=plan.date_from, date_to=plan.date_to)
         rows = [r for r in rows if status.get(r["doc_id"]) != "rejected"]
+        items = matching_items(store, plan.item) if plan.item else None
+        if items is not None:
+            rows = [r for r in rows if r["doc_id"] in {i["doc_id"] for i in items}]
         computed = {
             "invoice_count": len(rows),
             "sum_total": round(sum(r["total"] or 0 for r in rows), 2),
+            "avg_total": round(sum(r["total"] or 0 for r in rows) / len(rows), 2) if rows else None,
             "sum_subtotal": round(sum(r["subtotal"] or 0 for r in rows), 2),
             "sum_tax": round(sum((r["cgst"] or 0) + (r["sgst"] or 0) + (r["igst"] or 0) for r in rows), 2),
             "invoices_pending_review": sum(status.get(r["doc_id"]) == "pending" for r in rows),
         }
         if plan.group_by:
             computed[f"by_{plan.group_by}"] = group_totals(rows, plan.group_by)
+        if items is not None:
+            kept = {r["doc_id"] for r in rows}
+            items = [i for i in items if i["doc_id"] in kept]
+            computed |= {"matching_line_items": len(items),
+                         "items_matched": sorted({i["description"] for i in items})[:10],
+                         "sum_item_amount": round(sum(i["amount"] or 0 for i in items), 2),
+                         "sum_item_quantity": round(sum(i["quantity"] or 0 for i in items), 3)}
         chunks = store.summary_chunks([r["doc_id"] for r in rows])[:30]
     else:
         found_chunks = hybrid_search(store, llm, plan.search_text or question, k)

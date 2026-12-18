@@ -40,6 +40,25 @@ def add_invoice(store, tmp_path, name, **fields):
     service.process(path, store, fake_llm(invoice={**INVOICE, **fields}))
 
 
+def test_item_questions_use_the_line_items(store, tmp_path):
+    chair = {"description": "Ergonomic office chair", "hsn_sac": None, "quantity": 3, "unit_price": 500.0,
+             "amount": 1500.0}
+    add_invoice(store, tmp_path, "a")  # Widget only
+    add_invoice(store, tmp_path, "b", invoice_number="INV-2", line_items=[chair])
+    add_invoice(store, tmp_path, "c", invoice_number="INV-3", line_items=[chair, INVOICE["line_items"][0]])
+    plan = {"intent": "list", "seller": None, "buyer": None, "date_from": None, "date_to": None, "group_by": None,
+            "item": "office chairs", "search_text": "office chairs"}
+    llm = fake_llm(plan=plan, answer={"answer": "INV-2 [S1] and INV-3 [S2].", "found": True, "cited": ["S1", "S2"]})
+    answer = rag.ask("Which invoices had office chairs?", store, llm)
+    c = answer.computed
+    assert (c["invoice_count"], c["matching_line_items"]) == (2, 2)
+    assert (c["sum_item_amount"], c["sum_item_quantity"]) == (3000.0, 6)
+    assert c["items_matched"] == ["Ergonomic office chair"] and c["avg_total"] == 1575.0
+    assert len(answer.sources) == 2
+    none = rag.ask("Which invoice had a forklift?", store, fake_llm(plan={**plan, "item": "a forklift"}))
+    assert not none.found and none.computed["invoice_count"] == 0 and none.computed["avg_total"] is None
+
+
 def test_aggregate_questions_are_computed_in_code(store, tmp_path):
     add_invoice(store, tmp_path, "a", invoice_date="2026-03-01", total=1000.0)
     add_invoice(store, tmp_path, "b", invoice_date="2026-03-15", total=2500.5)
@@ -50,8 +69,9 @@ def test_aggregate_questions_are_computed_in_code(store, tmp_path):
     answer = rag.ask("How much did we pay Acme in March?", store,
                      fake_llm(plan=plan, answer={"answer": "INR 3,500.50 [S1][S2]", "found": True,
                                                  "cited": ["S1", "S2", "S9"]}))
-    assert answer.computed == {"invoice_count": 2, "sum_total": 3500.5, "sum_subtotal": 3000.0, "sum_tax": 150.0,
-                               "invoices_pending_review": 2}  # their totals don't add up, so both await review
+    # their totals don't add up, so both await review
+    assert answer.computed == {"invoice_count": 2, "sum_total": 3500.5, "avg_total": 1750.25, "sum_subtotal": 3000.0,
+                               "sum_tax": 150.0, "invoices_pending_review": 2}
     assert [s.id for s in answer.sources] == ["S1", "S2"]  # S9 was never given, so it's dropped
     assert answer.found
 

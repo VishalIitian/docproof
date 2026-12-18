@@ -8,6 +8,8 @@ export FASTROUTER_API_KEY=...                           # or ANTHROPIC_API_KEY
 uv run python evals/run_eval.py --model claude-haiku-5-5
 uv run python evals/run_eval.py --model claude-opus-5-5
 uv run python evals/vs_chat.py --model claude-haiku-5-5   # the same model used the "paste into ChatGPT" way
+uv run python evals/rag_eval.py --model claude-haiku-5-5  # question answering, ~1 cent
+uv run python evals/run_eval.py --set evals/real          # your approved invoices (see "Your own invoices")
 ```
 
 ## The test set
@@ -55,6 +57,30 @@ be checked too. `docs/` is not committed; regenerate it.
 
 Full reports: [`results/claude-haiku-5-5.md`](results/claude-haiku-5-5.md),
 [`results/claude-opus-5-5.md`](results/claude-opus-5-5.md); per-field detail in the `.json` files next to them.
+
+## Question answering
+
+`rag_eval.py` stores the 30 invoices exactly as labeled (extraction is not being tested), then asks 13 questions with
+known answers: totals with filters, a count, an average, the top supplier, the top month, a list, which invoices
+included an item, a GSTIN lookup in the page text, and two questions whose answer is "nothing on file". Results:
+[`results/rag-claude-haiku-5-5.md`](results/rag-claude-haiku-5-5.md).
+
+- Haiku 5.5: **13 of 13**, about $0.01 for all the questions.
+- The first run got 11 of 13, and both misses were real gaps. Asked for an average, the model correctly refused to
+  divide by itself, since numbers are meant to come from code, but the code didn't compute averages; it does now.
+  Asked which invoices included cotton fabric, it found 6 of the 8: text search returns the top 6 matches, so it can
+  never list everything. Item questions now go to the line-items table, like totals do.
+
+## Your own invoices
+
+Every invoice a person approves (after correcting it or not) is a labeled example:
+
+```bash
+invoicelens corrections --export-labels evals/real     # docs/ + labels/, the label is the approved invoice
+uv run python evals/run_eval.py --set evals/real --model claude-haiku-5-5
+```
+
+`evals/real/` is gitignored, results included: it holds real documents and their values.
 
 ## Same model, without invoicelens
 

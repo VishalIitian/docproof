@@ -45,8 +45,7 @@ def run(path: str | Path, llm: LLM | None = None, model: str | None = None) -> t
 
     result = ExtractionResult(invoice=invoice, citations=citations, checks=results, confidence=confidence,
                               injection_flags=injection, pages=len(pages), usage=usage, warnings=warnings)
-    result.review_reasons = guardrails.review_reasons(result)
-    result.needs_review = bool(result.review_reasons)
+    guardrails.finalize_review(result)
     log.info("extracted %s: invoice %s from %s, total %s, review=%s", Path(path).name, invoice.invoice_number,
              invoice.seller_name, invoice.total, result.needs_review)
     return result, pages

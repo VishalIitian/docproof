@@ -1,0 +1,383 @@
+[
+  {
+    "kind": "total",
+    "q": "What is the combined total of all invoices from Bluefin Office Supplies?",
+    "correct": true,
+    "answer": "The combined total of the 3 Bluefin Office Supplies invoices is INR 278,431.06 [S1][S2][S3]. One of these invoices, [S3], is pending review.",
+    "found": true,
+    "intent": "aggregate",
+    "group_by": null,
+    "computed": {
+      "invoice_count": 3,
+      "sum_total": 278431.06,
+      "avg_total": 92810.35,
+      "sum_subtotal": 246114.5,
+      "sum_tax": 32316.96,
+      "invoices_pending_review": 1
+    },
+    "sources": 3,
+    "cites_expected": null,
+    "cost_usd": 0.00045785999999999993
+  },
+  {
+    "kind": "total",
+    "q": "What is the combined total of all the invoices?",
+    "correct": true,
+    "answer": "The combined total of the 30 matching invoices is INR 1,652,288.80 [S1] [S2] [S3] [S4] [S5] [S6] [S7] [S8] [S9] [S10] [S11] [S12] [S13] [S14] [S15] [S16] [S17] [S18] [S19] [S20] [S21] [S22] [S23] [S24] [S25] [S26] [S27] [S28] [S29] [S30]. Note that 23 of these invoices need review, so this total includes amounts that failed a check or could not be verified.",
+    "found": true,
+    "intent": "aggregate",
+    "group_by": null,
+    "computed": {
+      "invoice_count": 30,
+      "sum_total": 1652288.8,
+      "avg_total": 55076.29,
+      "sum_subtotal": 1472942.5,
+      "sum_tax": 179247.04,
+      "invoices_pending_review": 23
+    },
+    "sources": 30,
+    "cites_expected": null,
+    "cost_usd": 0.00139799
+  },
+  {
+    "kind": "total",
+    "q": "How much GST (CGST + SGST + IGST) was charged in total on invoices dated April to June 2026?",
+    "correct": true,
+    "answer": "The total GST (CGST + SGST + IGST) charged on the 8 invoices dated April to June 2026 is INR 36,014.28 [S1][S2][S3][S4][S5][S6][S7][S8]. Six of these invoices are pending review, so this total may change after verification.",
+    "found": true,
+    "intent": "aggregate",
+    "group_by": null,
+    "computed": {
+      "invoice_count": 8,
+      "sum_total": 332277.91,
+      "avg_total": 41534.74,
+      "sum_subtotal": 296263.5,
+      "sum_tax": 36014.28,
+      "invoices_pending_review": 6
+    },
+    "sources": 8,
+    "cites_expected": null,
+    "cost_usd": 0.0007787100000000001
+  },
+  {
+    "kind": "total",
+    "q": "What is the combined total of the invoices billed to Harbor Logistics?",
+    "correct": true,
+    "answer": "The combined total of the 6 invoices billed to Harbor Logistics is INR 462,592.36 [S1][S2][S3][S4][S5][S6]. Note: 2 of these invoices need review and are included in this total [S3][S4].",
+    "found": true,
+    "intent": "aggregate",
+    "group_by": null,
+    "computed": {
+      "invoice_count": 6,
+      "sum_total": 462592.36,
+      "avg_total": 77098.73,
+      "sum_subtotal": 406634.5,
+      "sum_tax": 55958.73,
+      "invoices_pending_review": 2
+    },
+    "sources": 6,
+    "cites_expected": null,
+    "cost_usd": 0.00060686
+  },
+  {
+    "kind": "count",
+    "q": "How many invoices are from Kaveri Electricals?",
+    "correct": true,
+    "answer": "There are 5 invoices from Kaveri Electricals [S1][S2][S3][S4][S5]. Note: 4 of these invoices are pending review because they failed a check or could not be verified.",
+    "found": true,
+    "intent": "aggregate",
+    "group_by": null,
+    "computed": {
+      "invoice_count": 5,
+      "sum_total": 183721.59,
+      "avg_total": 36744.32,
+      "sum_subtotal": 167886.5,
+      "sum_tax": 15835.46,
+      "invoices_pending_review": 4
+    },
+    "sources": 5,
+    "cites_expected": null,
+    "cost_usd": 0.00052162
+  },
+  {
+    "kind": "average",
+    "q": "What is the average invoice total from Lotus Stationers?",
+    "correct": true,
+    "answer": "The average invoice total from Lotus Stationers is INR 82,182.99, across 4 invoices [S1][S2][S3][S4]. Three of these invoices need review [S2][S3][S4].",
+    "found": true,
+    "intent": "aggregate",
+    "group_by": null,
+    "computed": {
+      "invoice_count": 4,
+      "sum_total": 328731.97,
+      "avg_total": 82182.99,
+      "sum_subtotal": 295136.0,
+      "sum_tax": 33595.97,
+      "invoices_pending_review": 3
+    },
+    "sources": 4,
+    "cites_expected": null,
+    "cost_usd": 0.00054252
+  },
+  {
+    "kind": "ranking",
+    "q": "Which supplier has the highest combined invoice total, and what is that total?",
+    "correct": true,
+    "answer": "Lotus Stationers has the highest combined invoice total, at INR 328,731.97 across 4 invoices [S1][S4][S19][S22]. Note: 23 of the 30 matching invoices are pending review, and this total includes three of them: [S4][S19][S22].",
+    "found": true,
+    "intent": "aggregate",
+    "group_by": "seller",
+    "computed": {
+      "invoice_count": 30,
+      "sum_total": 1652288.8,
+      "avg_total": 55076.29,
+      "sum_subtotal": 1472942.5,
+      "sum_tax": 179247.04,
+      "invoices_pending_review": 23,
+      "by_seller": [
+        {
+          "seller": "Lotus Stationers",
+          "invoice_count": 4,
+          "sum_total": 328731.97,
+          "sum_tax": 33595.97
+        },
+        {
+          "seller": "Indigo Tech Services",
+          "invoice_count": 4,
+          "sum_total": 309341.52,
+          "sum_tax": 37820.29
+        },
+        {
+          "seller": "Bluefin Office Supplies",
+          "invoice_count": 3,
+          "sum_total": 278431.06,
+          "sum_tax": 32316.96
+        },
+        {
+          "seller": "Saffron Textiles",
+          "invoice_count": 4,
+          "sum_total": 224257.09,
+          "sum_tax": 22778.79
+        },
+        {
+          "seller": "Kaveri Electricals",
+          "invoice_count": 5,
+          "sum_total": 183721.59,
+          "sum_tax": 15835.46
+        },
+        {
+          "seller": "Ganga Packaging Co",
+          "invoice_count": 4,
+          "sum_total": 167652.28,
+          "sum_tax": 16715.78
+        },
+        {
+          "seller": "Northstar Hardware Mart",
+          "invoice_count": 3,
+          "sum_total": 86480.54,
+          "sum_tax": 9302.04
+        },
+        {
+          "seller": "Acme Traders",
+          "invoice_count": 3,
+          "sum_total": 73672.75,
+          "sum_tax": 10881.75
+        }
+      ]
+    },
+    "sources": 4,
+    "cites_expected": null,
+    "cost_usd": 0.00142571
+  },
+  {
+    "kind": "ranking",
+    "q": "In which month of 2026 did we spend the most on invoices, and how much?",
+    "correct": true,
+    "answer": "January 2026 had the highest invoice spend, at INR 316,760.14 across 6 invoices [S17][S18][S19][S25][S26][S27]. Four of these January invoices (S18, S19, S26, S27) need review, and 23 of the 30 matching invoices are pending review, so this total may change.",
+    "found": true,
+    "intent": "aggregate",
+    "group_by": "month",
+    "computed": {
+      "invoice_count": 30,
+      "sum_total": 1652288.8,
+      "avg_total": 55076.29,
+      "sum_subtotal": 1472942.5,
+      "sum_tax": 179247.04,
+      "invoices_pending_review": 23,
+      "by_month": [
+        {
+          "month": "2026-01",
+          "invoice_count": 6,
+          "sum_total": 316760.14,
+          "sum_tax": 37685.64
+        },
+        {
+          "month": "2026-02",
+          "invoice_count": 3,
+          "sum_total": 171065.04,
+          "sum_tax": 17188.94
+        },
+        {
+          "month": "2026-03",
+          "invoice_count": 4,
+          "sum_total": 264098.82,
+          "sum_tax": 27356.09
+        },
+        {
+          "month": "2026-04",
+          "invoice_count": 4,
+          "sum_total": 130648.49,
+          "sum_tax": 14374.86
+        },
+        {
+          "month": "2026-05",
+          "invoice_count": 2,
+          "sum_total": 178176.54,
+          "sum_tax": 20178.54
+        },
+        {
+          "month": "2026-06",
+          "invoice_count": 2,
+          "sum_total": 23452.88,
+          "sum_tax": 1460.88
+        },
+        {
+          "month": "2026-07",
+          "invoice_count": 4,
+          "sum_total": 178650.57,
+          "sum_tax": 18138.57
+        },
+        {
+          "month": "2026-08",
+          "invoice_count": 2,
+          "sum_total": 272269.76,
+          "sum_tax": 29171.76
+        },
+        {
+          "month": "2026-09",
+          "invoice_count": 1,
+          "sum_total": 54736.66,
+          "sum_tax": 8349.66
+        },
+        {
+          "month": "2026-11",
+          "invoice_count": 2,
+          "sum_total": 62429.9,
+          "sum_tax": 5342.1
+        }
+      ]
+    },
+    "sources": 6,
+    "cites_expected": null,
+    "cost_usd": 0.0013961999999999998
+  },
+  {
+    "kind": "list",
+    "q": "List the invoice numbers of all invoices from Saffron Textiles.",
+    "correct": true,
+    "answer": "The four Saffron Textiles invoices are SA-8778 [S1], INV/2026-27/0476 [S2], 265/04/26 [S3], and INV/2026-27/0044 [S4]. Three of these invoices (SA-8778, INV/2026-27/0476, and INV/2026-27/0044) are pending review.",
+    "found": true,
+    "intent": "list",
+    "group_by": null,
+    "computed": {
+      "invoice_count": 4,
+      "sum_total": 224257.09,
+      "avg_total": 56064.27,
+      "sum_subtotal": 201378.5,
+      "sum_tax": 22778.79,
+      "invoices_pending_review": 3
+    },
+    "sources": 4,
+    "cites_expected": null,
+    "cost_usd": 0.0004485
+  },
+  {
+    "kind": "item",
+    "q": "Which invoices included cotton fabric? Give their invoice numbers.",
+    "correct": true,
+    "answer": "Eight invoices included cotton fabric (per metre): INV/2026-27/0083 [S1], 266/02/26 [S2], INV/2026-27/0386 [S3], 535/01/26 [S4], INV/2026-27/0385 [S5], INV/2026-27/0898 [S6], NO-1507 [S7], and 402/09/26 [S8]. Five of these invoices (INV/2026-27/0386, INV/2026-27/0385, INV/2026-27/0898, NO-1507, and 402/09/26) are pending review [S3][S5][S6][S7][S8].",
+    "found": true,
+    "intent": "list",
+    "group_by": null,
+    "computed": {
+      "invoice_count": 8,
+      "sum_total": 449951.32,
+      "avg_total": 56243.92,
+      "sum_subtotal": 396439.5,
+      "sum_tax": 53512.22,
+      "invoices_pending_review": 5,
+      "matching_line_items": 8,
+      "items_matched": [
+        "Cotton fabric (per metre)"
+      ],
+      "sum_item_amount": 9186.5,
+      "sum_item_quantity": 52.0
+    },
+    "sources": 8,
+    "cites_expected": [
+      8,
+      8
+    ],
+    "cost_usd": 0.00085602
+  },
+  {
+    "kind": "lookup",
+    "q": "What is the seller's GSTIN on invoice 745/03/26?",
+    "correct": true,
+    "answer": "The seller's GSTIN on invoice 745/03/26 from Lotus Stationers is 33PBPBF5145S1ZH [S1]. This source is marked NEEDS REVIEW, so verify the GSTIN before relying on it.",
+    "found": true,
+    "intent": "search",
+    "group_by": null,
+    "computed": null,
+    "sources": 1,
+    "cites_expected": [
+      1,
+      1
+    ],
+    "cost_usd": 0.0006345999999999999
+  },
+  {
+    "kind": "not found",
+    "q": "How much did we pay Tata Motors?",
+    "correct": true,
+    "answer": "I couldn't find anything about that in the stored invoices.",
+    "found": false,
+    "intent": "aggregate",
+    "group_by": null,
+    "computed": {
+      "invoice_count": 0,
+      "sum_total": 0,
+      "avg_total": null,
+      "sum_subtotal": 0,
+      "sum_tax": 0,
+      "invoices_pending_review": 0
+    },
+    "sources": 0,
+    "cites_expected": null,
+    "cost_usd": 0.00017399999999999997
+  },
+  {
+    "kind": "not found",
+    "q": "Which invoice included a forklift?",
+    "correct": true,
+    "answer": "I couldn't find anything about that in the stored invoices.",
+    "found": false,
+    "intent": "list",
+    "group_by": null,
+    "computed": {
+      "invoice_count": 0,
+      "sum_total": 0,
+      "avg_total": null,
+      "sum_subtotal": 0,
+      "sum_tax": 0,
+      "invoices_pending_review": 0,
+      "matching_line_items": 0,
+      "items_matched": [],
+      "sum_item_amount": 0,
+      "sum_item_quantity": 0
+    },
+    "sources": 0,
+    "cites_expected": null,
+    "cost_usd": 0.0001248
+  }
+]

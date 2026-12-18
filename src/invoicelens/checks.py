@@ -103,14 +103,15 @@ def _gstins(inv: Invoice) -> list[CheckResult]:
             for path in ("seller_gstin", "buyer_gstin") if (value := getattr(inv, path))]
 
 
-def score_confidence(invoice: Invoice, citations: dict[str, Citation],
-                     checks: list[CheckResult]) -> dict[str, Confidence]:
+def score_confidence(invoice: Invoice, citations: dict[str, Citation], checks: list[CheckResult],
+                     verified: set[str] | frozenset[str] = frozenset()) -> dict[str, Confidence]:
     """high: found on the page and every check covering it passed. medium: found, but no check covers it.
-    low: not found on the page, or a check covering it failed."""
+    low: not found on the page, or a check covering it failed. `verified` paths (a person corrected them) count as
+    found even where OCR can't find them on the page."""
     tiers: dict[str, Confidence] = {}
     for path in flatten(invoice):
         covering = [c for c in checks if path in c.fields]
-        found = path in citations or path.rsplit(".", 1)[-1] in UNGROUNDED_OK
+        found = path in citations or path in verified or path.rsplit(".", 1)[-1] in UNGROUNDED_OK
         if not found or any(not c.passed for c in covering):
             tiers[path] = "low"
         elif covering:

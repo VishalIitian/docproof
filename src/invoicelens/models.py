@@ -104,6 +104,15 @@ class Usage(BaseModel):
                      cost_usd=sum(costs) if costs else None, seconds=self.seconds + other.seconds)
 
 
+class Duplicate(BaseModel):
+    """An earlier stored invoice that this one may repeat."""
+    document_id: str
+    reason: str  # "same seller and invoice number" or "same seller, date and total"
+    invoice_number: str | None = None
+    invoice_date: str | None = None
+    total: float | None = None
+
+
 class ExtractionResult(BaseModel):
     invoice: Invoice
     citations: dict[str, Citation] = Field(default_factory=dict)
@@ -116,6 +125,9 @@ class ExtractionResult(BaseModel):
     document_id: str | None = None  # set once the result is stored
     usage: Usage = Field(default_factory=Usage)
     warnings: list[str] = Field(default_factory=list)
+    duplicates: list[Duplicate] = Field(default_factory=list)
+    corrected: list[str] = Field(default_factory=list)  # paths a person changed (see corrections.py)
+    review_status: str | None = None  # filled in by Store.get: pending, not_needed, approved or rejected
 
 
 def flatten(invoice: Invoice) -> dict[str, Any]:

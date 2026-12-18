@@ -2,6 +2,7 @@
 
     uv run python evals/generate.py                       # once: make the synthetic invoices and their labels
     uv run python evals/run_eval.py --model claude-haiku-5-5
+    uv run python evals/run_eval.py --set evals/real          # invoices people approved (invoicelens corrections)
 
 For every invoice it measures field accuracy, whether each citation points at the right place on the page, whether
 the confidence tiers mean something, and whether review catches the errors. Results go to
@@ -98,8 +99,9 @@ def citation_ok(result: ExtractionResult, got_path: str | None, box: list[float]
 
 def evaluate(label_path: Path, model: str) -> dict:
     label = json.loads(label_path.read_text())
-    doc = next((HERE / "docs" / f"{label_path.stem}{s}" for s in sorted(SUPPORTED_SUFFIXES)
-                if (HERE / "docs" / f"{label_path.stem}{s}").exists()), None)
+    docs = label_path.parent.parent / "docs"
+    doc = next((docs / f"{label_path.stem}{s}" for s in sorted(SUPPORTED_SUFFIXES)
+                if (docs / f"{label_path.stem}{s}").exists()), None)
     if doc is None:
         return {"name": label_path.stem, "error": "document missing: run evals/generate.py"}
     try:
@@ -139,9 +141,10 @@ def summarize(model: str, docs: list[dict]) -> str:
         lines.append(f"| {name} | {value} |")
 
     add("Field accuracy, all", pct(sum(r["correct"] for r in rows), len(rows)))
-    for variant in ("digital", "scan", "photo"):
+    for variant in ("digital", "scan", "photo", "real"):
         vr = [r for d in normal if d["variant"] == variant for r in d["rows"]]
-        add(f"Field accuracy, {variant}", pct(sum(r["correct"] for r in vr), len(vr)))
+        if vr:
+            add(f"Field accuracy, {variant}", pct(sum(r["correct"] for r in vr), len(vr)))
     add("Invoices with every field right", pct(sum(all(r["correct"] for r in d["rows"]) for d in normal), len(normal)))
     checked = [r["citation_ok"] for r in rows if r["citation_ok"] is not None]
     add("Citations on the right spot (labeled fields)", pct(sum(checked), len(checked)))
@@ -175,14 +178,18 @@ def main() -> None:
     parser.add_argument("--model", default=default_model())
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--limit", type=int, help="only the first N invoices")
+    parser.add_argument("--set", type=Path, default=HERE, help="a folder with docs/ and labels/ (default: the "
+                        "synthetic set); results go to its results/ folder")
     args = parser.parse_args()
-    labels = sorted((HERE / "labels").glob("synthetic-*.json"))[: args.limit]
+    synthetic = args.set.resolve() == HERE.resolve()
+    labels = sorted((args.set / "labels").glob("synthetic-*.json" if synthetic else "*.json"))[: args.limit]
     if not labels:
-        sys.exit("no labels: run `uv run python evals/generate.py` first")
+        sys.exit("no labels: run `uv run python evals/generate.py` first" if synthetic else
+                 f"no labels in {args.set}/labels: run `invoicelens corrections --export-labels {args.set}`")
     with ThreadPoolExecutor(args.workers) as pool:
         docs = list(pool.map(lambda p: evaluate(p, args.model), labels))
     slug = re.sub(r"[^a-z0-9.-]+", "-", args.model.lower())
-    out = HERE / "results"
+    out = args.set / "results"
     out.mkdir(exist_ok=True)
     (out / f"{slug}.json").write_text(json.dumps(docs, indent=2, default=str))
     summary = summarize(args.model, docs)

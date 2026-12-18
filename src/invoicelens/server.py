@@ -3,7 +3,9 @@
     invoicelens serve             # http://127.0.0.1:8000
 
 Routes: POST /api/extract (upload), GET /api/documents, GET /api/documents/{id}, GET /api/documents/{id}/pages/{n},
-POST /api/ask, GET /api/review, POST /api/documents/{id}/review, GET /api/stats. If INVOICELENS_API_KEY is set,
+PATCH /api/documents/{id} (correct values), GET /api/documents/{id}/corrections, GET /api/corrections,
+POST /api/ask, GET /api/review, POST /api/documents/{id}/review, GET /api/export,
+GET /api/stats. If INVOICELENS_API_KEY is set,
 every /api route needs "Authorization: Bearer <key>". It listens on 127.0.0.1 unless told otherwise.
 """
 
@@ -20,10 +22,10 @@ from typing import Annotated, Literal
 from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, HTMLResponse, Response
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
+from . import corrections, guardrails, ingest, rag, service
 from . import export as exporting
-from . import guardrails, ingest, rag, service
 from .models import ExtractionResult
 from .providers import LLM, ModelError, get_llm
 from .store import Store
@@ -35,6 +37,11 @@ class AskRequest(BaseModel):
 
 class ReviewRequest(BaseModel):
     status: Literal["approved", "rejected", "pending"]
+
+
+class CorrectionRequest(BaseModel):
+    changes: dict[str, str | float | None] = Field(description='{"total": 1575, "line_items[0].amount": "500"}')
+    note: str | None = Field(None, max_length=500)
 
 
 def create_app(store: Store | None = None, llm_factory: Callable[[], LLM] | None = None) -> FastAPI:
@@ -93,6 +100,27 @@ def create_app(store: Store | None = None, llm_factory: Callable[[], LLM] | None
         if path is None:
             raise HTTPException(404, "no such page")
         return FileResponse(path, media_type="image/png")
+
+    @app.patch("/api/documents/{doc_id}", dependencies=auth)
+    def correct(doc_id: str, body: CorrectionRequest) -> ExtractionResult:
+        if store.document_info(doc_id) is None:
+            raise HTTPException(404, "no such document")
+        try:
+            llm = make_llm()
+        except Exception:  # no key: still correct, the rebuilt chunks just get no embeddings
+            llm = None
+        try:
+            return corrections.correct(store, doc_id, body.changes, llm, body.note)
+        except corrections.CorrectionError as e:
+            raise HTTPException(422, str(e)) from e
+
+    @app.get("/api/documents/{doc_id}/corrections", dependencies=auth)
+    def document_corrections(doc_id: str) -> list[dict]:
+        return store.corrections(doc_id)
+
+    @app.get("/api/corrections", dependencies=auth)
+    def corrections_summary() -> dict:
+        return corrections.summary(store)
 
     @app.post("/api/documents/{doc_id}/review", dependencies=auth)
     def review(doc_id: str, body: ReviewRequest) -> dict:

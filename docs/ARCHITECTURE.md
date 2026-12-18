@@ -41,7 +41,7 @@ flowchart LR
 ```mermaid
 flowchart LR
     Q[question] --> P[plan<br/>LLM → intent, seller, dates]
-    P -->|aggregate / list| SQL[SQL over invoices<br/>sums computed in code]
+    P -->|aggregate / list| SQL[SQL over invoices<br/>+ item filter on line items<br/>sums computed in code]
     P -->|search| H[hybrid search<br/>BM25 + embeddings, RRF]
     H --> D[diversify<br/>one chunk per invoice first]
     D --> W[+ each invoice's summary]
@@ -52,6 +52,30 @@ flowchart LR
 
 Each stored invoice becomes chunks: one **summary** (the extracted fields as a sentence) and **page chunks** (12 lines
 of page text each, with their box, prefixed with which invoice they came from).
+
+## Review and feedback
+
+```mermaid
+flowchart LR
+    E[extraction<br/>+ checks] --> DUP[duplicate check<br/>against earlier invoices]
+    DUP -->|all clear| OK[checks passed]
+    DUP -->|any reason| R[review queue]
+    R --> C[person corrects<br/>re-checked, re-found on page,<br/>audit trail, re-indexed]
+    C --> R
+    R --> AP[approved] --> X[exports, Tally]
+    OK --> X
+    AP --> L[eval labels<br/>corrections --export-labels]
+    L --> EV[run_eval.py --set]
+```
+
+| Stage | Module | In → out |
+|---|---|---|
+| Duplicates | `duplicates.py` | invoice + store → earlier, non-rejected invoices from the same seller with the same number, or the same date and total |
+| Corrections | `corrections.py` | document + `{path: value}` → re-checked result, status `pending`, rows in `corrections` |
+| Feedback | `corrections.py` | store → corrections per field, field accuracy on approved invoices, an eval set |
+
+Pages are stored with their words and the original file, so a correction can be found on the page and an approved
+invoice can be re-extracted by the evals.
 
 ## Design decisions
 
@@ -79,7 +103,10 @@ of page text each, with their box, prefixed with which invoice they came from).
    that a person approved, and only if they balance; a wrong entry in the accounts costs far more to undo. Text from
    documents never becomes a spreadsheet formula (`=HYPERLINK(...)` in a seller name stays text), and the XML is
    built with an XML library, so names with `&` or `<` can't break the file.
-9. **Nothing counts as better until the evals say so.** Every OCR setting in `ocr.py` was chosen by measuring how
+9. **People's corrections are data, not just fixes.** Each one is recorded (old value, new value, time, note) and
+   never edited. A changed invoice needs approving again, even if it was approved before, because the approval was
+   for different values. Approved invoices become eval labels, which is the cheapest way to get real ones.
+10. **Nothing counts as better until the evals say so.** Every OCR setting in `ocr.py` was chosen by measuring how
    many true values could be found on the eval scans.
 
 ## Field paths
