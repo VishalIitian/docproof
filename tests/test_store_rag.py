@@ -117,3 +117,26 @@ def test_rejected_invoices_are_left_out_and_pending_ones_are_marked(store, tmp_p
     assert answer.computed["sum_total"] == 5575.0 and answer.computed["invoices_pending_review"] == 1
     prompt = "\n".join(p for p in llm.calls[-1][1] if isinstance(p, str))
     assert prompt.count("NEEDS REVIEW") == 1
+
+
+def test_group_by_seller_is_summed_in_code(store, tmp_path):
+    add_invoice(store, tmp_path, "a", total=1000.0)
+    add_invoice(store, tmp_path, "b", total=2500.0)
+    add_invoice(store, tmp_path, "c", total=5000.0, seller_name="Other Co")
+    plan = {"intent": "aggregate", "seller": None, "buyer": None, "date_from": None, "date_to": None,
+            "group_by": "seller", "search_text": ""}
+    llm = fake_llm(plan=plan, answer={"answer": "Other Co, INR 5,000.00", "found": True, "cited": []})
+    answer = rag.ask("Which supplier did we spend the most with?", store, llm)
+    assert answer.computed["by_seller"] == [
+        {"seller": "Other Co", "invoice_count": 1, "sum_total": 5000.0, "sum_tax": 75.0},
+        {"seller": "Acme Traders", "invoice_count": 2, "sum_total": 3500.0, "sum_tax": 150.0},
+    ]
+    assert '"by_seller"' in "\n".join(p for p in llm.calls[-1][1] if isinstance(p, str))
+
+
+def test_group_by_month_is_in_date_order():
+    rows = [{"invoice_date": "2026-03-09", "total": 5.0, "cgst": None, "sgst": None, "igst": 1.0},
+            {"invoice_date": "2026-01-02", "total": 9.0, "cgst": 1.0, "sgst": 1.0, "igst": None},
+            {"invoice_date": "2026-03-01", "total": 2.0, "cgst": None, "sgst": None, "igst": None}]
+    assert [(g["month"], g["sum_total"], g["sum_tax"]) for g in rag.group_totals(rows, "month")] == [
+        ("2026-01", 9.0, 2.0), ("2026-03", 7.0, 1.0)]

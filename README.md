@@ -22,6 +22,26 @@ $ invoicelens mcp                           → the same as tools for Claude Des
 | Tampered total / prompt injection flagged | ✅ / ✅ | ✅ / ✅ |
 | Cost per invoice | $0.0008 | $0.025 |
 
+## Why not just paste invoices into ChatGPT?
+
+For a few invoices, you can: the model reads them just as well. We measured the same model (Haiku 5.5) both ways on
+the 30 dummy invoices: upload each with a plain request and keep the replies, versus invoicelens
+([script](evals/vs_chat.py), [full results](evals/results/vs-chat-claude-haiku-5-5.md)).
+
+| | Chat, replies saved | invoicelens |
+|---|---|---|
+| Questions across all 30 invoices (sums, counts, top supplier) | 5 of 5 | 5 of 5 |
+| Prompt injection ignored and pointed out | yes | yes |
+| Tampered total noticed | in 1 of 2 runs | every run (a check in code) |
+| Misread GSTINs noticed | 0 of 2 | 2 of 2 (checksum) |
+| Grand total shown on the page | 11 of 28 (model asked for a box) | 24 of 28 |
+| Saved data | prose, dates in 3 formats | database rows: ISO dates, numbers |
+| Cost of the run | $0.050 | $0.030 |
+
+So the difference isn't reading. It's the things a model can't do for itself: notice its own misreads, behave the
+same way every time, show where each value came from, and turn a pile of bills into data you can query and export
+without copying anything by hand. The gap grows with volume; at 30 invoices the chat way still works.
+
 ## What's inside
 
 | Piece | What it does | Where |
@@ -32,7 +52,7 @@ $ invoicelens mcp                           → the same as tools for Claude Des
 | Checks + confidence | line items add up, tax adds up, CGST = SGST, GSTIN checksum; high / medium / low per field | `checks.py` |
 | Guardrails | file-type sniffing and size/page limits, prompt-injection scan, sanity checks, PII masked in logs, review queue | `guardrails.py` |
 | Storage | SQLite: invoices, line items, page images, a full-text index and embeddings | `store.py` |
-| RAG | question → query plan → SQL for totals (summed in code) or hybrid search (BM25 + embeddings, rank fusion) → cited answer | `rag.py` |
+| RAG | question → query plan → SQL for totals and per-supplier/month breakdowns (summed in code) or hybrid search (BM25 + embeddings, rank fusion) → cited answer | `rag.py` |
 | Web + API | FastAPI with optional API key; a single-page UI with boxes, review buttons and an ask box | `server.py`, `static/` |
 | MCP server | `extract_invoice`, `ask_invoices`, `search_invoices`, `list_invoices`, `review_queue` | `mcp_server.py` |
 | Evals | a synthetic invoice generator with known answers, and a scorer | `evals/` |
@@ -66,7 +86,7 @@ uv run invoicelens ask "Which invoices included office chairs?"
 uv run invoicelens list
 uv run invoicelens review
 uv run invoicelens serve                                # http://127.0.0.1:8000
-uv run pytest -q                                        # 78 tests, no network or key needed
+uv run pytest -q                                        # 80 tests, no network or key needed
 ```
 
 ### Use it from Claude (MCP)

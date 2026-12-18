@@ -7,6 +7,7 @@ uv run python evals/generate.py                         # 30 synthetic invoices 
 export FASTROUTER_API_KEY=...                           # or ANTHROPIC_API_KEY
 uv run python evals/run_eval.py --model claude-haiku-5-5
 uv run python evals/run_eval.py --model claude-opus-5-5
+uv run python evals/vs_chat.py --model claude-haiku-5-5   # the same model used the "paste into ChatGPT" way
 ```
 
 ## The test set
@@ -54,6 +55,21 @@ be checked too. `docs/` is not committed; regenerate it.
 
 Full reports: [`results/claude-haiku-5-5.md`](results/claude-haiku-5-5.md),
 [`results/claude-opus-5-5.md`](results/claude-opus-5-5.md); per-field detail in the `.json` files next to them.
+
+## Same model, without invoicelens
+
+`vs_chat.py` runs the "paste it into ChatGPT" workflow with the same model: each invoice uploaded with a plain
+request, the replies saved as notes, then all notes pasted back in to answer five questions. Results:
+[`results/vs-chat-claude-haiku-5-5.md`](results/vs-chat-claude-haiku-5-5.md).
+
+- Equal: reading values, answering the five questions (5/5 each, including sums over 30 invoices and the top
+  supplier), ignoring the prompt injection and saying so.
+- The tampered total: the plain chat pointed it out in one run and missed it in another. The check fails every time.
+- Misread GSTINs: on two phone photos both sides misread one character (same model, same photo). Nothing in the chat
+  noticed; the checksum flagged both.
+- Where the total is: the model's own box was on the right spot for 11 of 28 invoices, grounding for 24.
+- The first run of this comparison found a real gap in invoicelens: it couldn't answer "which supplier did we spend
+  the most with?" because RAG could only total over a filter. Aggregates can now be grouped by seller, buyer or month.
 
 ## What we learned
 

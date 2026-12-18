@@ -4,17 +4,18 @@
    a full-text index.
 2. Route: the model turns the question into a query plan (JSON, schema-constrained). "How much did we pay Acme in
    March?" is an aggregate; "Which invoice had the laptop repair?" is a search.
-3. Retrieve: aggregates and lists run as parameterized SQL, with the sums computed in code (models are unreliable
-   at arithmetic). Searches use hybrid retrieval: BM25 keyword search plus embedding similarity, merged with
-   reciprocal rank fusion.
+3. Retrieve: aggregates and lists run as parameterized SQL, with the sums (and per-seller/buyer/month breakdowns)
+   computed in code: exact however many invoices match, and only the result goes to the model. Searches use hybrid
+   retrieval: BM25 keyword search plus embedding similarity, merged with reciprocal rank fusion.
 4. Answer: the model answers only from the numbered sources and cites them; citations that don't match a source
    are dropped, and with no sources the answer is "not found" rather than a guess.
 """
 
 from __future__ import annotations
 
+import json
 from datetime import date
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 from rapidfuzz import fuzz
@@ -35,6 +36,8 @@ class QueryPlan(BaseModel):
     buyer: str | None = Field(None, description="buyer (customer) name the question is about, as written")
     date_from: str | None = Field(None, description="YYYY-MM-DD, inclusive")
     date_to: str | None = Field(None, description="YYYY-MM-DD, inclusive")
+    group_by: Literal["seller", "buyer", "month"] | None = Field(
+        None, description="for aggregates broken down per seller, buyer or month (which supplier is the biggest?)")
     search_text: str = Field(description="keywords to search the invoice text for")
 
 
@@ -59,7 +62,7 @@ class Answer(BaseModel):
     found: bool
     sources: list[Source]
     plan: QueryPlan | None = None
-    computed: dict[str, float | int] | None = None
+    computed: dict[str, Any] | None = None
     usage: Usage = Field(default_factory=Usage)
 
 
@@ -67,7 +70,8 @@ PLAN_SCHEMA = strict_schema(QueryPlan)
 ANSWER_SCHEMA = strict_schema(AnswerDraft)
 
 PLAN_SYSTEM = """You turn a question about a company's stored invoices into a query plan.
-- intent "aggregate": totals, sums, counts or averages ("how much did we pay Acme in March?").
+- intent "aggregate": totals, sums, counts or averages ("how much did we pay Acme in March?"). Set group_by when \
+the question compares or ranks sellers, buyers or months ("which supplier did we spend most with?", "spend per month").
 - intent "list": which invoices match some filter ("show invoices from Acme this year").
 - intent "search": anything about what invoices contain (items, descriptions, addresses, terms, numbers).
 - Fill seller, buyer and dates only when the question states them. Today is {today}; resolve relative dates \
@@ -178,6 +182,24 @@ def diversify(ranked: list[Chunk], k: int) -> list[Chunk]:
     return [c for r in rounds for c in r][:k]
 
 
+def group_totals(rows: list[dict], by: str) -> list[dict]:
+    """Per-group count, total and tax, largest total first, summed in code."""
+    def key(r: dict) -> str:
+        if by == "month":
+            return (r["invoice_date"] or "unknown")[:7]
+        return r[f"{by}_name"] or "unknown"
+
+    groups: dict[str, dict] = {}
+    for r in rows:
+        g = groups.setdefault(key(r), {by: key(r), "invoice_count": 0, "sum_total": 0.0, "sum_tax": 0.0})
+        g["invoice_count"] += 1
+        g["sum_total"] += r["total"] or 0
+        g["sum_tax"] += (r["cgst"] or 0) + (r["sgst"] or 0) + (r["igst"] or 0)
+    out = [{**g, "sum_total": round(g["sum_total"], 2), "sum_tax": round(g["sum_tax"], 2)} for g in groups.values()]
+    order = (lambda g: g[by]) if by == "month" else (lambda g: -g["sum_total"])
+    return sorted(out, key=order)
+
+
 def _resolve(name: str | None, known: list[str]) -> list[str] | None:
     """Stored names that a name in the question refers to ("acme" -> ["Acme Traders"]). None means no filter."""
     if not name:
@@ -203,7 +225,7 @@ def ask(question: str, store: Store, llm: LLM, k: int = 6) -> Answer:
     # invoices still waiting for review say so.
     status = {d["id"]: d["review_status"] for d in store.list_documents()}
     chunks: list[Chunk] = []
-    computed: dict[str, float | int] | None = None
+    computed: dict[str, Any] | None = None
     if plan.intent in ("aggregate", "list"):
         rows = store.query_invoices(sellers=_resolve(plan.seller, store.seller_names()),
                                     buyers=_resolve(plan.buyer, store.buyer_names()),
@@ -216,6 +238,8 @@ def ask(question: str, store: Store, llm: LLM, k: int = 6) -> Answer:
             "sum_tax": round(sum((r["cgst"] or 0) + (r["sgst"] or 0) + (r["igst"] or 0) for r in rows), 2),
             "invoices_pending_review": sum(status.get(r["doc_id"]) == "pending" for r in rows),
         }
+        if plan.group_by:
+            computed[f"by_{plan.group_by}"] = group_totals(rows, plan.group_by)
         chunks = store.summary_chunks([r["doc_id"] for r in rows])[:30]
     else:
         found_chunks = hybrid_search(store, llm, plan.search_text or question, k)
@@ -234,7 +258,7 @@ def ask(question: str, store: Store, llm: LLM, k: int = 6) -> Answer:
     context = "\n\n".join(f"[{s.id}] ({label(s)})\n{s.text}" for s in sources)
     parts = [f"Question: {question}"]
     if computed is not None:
-        parts.append("COMPUTED over the matching invoices: " + ", ".join(f"{k} = {v}" for k, v in computed.items()))
+        parts.append("COMPUTED over the matching invoices:\n" + json.dumps(computed, indent=1, ensure_ascii=False))
     parts.append(f"<sources>\n{context}\n</sources>")
     data, usage2 = llm.json(ANSWER_SYSTEM, parts, ANSWER_SCHEMA, "answer", max_tokens=2000)
     draft = AnswerDraft.model_validate(data)

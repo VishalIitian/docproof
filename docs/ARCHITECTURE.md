@@ -55,17 +55,21 @@ of page text each, with their box, prefixed with which invoice they came from).
 
 ## Design decisions
 
-1. **The model returns values, never boxes.** Vision models are unreliable at pixel coordinates. The model fills the
-   schema; grounding finds each value among the words on the page and takes the box from there. A value that can't
+1. **The model returns values, never boxes.** Asked directly where the grand total is, Haiku 5.5 put its box on the
+   right spot for 11 of 28 invoices; grounding got 24 (`evals/vs_chat.py`). The model fills the schema; grounding finds each value among the words on the page and takes the box from there. A value that can't
    be found is a warning sign, not something to hide.
-2. **Checks are code, not another model call.** "Do the line items add up?" has an exact answer. So does a GSTIN's
-   check character: in the evals it caught both digits the model misread on phone photos.
+2. **Checks are code, not another model call.** "Do the line items add up?" has an exact answer, every time. Asked
+   plainly to extract a tampered invoice, the same model pointed out the wrong total in one run and missed it in the
+   next. A GSTIN's check character is also exact: it caught both digits the model misread on phone photos, which the
+   model, having misread them, had no way to notice.
 3. **Confidence comes from evidence.** We don't ask the model how sure it is. `high`: found on the page and every
    check covering it passed. `medium`: found, but no check covers it. `low`: not found, or a check failed.
 4. **When we can't verify, we say so.** Anything low-confidence, any failed check, any injection-looking text sends
    the invoice to the review queue. Answers that rely on unreviewed invoices say so; rejected invoices are left out.
-5. **Numbers in answers are computed, not generated.** For "how much did we pay X", the plan becomes a parameterized
-   SQL query and the sums are done in Python; the model only phrases the result. Models are bad at adding 14 numbers.
+5. **Numbers in answers are computed, not generated.** For "how much did we pay X" or "which supplier is biggest",
+   the plan becomes a parameterized SQL query and the sums are done in Python; the model only phrases the result.
+   Current models add up 30 totals correctly too (measured), but code stays exact at 3,000 invoices, and sending one
+   computed number is cheaper than pasting every invoice into the prompt.
 6. **The document is data.** The system prompt says so, injection-looking lines are flagged, and the model's output
    is constrained to the schema, so a hostile invoice can at worst get a wrong value, which the checks then catch.
 7. **Boxes are normalized** (0–1, origin top-left), so they don't depend on render DPI.
