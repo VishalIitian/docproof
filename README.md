@@ -53,7 +53,8 @@ without copying anything by hand. The gap grows with volume; at 30 invoices the 
 | Guardrails | file-type sniffing and size/page limits, prompt-injection scan, sanity checks, PII masked in logs, review queue | `guardrails.py` |
 | Storage | SQLite: invoices, line items, page images, a full-text index and embeddings | `store.py` |
 | RAG | question → query plan → SQL for totals and per-supplier/month breakdowns (summed in code) or hybrid search (BM25 + embeddings, rank fusion) → cited answer | `rag.py` |
-| Web + API | FastAPI with optional API key; a single-page UI with boxes, review buttons and an ask box | `server.py`, `static/` |
+| Export | Excel (invoices + line items), CSV, and Tally XML (supplier ledgers and purchase vouchers) | `export.py` |
+| Web + API | FastAPI with optional API key; a single-page UI with boxes, review buttons, export and an ask box | `server.py`, `static/` |
 | MCP server | `extract_invoice`, `ask_invoices`, `search_invoices`, `list_invoices`, `review_queue` | `mcp_server.py` |
 | Evals | a synthetic invoice generator with known answers, and a scorer | `evals/` |
 
@@ -85,9 +86,24 @@ uv run invoicelens extract scan.jpg --model claude-haiku-5-5
 uv run invoicelens ask "Which invoices included office chairs?"
 uv run invoicelens list
 uv run invoicelens review
+uv run invoicelens export --format xlsx --out invoices.xlsx   # or csv, csv-items, tally, tally-ledgers
 uv run invoicelens serve                                # http://127.0.0.1:8000
-uv run pytest -q                                        # 80 tests, no network or key needed
+uv run pytest -q                                        # 91 tests, no network or key needed
 ```
+
+### Getting the data out
+
+- **Excel** (`--format xlsx`): an Invoices sheet and a Line items sheet, real dates and numbers, one row per
+  invoice with its review status. Rejected invoices are left out. Also `csv` and `csv-items`.
+- **Tally** (Tally Prime, XML import via Gateway of Tally → Import): first `--format tally-ledgers` (a ledger per
+  supplier, under Sundry Creditors), then `--format tally` (a purchase voucher per invoice: the supplier is credited
+  the total against the bill number; purchase, input CGST/SGST/IGST and any round-off are debited). Only invoices
+  that passed their checks or that you approved are included, and only if they balance; skipped ones are listed.
+  Your company needs ledgers named Purchase, Input CGST, Input SGST, Input IGST and Round Off, or name yours:
+  `--ledger purchase="Purchase @ 18%" --ledger igst="IGST Input"`.
+
+The Tally files follow Tally's XML import format but haven't been imported into a real Tally yet: **try them in a test
+company first.** Every export is also on the web page and at `GET /api/export?format=...`.
 
 ### Use it from Claude (MCP)
 
@@ -128,6 +144,7 @@ src/invoicelens/
   store.py         SQLite: documents, invoices, chunks, full-text and vector search
   rag.py           query planning, hybrid retrieval, cited answers
   service.py       extract + store + index, with de-duplication
+  export.py        Excel, CSV and Tally XML
   server.py        FastAPI
   static/          the web page
   mcp_server.py    MCP tools
@@ -143,6 +160,8 @@ tests/             unit and end-to-end tests with a fake model
 - Single-user: there are no accounts or per-user document access. Anyone with the API key sees every invoice.
 - Phone photos: OCR still misses about a third of the values on hard photos, so those invoices often go to review
   even when the model read them right.
+- The Tally export hasn't been imported into a real Tally yet, and it books each invoice to one purchase ledger
+  (no per-item stock entries or per-rate ledgers).
 
 ## Credits
 

@@ -56,8 +56,9 @@ of page text each, with their box, prefixed with which invoice they came from).
 ## Design decisions
 
 1. **The model returns values, never boxes.** Asked directly where the grand total is, Haiku 5.5 put its box on the
-   right spot for 11 of 28 invoices; grounding got 24 (`evals/vs_chat.py`). The model fills the schema; grounding finds each value among the words on the page and takes the box from there. A value that can't
-   be found is a warning sign, not something to hide.
+   right spot for 11 of 28 invoices; grounding got 24 (`evals/vs_chat.py`). The model fills the schema; grounding
+   finds each value among the words on the page and takes the box from there. A value that can't be found is a
+   warning sign, not something to hide.
 2. **Checks are code, not another model call.** "Do the line items add up?" has an exact answer, every time. Asked
    plainly to extract a tampered invoice, the same model pointed out the wrong total in one run and missed it in the
    next. A GSTIN's check character is also exact: it caught both digits the model misread on phone photos, which the
@@ -73,7 +74,12 @@ of page text each, with their box, prefixed with which invoice they came from).
 6. **The document is data.** The system prompt says so, injection-looking lines are flagged, and the model's output
    is constrained to the schema, so a hostile invoice can at worst get a wrong value, which the checks then catch.
 7. **Boxes are normalized** (0–1, origin top-left), so they don't depend on render DPI.
-8. **Nothing counts as better until the evals say so.** Every OCR setting in `ocr.py` was chosen by measuring how
+8. **Exports are stricter the closer they get to the books.** Excel and CSV include invoices still waiting for review,
+   marked as such: a spreadsheet is where people check things. Tally only takes invoices that passed their checks or
+   that a person approved, and only if they balance; a wrong entry in the accounts costs far more to undo. Text from
+   documents never becomes a spreadsheet formula (`=HYPERLINK(...)` in a seller name stays text), and the XML is
+   built with an XML library, so names with `&` or `<` can't break the file.
+9. **Nothing counts as better until the evals say so.** Every OCR setting in `ocr.py` was chosen by measuring how
    many true values could be found on the eval scans.
 
 ## Field paths

@@ -19,9 +19,10 @@ from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse, Response
 from pydantic import BaseModel
 
+from . import export as exporting
 from . import guardrails, ingest, rag, service
 from .models import ExtractionResult
 from .providers import LLM, ModelError, get_llm
@@ -111,6 +112,17 @@ def create_app(store: Store | None = None, llm_factory: Callable[[], LLM] | None
             raise HTTPException(422, str(e)) from e
         except ModelError as e:
             raise HTTPException(502, f"model error: {e}") from e
+
+    @app.get("/api/export", dependencies=auth)
+    def export(format: str = "xlsx", date_from: str | None = None, date_to: str | None = None,
+               include_pending: bool | None = None) -> Response:
+        try:
+            out = exporting.export(store, format, date_from, date_to, include_pending)
+        except ValueError as e:
+            raise HTTPException(422, str(e)) from e
+        return Response(out.data, media_type=out.media_type, headers={
+            "Content-Disposition": f'attachment; filename="{out.filename}"',
+            "X-Exported-Count": str(out.count), "X-Skipped-Count": str(len(out.skipped))})
 
     @app.get("/api/stats", dependencies=auth)
     def stats() -> dict:

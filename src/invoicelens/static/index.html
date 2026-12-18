@@ -22,6 +22,8 @@
   .drop { border: 1.5px dashed #b9c0c9; border-radius: 10px; padding: 18px; text-align: center; color: var(--muted);
           cursor: pointer; }
   .drop.over { border-color: var(--accent); background: #eef2fd; }
+  .exports { display: flex; flex-wrap: wrap; gap: 6px; }
+  .exports button { padding: 6px 10px; font-size: 13px; }
   .doc { padding: 8px 10px; border-radius: 8px; cursor: pointer; margin-top: 4px; }
   .doc:hover, .doc.active { background: #eef2fd; }
   .doc .t { font-weight: 600; }
@@ -82,7 +84,14 @@
     <div class="drop" id="drop">Drop an invoice here or click to upload<br><small>PDF, PNG, JPG, TIFF, WebP</small></div>
     <input type="file" id="file" accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff,.webp" hidden>
     <div id="status" class="muted" style="margin:10px 0"></div>
-    <h3 style="margin-top:12px">Invoices</h3>
+    <h3 style="margin-top:14px">Export</h3>
+    <div class="exports">
+      <button data-export="xlsx" title="All invoices except rejected ones, with their review status">Excel</button>
+      <button data-export="tally-ledgers" title="Supplier ledgers: import these into Tally first">Tally suppliers</button>
+      <button data-export="tally" title="Purchase vouchers for checked or approved invoices">Tally vouchers</button>
+    </div>
+    <div id="exportStatus" class="muted" style="font-size:12px;margin-top:4px"></div>
+    <h3 style="margin-top:14px">Invoices</h3>
     <div id="docs"></div>
   </aside>
   <main>
@@ -219,6 +228,20 @@ $("askForm").onsubmit = async (e) => {
     document.querySelectorAll(".src").forEach(el => el.onclick = () => { const s = a.sources[+el.dataset.i]; openDoc(s.document_id, s.page || 1, s.bbox); });
   } catch (err) { $("answer").innerHTML = `<div class="card error">${esc(err.message)}</div>`; }
 };
+
+document.querySelectorAll("[data-export]").forEach(b => b.onclick = async () => {
+  $("exportStatus").textContent = "Preparing…";
+  try {
+    const res = await api(`/api/export?format=${b.dataset.export}`);
+    const name = (res.headers.get("Content-Disposition") || "").match(/filename="(.+)"/)?.[1] || "export";
+    const link = Object.assign(document.createElement("a"), {href: URL.createObjectURL(await res.blob()), download: name});
+    link.click();
+    const skipped = +res.headers.get("X-Skipped-Count");
+    $("exportStatus").textContent = `${res.headers.get("X-Exported-Count")} exported` +
+      (skipped ? `, ${skipped} skipped (incomplete, or the amounts don't add up)` : "") +
+      (b.dataset.export === "tally" ? ". Not yet tried in a real Tally: import into a test company first." : "");
+  } catch (e) { $("exportStatus").innerHTML = `<span class="error">${esc(e.message)}</span>`; }
+});
 
 const drop = $("drop");
 drop.onclick = () => $("file").click();
