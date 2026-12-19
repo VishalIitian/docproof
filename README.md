@@ -66,13 +66,16 @@ without copying anything by hand. The gap grows with volume; at 30 invoices the 
 
 How the pieces fit, and why each design choice was made: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+Everything in one place (features, the ChatGPT comparison, every eval, design decisions, resume bullets and
+interview questions): [docs/GUIDE.md](docs/GUIDE.md).
+
 ## Setup
 
 Requires [uv](https://docs.astral.sh/uv/), Python 3.12+, and Tesseract for scans and photos
 (`brew install tesseract` or `sudo apt install tesseract-ocr`).
 
 ```bash
-git clone https://github.com/vishalkhandare4444-ui/invoicelens && cd invoicelens
+git clone https://github.com/VishalIitian/invoicelens && cd invoicelens
 uv sync
 ```
 
