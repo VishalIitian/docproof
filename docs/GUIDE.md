@@ -45,17 +45,17 @@ An invoice passes seven steps. The vision model is called only in step 3; every 
 
 ```mermaid
 flowchart TD
-    A["1. Upload: PDF, scan or photo<br/>file type from its bytes, 20 MB and 10-page limits"] --> B["2. Ingest: pages and words<br/>PDF text layer, or Tesseract OCR for scans and photos"]
-    B --> C["3. Extract with a vision model<br/>strict JSON schema; instruction-like text flagged, never obeyed"]
-    C --> D["4. Ground: cite every value<br/>each value found among the page words; the model never outputs boxes"]
-    D --> E["5. Check and score, in code<br/>line items, tax, CGST = SGST, GSTIN checksum; high, medium or low confidence"]
-    E --> F["6. Duplicate check<br/>same seller and number, or same seller, date and total"]
-    F --> G["7. Store<br/>SQLite: invoices, line items, page words, original file, full-text index, embeddings"]
-    G --> R["Review queue<br/>low confidence, failed check, injection or duplicate;<br/>a person corrects or approves, with an audit trail"]
-    R -- "a correction is re-grounded and re-checked" --> D
-    G --> Q["Ask questions (RAG)<br/>totals in SQL, search for the rest, cited answers"]
-    G --> X["Export<br/>Excel, CSV, Tally XML"]
-    G --> M["Web page, API and MCP"]
+    A["1. Upload<br/>PDF, scan or photo"] --> B["2. Ingest<br/>page words; OCR for scans"]
+    B --> C["3. Extract<br/>vision model, strict JSON"]
+    C --> D["4. Ground<br/>find each value on the page"]
+    D --> E["5. Check and score<br/>GST maths, GSTIN checksum"]
+    E --> F["6. Duplicate check"]
+    F --> G["7. Store in SQLite"]
+    G --> R["Review queue<br/>a person corrects or approves"]
+    R -- "correction: re-ground, re-check" --> D
+    G --> Q["Ask questions (RAG)"]
+    G --> X["Export: Excel, CSV, Tally"]
+    G --> M["Web page, API, MCP"]
     style E stroke-width:3px
 ```
 
