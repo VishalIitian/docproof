@@ -136,6 +136,41 @@ that catch a tampered statement before anyone asks a question about it, and a re
 Left as they are: OCR reads the photo's deposit as "1,60.000", so that answer is flagged rather than proven (docproof
 says to check it). Run to run, a claim or two may add a date its quote doesn't show and come out "not proven".
 
+## Real scanned documents (DocVQA)
+
+The sets above are made up, so they can't say how docproof does on real pages. `docvqa_eval.py` takes 50 questions
+at random (fixed seed) from the DocVQA validation set: real scanned pages from the UCSF Industry Documents Library
+(letters, forms, tables, flyers, many typewritten or faxed decades ago), with answers written by people. Each page
+is uploaded with no type given and the question asked about that page; the same model also gets the page image and
+question the chat way. The pages stay in the gitignored `evals/real/`; `--fetch` downloads them (about 15 MB).
+Results: [`results/docvqa-claude-haiku-5-5.md`](results/docvqa-claude-haiku-5-5.md).
+
+| Haiku 5.5, 50 real pages | docproof | Chat way |
+|---|---|---|
+| Right answer | 34 | 49 |
+| Right, and every claim proven on the page | 29 | (nothing is checked) |
+| Quotes not on the page | 5 of 62 | 15 of 63 |
+| Marked proven but not the people's answer | 6 (below) | |
+| Cost | $0.10 | $0.02 |
+
+**docproof loses on old scans, and the reason is clear.** Its answer step reads the page's OCR text, not the page
+image. On these pages OCR is poor (a median of 118 words found per page, one page with a single word), so docproof
+often couldn't find the answer, or quoted the OCR's misreading: "Paserell" for Pascrell, "1044" for 1944. The quote
+check then "proved" them, because the OCR text really does say that. The chat way looks at the image itself and got
+49. On the other side, the chat way's quotes were off the page 15 times out of 63, where docproof's were off 5 times.
+
+Of the 6 "proven but not the people's answer": 2 are OCR misreadings proven against OCR text (above), 1 a cut-off
+quote, 1 a wrong answer (it named the largest number in a column, not the project the question meant), 1 half
+right ("Propose Designation" for "Propose Priority Designation"), and 1 right answer the scoring missed ("Kay
+Carter" for "Ms. Kay Carter").
+
+What this calls for: on scans and photos, give the answer step the page images as well as the text, keep checking
+quotes against the OCR words, and when the OCR reads a number differently from the model, mark the claim "check
+this" instead of proven. Not done yet.
+
+The scoring counts an answer right if it contains one of the people's answers, which is looser than DocVQA's own
+ANLS metric, so these numbers can't be compared with published DocVQA results.
+
 ## Your own invoices
 
 Every invoice a person approves (after correcting it or not) is a labeled example:

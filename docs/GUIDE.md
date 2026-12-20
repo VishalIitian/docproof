@@ -155,7 +155,9 @@ Each of these was found by a measurement, then fixed (with a test) and measured 
 | No way to answer "top supplier"; item questions found 6 of 8 | Breakdowns by seller, buyer, month; item questions go to the line-items table | 11 of 13 to 13 of 13 |
 | The eval itself checked the chat's quotes on scans against pages with no OCR words | Check both sides against the same stored pages | The chat's "37% fabricated quotes" became 0%: the headline was wrong, and the fix made docproof look worse |
 
-**The limit to own in an interview:** synthetic documents are too easy, so real-world accuracy is unknown. The corrections loop exists to fix that: approved invoices become a real test set (`docproof corrections --export-labels`).
+**Real pages (DocVQA).** On 50 random questions about real old scans, docproof got 34 right (29 fully proven) and the same model looking at the image the chat way got 49. docproof answers from OCR text, which is poor on these pages, so it missed answers and even "proved" OCR misreadings against the OCR text ("1044" for 1944). Its quotes were off the page less often (5 of 62 vs 15 of 63). The fix: give the answer step the page image on scans, and flag a claim when the OCR reads its number differently.
+
+**The limit to own in an interview:** the synthetic documents are too easy, and the real-page test shows answers from OCR text lose to the model reading the image. The corrections loop exists to fix that: approved invoices become a real test set (`docproof corrections --export-labels`).
 
 ## Design decisions
 
@@ -195,7 +197,7 @@ One idea runs through all of them: the model reads, code verifies, and a person 
 
 **Limits today**
 
-- Tested only on synthetic, clean documents; real ones (handwriting, stamps, long scanned contracts) will be harder.
+- On real old scans (DocVQA), answers built from OCR text got 34 of 50 right versus 49 for the model reading the image.
 - The number check proves a claim's numbers are printed in its quote, not that each is attributed right: a claim that swapped a row's amount and balance from the same quoted line would pass.
 - Agreements and letters have no arithmetic to check: their claims are proven by quotes alone.
 - Phone photos: OCR can misread a character ("1,60.000"); the claim is then flagged rather than proven.
@@ -303,7 +305,9 @@ Short answers with real numbers. Practise saying them out loud; an interviewer w
 
 **Who would use this?** Anyone checking documents for decisions: tenants and landlords, HR reviewing offer letters, accountants with bills and bank statements, small finance teams.
 
-**What would you build next?** A real-document eval, attribution checks for numbers, and document comparison.
+**Tell me something the real-document test showed.** On 50 real DocVQA scans docproof got 34 right and the plain model 49, because docproof answered from OCR text. The checks were working, but checking against bad OCR can prove a misreading. That's why the next step is reading the image while answering and flagging claims where OCR and model disagree.
+
+**What would you build next?** Answers that read the page image on scans, attribution checks for numbers, and document comparison.
 
 ## How to run it
 

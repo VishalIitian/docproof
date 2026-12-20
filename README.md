@@ -39,6 +39,12 @@ agreement, minutes, bank statements; 5 of them scans or photos) plus 3 invoices,
 | Tampered bank statement | caught when read, and every answer about it says so |
 | Cost of the whole run | $0.08 |
 
+**Real scanned pages**: 50 random questions from DocVQA (old typewritten and faxed company documents, answers
+written by people; [report](evals/results/docvqa-claude-haiku-5-5.md)). docproof got 34 right, 29 of them fully
+proven; the same model looking at the page image the chat way got 49. docproof answers from the OCR text, and OCR on
+these pages is poor: reading the page image while answering is the next fix. Its quotes were off the page 5 times in
+62, the chat way's 15 in 63.
+
 **Invoices**: 30 GST invoices, 703 fields ([report](evals/results/claude-haiku-5-5.md)):
 
 | | Claude Haiku 5.5 | Claude Opus 5.5 |
@@ -235,8 +241,8 @@ tests/             unit and end-to-end tests with a fake model
 
 ## Limits
 
-- Tested on made-up documents from a few layouts. Real ones (handwriting, stamps, long scanned contracts, wrapped
-  tables) will be harder; measure on real ones you're allowed to use before relying on it.
+- On real old scans (DocVQA) it answers worse than the model looking at the image (34 vs 49 of 50), because answers
+  are built from OCR text. Measure on your own documents before relying on it.
 - The number check proves a claim's numbers are printed in its quote, not that each is attributed right: a claim
   that swapped two numbers from the same quoted line would pass. Quotes are kept to the line that states the fact.
 - Key facts and answers about documents other than invoices and statements have no arithmetic to check: they are
