@@ -18,7 +18,7 @@ docproof answers questions about any document (PDFs, scans, phone photos) and pr
 
 **The 60-second pitch.** “It answers questions about any document, and doesn't ask you to trust it. The model answers in claims with quotes; code finds every quote on the page, boxes it, and checks every number against it, and anything it can't prove is marked as such. Totals are computed in code. Invoices and bank statements get their arithmetic checked, so a statement whose balances don't add up is caught on upload. You can pull fields from a stack of agreements into Excel, each value proven. I measured all of it, including a head-to-head against pasting the same pages into a chat app, and the honest result is that the model reads equally well both ways; the difference is the checking.”
 
-**Stack:** Python 3.12, FastAPI, SQLite (with full-text search), Tesseract OCR, rapidfuzz, Claude Haiku 5.5 and Opus 5.5 through FastRouter (an OpenAI-compatible gateway), an MCP server, pytest and GitHub Actions. Code: [github.com/VishalIitian/docproof](https://github.com/VishalIitian/docproof) (private). It was built with Claude Code as a pair programmer; this guide is what you need to explain every part yourself.
+**Stack:** Python 3.12, FastAPI, SQLite (with full-text search), Tesseract OCR, rapidfuzz, Claude Haiku 5.5 and Opus 5.5 through FastRouter (an OpenAI-compatible gateway), an MCP server, pytest and GitHub Actions. Code: [github.com/VishalIitian/docproof](https://github.com/VishalIitian/docproof). It was built with Claude Code as a pair programmer; this guide is what you need to explain every part yourself.
 
 ## Features
 
