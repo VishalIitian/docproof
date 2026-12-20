@@ -40,7 +40,7 @@
   td input { width: 100%; box-sizing: border-box; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px;
              font: inherit; }
   td input.changed { border-color: var(--accent); background: #eef2fd; }
-  .note { width: 100%; box-sizing: border-box; margin-top: 8px; padding: 6px 8px; border: 1px solid var(--line);
+  .edit-note { width: 100%; box-sizing: border-box; margin-top: 8px; padding: 6px 8px; border: 1px solid var(--line);
           border-radius: 6px; font: inherit; }
   .linkish { border: 0; background: none; padding: 0 !important; color: var(--accent); text-decoration: underline;
              cursor: pointer; font-size: inherit !important; }
@@ -81,43 +81,73 @@
   .check { margin: 3px 0; }
   h3 { margin: 0 0 8px; font-size: 14px; }
   .error { color: var(--low); }
+  .pill.type { background: #eef0f3; color: #4a5562; }
+  .pill.weak { background: #fdf4e0; color: #9a6b00; }
+  .pill.verified, .pill.computed, .pill.extracted { background: #e7f6ee; color: var(--high); }
+  .pill.unverified, .pill.not_found { background: #fdecec; color: var(--low); }
+  .pill.note, .pill.missing { background: #eef0f3; color: var(--muted); }
+  .box.verified { border-color: var(--high); background: #1f9d5512; }
+  .box.weak { border-color: var(--medium); background: #d6940012; }
+  .box.unverified { border-color: var(--low); background: #d6454512; }
+  select { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); font: inherit; background: var(--panel); }
+  .claims { list-style: none; padding: 0; margin: 0; }
+  .claims li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .claims li:last-child { border-bottom: 0; }
+  .claims .problem { color: var(--low); font-size: 12px; margin-top: 2px; }
+  .claims .note-text { color: var(--muted); font-style: italic; }
+  .summary { margin: 0 0 6px; }
+  textarea { width: 100%; box-sizing: border-box; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px;
+             font: 12px ui-monospace, Menlo, monospace; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 </style>
 </head>
 <body>
 <header>
   <h1>docproof</h1>
-  <span class="muted">invoice fields with a source box for every value</span>
+  <span class="muted">answers and data from any document, every value proven on the page</span>
   <span class="stats" id="stats"></span>
 </header>
 <div class="layout">
   <aside>
-    <div class="drop" id="drop">Drop an invoice here or click to upload<br><small>PDF, PNG, JPG, TIFF, WebP</small></div>
+    <div class="drop" id="drop">Drop a document here or click to upload<br><small>PDF, scan or photo: PDF, PNG, JPG, TIFF, WebP</small></div>
     <input type="file" id="file" accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff,.webp" hidden>
+    <div class="row" style="margin-top:8px"><span class="muted">Type</span>
+      <select id="docType"><option value="">Detect it</option><option value="invoice">Invoice</option>
+        <option value="bank_statement">Bank statement</option><option value="other">Other document</option></select></div>
     <div id="status" class="muted" style="margin:10px 0"></div>
     <h3 style="margin-top:14px">Export</h3>
     <div class="exports">
       <button data-export="xlsx" title="All invoices except rejected ones, with their review status">Excel</button>
       <button data-export="tally-ledgers" title="Supplier ledgers: import these into Tally first">Tally suppliers</button>
       <button data-export="tally" title="Purchase vouchers for checked or approved invoices">Tally vouchers</button>
+      <button data-export="xlsx-statements" title="Bank statements and every transaction">Statements</button>
     </div>
     <div id="exportStatus" class="muted" style="font-size:12px;margin-top:4px"></div>
-    <h3 style="margin-top:14px">Invoices</h3>
+    <h3 style="margin-top:14px">Documents</h3>
     <div id="docs"></div>
   </aside>
   <main>
     <form class="ask" id="askForm">
-      <input id="question" placeholder="Ask about your invoices, e.g. How much did we pay Acme Traders in total?" maxlength="500">
+      <input id="question" placeholder="Ask anything, e.g. How much notice does the tenant need to give?" maxlength="500">
+      <select id="scope" title="Which documents to answer from"><option value="all">All documents</option></select>
+      <label class="muted" title="Leave claims that couldn't be proven out of the answer" style="align-self:center;white-space:nowrap"><input type="checkbox" id="strict"> proven only</label>
       <button class="primary">Ask</button>
     </form>
     <div id="answer"></div>
-    <div id="view"><div class="card muted">Upload an invoice or pick one from the list.</div></div>
+    <div id="view"><div class="card muted">Upload a document or pick one from the list. Every answer and every value comes with the words on the page that prove it.</div></div>
   </main>
 </div>
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-let current = null, currentPage = 1, editing = false;
+let current = null, currentPage = 1, editing = false, templates = {}, fieldSet = "rent_agreement", fieldValues = [];
 const STATUS = {pending: "needs review", not_needed: "checks passed", approved: "approved", rejected: "rejected"};
+const TYPE = {invoice: "Invoice", bank_statement: "Statement", other: "Document"};
+const CLAIM = {verified: "verified", computed: "computed", extracted: "from checked fields", weak: "weak",
+               unverified: "not proven", note: "note"};
+const FACT = {high: ["proven", "the quote is on the page and contains the value"],
+              medium: ["close", "something close to the quote is on the page"],
+              low: ["not proven", "the quote isn't on the page, or the value isn't in it"]};
 
 async function api(path, options = {}) {
   const key = localStorage.getItem("docproof-key");
@@ -130,49 +160,61 @@ async function api(path, options = {}) {
   if (!res.ok) throw new Error((await res.json().catch(() => ({}))).detail || res.statusText);
   return res;
 }
+const postJson = (path, body) => api(path, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
 
 async function refresh() {
   const [docs, stats] = await Promise.all([api("/api/documents").then(r => r.json()), api("/api/stats").then(r => r.json())]);
-  $("stats").textContent = `${stats.documents} invoices · ${stats.pending_review} to review · ${stats.chunks} indexed chunks`;
+  $("stats").textContent = `${stats.documents} documents · ${stats.pending_review} to review · ${stats.chunks} indexed chunks`;
   $("docs").innerHTML = docs.map(d => `
     <div class="doc ${current && current.document_id === d.id ? "active" : ""}" data-id="${d.id}">
-      <div class="t">${esc(d.seller_name || d.filename)}</div>
-      <div class="s">${esc(d.invoice_number || "")} · ${esc(d.invoice_date || "")} · ${esc(d.currency || "")} ${money(d.total)}</div>
+      <div class="t">${esc(d.title || d.seller_name || d.filename)}</div>
+      <div class="s"><span class="pill type">${TYPE[d.doc_type] || "Document"}</span>
+        ${d.doc_type === "invoice" ? `${esc(d.invoice_number || "")} · ${esc(d.invoice_date || "")} · ${esc(d.currency || "")} ${money(d.total)}` : esc(d.filename)}</div>
       <span class="pill ${d.review_status === "pending" || d.review_status === "rejected" ? "review" : "ok"}">${STATUS[d.review_status] || esc(d.review_status)}</span>
-    </div>`).join("") || '<div class="muted">No invoices yet.</div>';
+    </div>`).join("") || '<div class="muted">No documents yet.</div>';
   document.querySelectorAll(".doc").forEach(el => el.onclick = () => openDoc(el.dataset.id));
 }
 
 async function upload(file) {
   $("status").textContent = `Reading ${file.name}… (the model takes 10-60 s)`;
   const form = new FormData(); form.append("file", file);
+  const type = $("docType").value;
   try {
-    const result = await (await api("/api/extract", {method: "POST", body: form})).json();
+    const result = await (await api(`/api/extract${type ? `?doc_type=${type}` : ""}`, {method: "POST", body: form})).json();
     $("status").textContent = "";
-    current = result; currentPage = 1; render(); refresh();
+    current = result; currentPage = 1; fieldValues = []; await loadFieldValues(); render(); refresh();
   } catch (e) { $("status").innerHTML = `<span class="error">${esc(e.message)}</span>`; }
 }
 
-async function openDoc(id, page = 1, focusBox = null) {
+async function openDoc(id, page = 1, focus = []) {
   current = await (await api(`/api/documents/${id}`)).json();
-  currentPage = page; editing = false; render(focusBox); refresh();
+  currentPage = page; editing = false; await loadFieldValues(); render(focus); refresh();
+}
+
+async function loadFieldValues() {  // values already extracted for this document with the chosen field set
+  fieldValues = [];
+  if (!current || !current.document_id) return;
+  const rows = await (await api(`/api/fields/${encodeURIComponent(fieldSet)}?document_id=${current.document_id}`)).json();
+  fieldValues = rows.map(r => ({...r, boxes: r.bbox ? [r.bbox] : []}));
 }
 
 function money(v) { return typeof v === "number" ? v.toLocaleString("en-IN", {minimumFractionDigits: 2, maximumFractionDigits: 2}) : esc(v ?? ""); }
 function show(path, v) {
   if (typeof v !== "number") return esc(v);
-  return /quantity$/.test(path) ? v.toLocaleString("en-IN") : money(v);
+  return /(quantity|^page)$/.test(path) ? v.toLocaleString("en-IN") : money(v);
 }
+const boxHtml = (b, cls, path = "") => `<div class="box ${cls}" ${path ? `data-path="${esc(path)}"` : ""} style="left:${b.x0 * 100}%;top:${b.y0 * 100}%;width:${(b.x1 - b.x0) * 100}%;height:${(b.y1 - b.y0) * 100}%"></div>`;
 
-function render(focusBox = null) {
-  const r = current, inv = r.invoice;
+function render(focus = []) {
+  const r = current;
+  const data = r.doc_type === "bank_statement" ? r.statement : r.doc_type === "other" ? null : r.invoice;
   const flat = [];
   const walk = (v, p) => {  // in edit mode, empty fields are listed too, so a missing value can be filled in
     if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${p}[${i}]`));
     else if (v && typeof v === "object") Object.entries(v).forEach(([k, x]) => walk(x, p ? `${p}.${k}` : k));
     else if ((v !== null && v !== undefined) || editing) flat.push([p, v]);
   };
-  walk(inv, "");
+  if (data) walk(data, "");
   const status = r.review_status || (r.needs_review ? "pending" : "not_needed");
   const corrected = new Set(r.corrected || []);
   const dupes = (r.duplicates || []).map(d => `<li>Possible duplicate of <button class="linkish" data-open="${esc(d.document_id)}">invoice ${esc(d.invoice_number || "?")}, ${esc(d.invoice_date || "?")}, ${money(d.total)}</button> (${esc(d.reason)})</li>`).join("");
@@ -183,6 +225,7 @@ function render(focusBox = null) {
   }[status] || ["review", status];
   const decide = status === "pending" || status === "rejected"
     ? `<div style="margin-top:8px"><button data-review="approved">Approve</button> ${status === "pending" ? '<button data-review="rejected">Reject</button>' : ""}</div>` : "";
+
   const fieldRows = flat.map(([p, v]) => editing
     ? `<tr><td class="path">${esc(p)}</td><td colspan="2"><input data-edit="${esc(p)}" data-orig="${esc(v ?? "")}" value="${esc(v ?? "")}" placeholder="empty"></td></tr>`
     : `<tr class="f" data-path="${esc(p)}"><td class="path">${esc(p)}</td><td>${show(p, v)}</td>
@@ -190,35 +233,57 @@ function render(focusBox = null) {
   const fieldTools = editing
     ? '<span class="tools"><button class="primary" id="saveEdits">Save</button> <button id="cancelEdits">Cancel</button></span>'
     : '<span class="tools"><button id="startEdits" title="Fix values the model got wrong">Correct values</button></span>';
-  const boxes = Object.values(r.citations).filter(c => c.bbox.page === currentPage).map(c => {
-    const b = c.bbox, tier = r.confidence[c.path] || "medium";
-    return `<div class="box ${tier}" data-path="${esc(c.path)}" style="left:${b.x0 * 100}%;top:${b.y0 * 100}%;width:${(b.x1 - b.x0) * 100}%;height:${(b.y1 - b.y0) * 100}%"></div>`;
+  const factRows = (r.key_facts || []).map((f, i) => {
+    const p = `key_facts[${i}]`, [label, why] = FACT[r.confidence[p] || "low"];
+    return `<tr class="f" data-path="${p}"><td>${esc(f.label)}</td><td>${esc(f.value)}</td>
+      <td class="tier"><span class="pill ${r.confidence[p] || "low"}" title="${why}">${label}</span></td></tr>`;
   }).join("");
-  const focus = focusBox && focusBox.page === currentPage ? `<div class="box focus" style="left:${focusBox.x0 * 100}%;top:${focusBox.y0 * 100}%;width:${(focusBox.x1 - focusBox.x0) * 100}%;height:${(focusBox.y1 - focusBox.y0) * 100}%"></div>` : "";
+  const typed = data ? `<div class="card"><h3>Fields ${fieldTools}</h3><table>${fieldRows}</table>
+      ${editing ? '<input class="edit-note" id="editNote" placeholder="Note for the audit trail (optional)" maxlength="500"><div id="editError" class="error" style="margin-top:6px"></div>' : ""}</div>
+    <div class="card"><h3>Checks</h3>${r.checks.map(c => `<div class="check">${c.passed ? "✅" : "❌"} <b>${esc(c.name)}</b> <span class="muted">${esc(c.detail)}</span></div>`).join("") || '<span class="muted">No checks applied.</span>'}</div>`
+    : `<div class="card"><h3>Key facts</h3>${factRows ? `<table>${factRows}</table>` : '<span class="muted">None found.</span>'}
+       <div class="muted" style="margin-top:6px">Each fact's quote was looked for on the page: hover a row to see where it is.</div></div>`;
+
+  const options = Object.keys(templates).map(n => `<option value="${esc(n)}" ${n === fieldSet ? "selected" : ""}>${esc(n.replace(/_/g, " "))}</option>`).join("")
+    + `<option value="custom" ${fieldSet === "custom" ? "selected" : ""}>your own fields…</option>`;
+  const valueRows = fieldValues.map(v => `<tr class="f" data-path="field:${esc(v.name)}"><td class="path">${esc(v.name)}</td><td>${show(v.name, v.value)}</td>
+      <td class="tier"><span class="pill ${v.status}" title="${esc(v.problem || v.quote || "")}">${esc(v.status)}</span></td></tr>`).join("");
+  const custom = `<div class="card"><h3>Custom fields</h3>
+      <div class="row"><select id="fieldSet">${options}</select><button id="runFields">Extract</button><span id="fieldsStatus" class="muted"></span></div>
+      <textarea id="ownFields" rows="3" style="margin-top:8px" ${fieldSet === "custom" ? "" : "hidden"} placeholder="one per line: name:type:description&#10;monthly_rent:money:rent per month&#10;lock_in:text:lock-in period"></textarea>
+      ${valueRows ? `<table style="margin-top:8px">${valueRows}</table><div class="muted" style="margin-top:6px">verified: the quote is on the page and contains the value. <button class="linkish" id="fieldsTable">Table for every document (Excel)</button></div>` : ""}</div>`;
+
+  const boxes = Object.values(r.citations).filter(c => c.bbox.page === currentPage)
+    .map(c => boxHtml(c.bbox, r.confidence[c.path] || "medium", c.path)).join("")
+    + fieldValues.flatMap(v => v.boxes.filter(b => b.page === currentPage).map(b => boxHtml(b, v.status, `field:${v.name}`))).join("");
+  const focused = (focus || []).filter(b => b.page === currentPage).map(b => boxHtml(b, "focus")).join("");
   const tabs = r.pages > 1 ? `<div class="tabs">${Array.from({length: r.pages}, (_, i) => `<button data-page="${i + 1}" class="${i + 1 === currentPage ? "primary" : ""}">Page ${i + 1}</button>`).join("")}</div>` : "";
   const u = r.usage;
   $("view").innerHTML = `
     <div class="viewer">
-      <div>${tabs}<div class="page"><img id="pageImg" alt="page ${currentPage}">${boxes}${focus}</div></div>
+      <div>${tabs}<div class="page"><img id="pageImg" alt="page ${currentPage}">${boxes}${focused}</div></div>
       <div>
+        <div class="card"><span class="pill type">${TYPE[r.doc_type] || "Document"}</span> <b>${esc(r.title || "")}</b>
+          ${r.summary ? `<p class="summary muted">${esc(r.summary)}</p>` : ""}</div>
         <div class="banner ${banner[0]}">
           <b>${banner[1]}</b>
           ${dupes || (status !== "not_needed" && reasons) ? `<ul>${dupes}${status !== "not_needed" ? reasons : ""}</ul>` : ""}
           ${corrected.size ? `<div class="muted" style="margin-top:4px">Changed by a person: ${[...corrected].map(esc).join(", ")}</div>` : ""}
           ${decide}
         </div>
-        <div class="card"><h3>Fields ${fieldTools}</h3><table>${fieldRows}</table>
-          ${editing ? '<input class="note" id="editNote" placeholder="Note for the audit trail (optional)" maxlength="500"><div id="editError" class="error" style="margin-top:6px"></div>' : ""}
-        </div>
-        <div class="card"><h3>Checks</h3>${r.checks.map(c => `<div class="check">${c.passed ? "✅" : "❌"} <b>${esc(c.name)}</b> <span class="muted">${esc(c.detail)}</span></div>`).join("") || '<span class="muted">No checks applied.</span>'}</div>
+        ${typed}
+        ${custom}
         <div class="muted">${u.model} · ${u.calls} call(s) · ${u.input_tokens} in / ${u.output_tokens} out tokens${u.cost_usd != null ? ` · $${u.cost_usd.toFixed(4)}` : ""} · ${u.seconds.toFixed(1)} s</div>
       </div>
     </div>`;
+  const scope = $("scope").value;
+  $("scope").innerHTML = `<option value="all">All documents</option><option value="doc">This document</option>`;
+  $("scope").value = scope === "doc" ? "doc" : "all";
   api(`/api/documents/${r.document_id}/pages/${currentPage}`).then(res => res.blob())
     .then(blob => { $("pageImg").src = URL.createObjectURL(blob); });  // fetched, so the API key header is sent
   document.querySelectorAll("[data-page]").forEach(b => b.onclick = () => { currentPage = +b.dataset.page; render(); });
   document.querySelectorAll("[data-review]").forEach(b => b.onclick = async () => {
-    await api(`/api/documents/${r.document_id}/review`, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({status: b.dataset.review})});
+    await postJson(`/api/documents/${r.document_id}/review`, {status: b.dataset.review});
     r.review_status = b.dataset.review; render(); refresh();
   });
   document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openDoc(b.dataset.open));
@@ -235,59 +300,95 @@ function render(focusBox = null) {
       current = await res.json(); editing = false; render(); refresh();
     } catch (e) { $("editError").textContent = e.message; }
   };
+  $("fieldSet").onchange = async () => { fieldSet = $("fieldSet").value; await loadFieldValues(); render(); };
+  $("runFields").onclick = runFields;
+  if ($("fieldsTable")) $("fieldsTable").onclick = () => download(`/api/fields/${encodeURIComponent(fieldSet)}/export`, $("fieldsStatus"));
   document.querySelectorAll("tr.f").forEach(row => {
-    row.onmouseenter = () => { const c = r.citations[row.dataset.path]; if (c && c.bbox.page !== currentPage) { currentPage = c.bbox.page; render(); }
-      document.querySelectorAll(`.box[data-path="${CSS.escape(row.dataset.path)}"]`).forEach(b => b.classList.add("focus")); };
+    const path = row.dataset.path;
+    row.onmouseenter = () => {
+      const c = r.citations[path], v = fieldValues.find(x => `field:${x.name}` === path);
+      const page = c ? c.bbox.page : v && v.boxes[0] ? v.boxes[0].page : null;
+      if (page && page !== currentPage) { currentPage = page; render(); }
+      document.querySelectorAll(`.box[data-path="${CSS.escape(path)}"]`).forEach(b => b.classList.add("focus"));
+    };
     row.onmouseleave = () => document.querySelectorAll(".box.focus").forEach(b => b.dataset.path && b.classList.remove("focus"));
   });
 }
 
-function computedValue(v) {  // by_seller / by_month breakdowns are lists: show the top few
-  if (!Array.isArray(v)) return esc(v);
-  const top = v.slice(0, 5).map(g => `${esc(g.seller ?? g.buyer ?? g.month)}: ${money(g.sum_total)} (${g.invoice_count})`);
-  return `[${top.join("; ")}${v.length > 5 ? `; +${v.length - 5} more` : ""}]`;
+async function runFields() {
+  const body = {document_ids: [current.document_id]};
+  if (fieldSet === "custom") {
+    const lines = $("ownFields").value.split("\n").map(l => l.trim()).filter(Boolean);
+    if (!lines.length) { $("fieldsStatus").textContent = "Add a field per line first."; return; }
+    body.name = "custom";
+    body.fields = lines.map(l => { const [name, type, ...rest] = l.split(":"); return {name: name.trim(), type: (type || "text").trim(), description: rest.join(":").trim()}; });
+  } else body.template = fieldSet;
+  $("fieldsStatus").textContent = "Reading…";
+  try {
+    const [result] = await (await postJson("/api/fields", body)).json();
+    if (result.error) throw new Error(result.error);
+    fieldValues = result.values;
+    render();
+    const check = fieldValues.filter(v => v.status === "weak" || v.status === "unverified").length;
+    $("fieldsStatus").textContent = check ? `${check} to check by hand` : "every value found is proven";
+  } catch (e) { $("fieldsStatus").innerHTML = `<span class="error">${esc(e.message)}</span>`; }
 }
 
-function renderAnswer(md) {
-  // a small, safe subset of markdown: escape everything first, then bold, bullets and [S1] badges
-  const lines = esc(md).split("\n");
-  let html = "", inList = false;
-  for (const raw of lines) {
-    const line = raw.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[(S\d+)\]/g, '<b class="cite">[$1]</b>');
-    const item = line.match(/^\s*[-*] (.*)/);
-    if (item) { if (!inList) { html += "<ul>"; inList = true; } html += `<li>${item[1]}</li>`; continue; }
-    if (inList) { html += "</ul>"; inList = false; }
-    html += line.trim() ? `<p>${line}</p>` : "";
-  }
-  return html + (inList ? "</ul>" : "");
+function computedValue(v) {  // breakdowns are lists: show the top few
+  if (v && typeof v === "object" && !Array.isArray(v)) return `${esc(v.description ?? "")} ${esc(v.date ?? "")} ${money(v.amount)}`;
+  if (!Array.isArray(v)) return esc(v);
+  const top = v.slice(0, 5).map(g => g.description ? `${esc(g.date)} ${esc(g.description)} ${money(g.debit ?? g.credit)}`
+    : `${esc(g.seller ?? g.buyer ?? g.month)}: ${money(g.sum_total)} (${g.invoice_count})`);
+  return `[${top.join("; ")}${v.length > 5 ? `; +${v.length - 5} more` : ""}]`;
 }
 
 $("askForm").onsubmit = async (e) => {
   e.preventDefault();
   const q = $("question").value.trim(); if (!q) return;
-  $("answer").innerHTML = '<div class="card muted">Thinking…</div>';
+  const body = {question: q, drop_unverified: $("strict").checked};
+  if ($("scope").value === "doc" && current) body.document_ids = [current.document_id];
+  $("answer").innerHTML = '<div class="card muted">Thinking, then checking every quote on the page…</div>';
   try {
-    const a = await (await api("/api/ask", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: q})})).json();
-    const text = renderAnswer(a.answer);
-    $("answer").innerHTML = `<div class="card answer"><div>${text}</div>
-      ${a.computed ? `<div class="muted" style="margin-top:6px">Computed in code: ${Object.entries(a.computed).map(([k, v]) => `${esc(k)} = ${computedValue(v)}`).join(", ")}</div>` : ""}
-      <div>${a.sources.map((s, i) => `<span class="src" data-i="${i}">${s.id} · ${s.kind === "summary" ? "invoice" : `page ${s.page}`}</span>`).join("")}</div></div>`;
-    document.querySelectorAll(".src").forEach(el => el.onclick = () => { const s = a.sources[+el.dataset.i]; openDoc(s.document_id, s.page || 1, s.bbox); });
+    const a = await (await postJson("/api/ask", body)).json();
+    const facts = a.claims.filter(c => c.kind !== "note");
+    const unproven = a.claims.filter(c => !["verified", "computed", "extracted", "note"].includes(c.status)).length;
+    const head = !a.found ? ["review", "Not found in the documents"]
+      : a.verified ? ["ok", `Every claim is proven: ${facts.length} found on the page or computed in code`]
+      : ["review", `Not fully proven: ${unproven} of ${a.claims.length} claims could not be checked against the page`];
+    const items = a.claims.filter(c => !body.drop_unverified || ["verified", "computed", "extracted", "note"].includes(c.status)).map(c => {
+      const i = a.claims.indexOf(c);
+      const chips = c.evidence.map((ev, j) => ev.document_id ? `<span class="src" data-c="${i}" data-e="${j}" title="${esc(ev.matched || ev.quote)}">${esc(ev.source)}${ev.page ? ` · page ${ev.page}` : ""}</span>` : "").join("");
+      return `<li><span class="pill ${c.status}">${CLAIM[c.status]}</span> <span class="${c.kind === "note" ? "note-text" : ""}">${esc(c.text)}</span> ${chips}
+        ${c.problems.map(p => `<div class="problem">${esc(p)}</div>`).join("")}</li>`;
+    }).join("");
+    $("answer").innerHTML = `<div class="card answer"><div class="banner ${head[0]}"><b>${head[1]}</b></div>
+      <ul class="claims">${items || `<li>${esc(a.answer)}</li>`}</ul>
+      ${a.computed ? `<div class="muted" style="margin-top:6px">Computed in code: ${Object.entries(a.computed).map(([k, v]) => `${esc(k)} = ${computedValue(v)}`).join(", ")}</div>` : ""}</div>`;
+    document.querySelectorAll(".src[data-c]").forEach(el => el.onclick = () => {
+      const ev = a.claims[+el.dataset.c].evidence[+el.dataset.e];
+      openDoc(ev.document_id, ev.page || 1, ev.boxes || []);
+    });
   } catch (err) { $("answer").innerHTML = `<div class="card error">${esc(err.message)}</div>`; }
 };
 
-document.querySelectorAll("[data-export]").forEach(b => b.onclick = async () => {
-  $("exportStatus").textContent = "Preparing…";
+async function download(path, statusEl) {
+  statusEl.textContent = "Preparing…";
   try {
-    const res = await api(`/api/export?format=${b.dataset.export}`);
+    const res = await api(path);
     const name = (res.headers.get("Content-Disposition") || "").match(/filename="(.+)"/)?.[1] || "export";
-    const link = Object.assign(document.createElement("a"), {href: URL.createObjectURL(await res.blob()), download: name});
-    link.click();
-    const skipped = +res.headers.get("X-Skipped-Count");
-    $("exportStatus").textContent = `${res.headers.get("X-Exported-Count")} exported` +
-      (skipped ? `, ${skipped} skipped (incomplete, or the amounts don't add up)` : "") +
-      (b.dataset.export === "tally" ? ". Not yet tried in a real Tally: import into a test company first." : "");
-  } catch (e) { $("exportStatus").innerHTML = `<span class="error">${esc(e.message)}</span>`; }
+    Object.assign(document.createElement("a"), {href: URL.createObjectURL(await res.blob()), download: name}).click();
+    statusEl.textContent = "";
+    return res;
+  } catch (e) { statusEl.innerHTML = `<span class="error">${esc(e.message)}</span>`; }
+}
+
+document.querySelectorAll("[data-export]").forEach(b => b.onclick = async () => {
+  const res = await download(`/api/export?format=${b.dataset.export}`, $("exportStatus"));
+  if (!res) return;
+  const skipped = +res.headers.get("X-Skipped-Count");
+  $("exportStatus").textContent = `${res.headers.get("X-Exported-Count")} exported` +
+    (skipped ? `, ${skipped} skipped (incomplete, or the amounts don't add up)` : "") +
+    (b.dataset.export === "tally" ? ". Not yet tried in a real Tally: import into a test company first." : "");
 });
 
 const drop = $("drop");
@@ -296,6 +397,7 @@ $("file").onchange = () => $("file").files[0] && upload($("file").files[0]);
 drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
 drop.ondragleave = () => drop.classList.remove("over");
 drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("over"); e.dataTransfer.files[0] && upload(e.dataTransfer.files[0]); };
+api("/api/fields/templates").then(r => r.json()).then(t => { templates = t; }).catch(() => {});
 refresh().catch(e => $("status").innerHTML = `<span class="error">${esc(e.message)}</span>`);
 </script>
 </body>
