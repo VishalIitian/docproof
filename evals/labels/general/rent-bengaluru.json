@@ -1,0 +1,44 @@
+{
+  "doc_type": "other",
+  "template": "rent_agreement",
+  "fields": {
+    "landlord": "Prakash Rao",
+    "tenant": "Nikhil Verma",
+    "property_address": "House No. 7, 2nd Cross, Indiranagar, Bengaluru 560038",
+    "start_date": "2026-06-15",
+    "term": "11 months",
+    "monthly_rent": 32000,
+    "security_deposit": 160000,
+    "rent_due_day": "1st",
+    "rent_increase": "5%",
+    "lock_in_period": null,
+    "notice_period": "2 months"
+  },
+  "questions": [
+    {
+      "q": "By how much will the rent increase on renewal?",
+      "expect": [
+        [
+          "5%"
+        ]
+      ],
+      "source": "Term: 11 months from 15 June 2026. The rent will increase by 5% on renewal.",
+      "page": 1
+    },
+    {
+      "q": "How much is the deposit?",
+      "expect": [
+        [
+          "1,60,000"
+        ]
+      ],
+      "source": "Deposit: Rs. 1,60,000 (five months' rent), refundable on vacating.",
+      "page": 1
+    },
+    {
+      "q": "Is the house furnished?",
+      "not_found": true
+    }
+  ],
+  "variant": "photo"
+}

@@ -117,11 +117,21 @@ def same_row(a: BBox, b: BBox) -> bool:
     return abs(_center(a) - _center(b)) <= 0.6 * height
 
 
+def _row(word: Word) -> float:
+    """Where the word's line sits: from OCR on the straightened page when known, else the box's middle."""
+    return word.row if word.row is not None else _center(word.bbox)
+
+
+def _same_line(a: Word, b: Word) -> bool:
+    height = max(a.bbox.y1 - a.bbox.y0, b.bbox.y1 - b.bbox.y0, 1e-6)
+    return a.bbox.page == b.bbox.page and abs(_row(a) - _row(b)) <= 0.6 * height
+
+
 def page_lines(words: list[Word]) -> list[Line]:
     """Group a page's words into lines, top to bottom, each left to right."""
     lines: list[Line] = []
-    for word in sorted(words, key=lambda w: (w.bbox.page, _center(w.bbox), w.bbox.x0)):
-        if lines and same_row(lines[-1].words[-1].bbox, word.bbox):
+    for word in sorted(words, key=lambda w: (w.bbox.page, _row(w), w.bbox.x0)):
+        if lines and _same_line(lines[-1].words[-1], word):
             lines[-1].words.append(word)
         else:
             lines.append(Line([word]))

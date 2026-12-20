@@ -105,7 +105,7 @@ def evaluate(label_path: Path, model: str) -> dict:
     if doc is None:
         return {"name": label_path.stem, "error": "document missing: run evals/generate.py"}
     try:
-        result = pipeline.extract(doc, llm=get_llm(model))
+        result = pipeline.extract(doc, llm=get_llm(model), doc_type="invoice")
     except Exception as e:  # one failure shouldn't stop the run
         return {"name": label_path.stem, "error": f"{type(e).__name__}: {e}"}
     expected = Invoice.model_validate(label)

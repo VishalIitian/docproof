@@ -20,7 +20,7 @@
 | Prompt injection: flagged for review | yes |
 | Cost per invoice (mean) | $0.0008 |
 | Total cost of this run | $0.025 |
-| Seconds per invoice (mean) | 4.4 |
+| Seconds per invoice (mean) | 5.1 |
 
 Wrong fields:
 - synthetic-01: buyer_gstin expected '07LVYMR0769O1Z7', got '07LVYMR0789O1Z7'

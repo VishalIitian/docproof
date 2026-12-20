@@ -244,8 +244,8 @@
     "failed_checks": [],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.0008263200000000001,
-    "seconds": 4.5035020830109715,
+    "cost_usd": 0.0007512,
+    "seconds": 4.117178667000189,
     "tokens": 5144
   },
   {
@@ -462,9 +462,9 @@
     ],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.0007694500000000001,
-    "seconds": 5.024798250058666,
-    "tokens": 3451
+    "cost_usd": 0.00071885,
+    "seconds": 4.917907917000775,
+    "tokens": 3359
   },
   {
     "name": "synthetic-02",
@@ -711,9 +711,9 @@
     "failed_checks": [],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.00091157,
-    "seconds": 4.417812792002223,
-    "tokens": 5311
+    "cost_usd": 0.0007727,
+    "seconds": 4.40132583400009,
+    "tokens": 5199
   },
   {
     "name": "synthetic-03",
@@ -1032,9 +1032,9 @@
     "failed_checks": [],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.0010192600000000001,
-    "seconds": 6.246345084044151,
-    "tokens": 4670
+    "cost_usd": 0.0008276,
+    "seconds": 4.836264042000039,
+    "tokens": 4472
   },
   {
     "name": "synthetic-04",
@@ -1317,9 +1317,9 @@
     "failed_checks": [],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.0009345600000000001,
-    "seconds": 4.403717000037432,
-    "tokens": 5416
+    "cost_usd": 0.0008431,
+    "seconds": 5.403288041999986,
+    "tokens": 5403
   },
   {
     "name": "synthetic-05",
@@ -1505,9 +1505,9 @@
     "failed_checks": [],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.0006175,
-    "seconds": 3.380186832975596,
-    "tokens": 3287
+    "cost_usd": 0.0005885,
+    "seconds": 4.571834291999949,
+    "tokens": 3229
   },
   {
     "name": "synthetic-06",
@@ -1682,9 +1682,9 @@
     "failed_checks": [],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.0007576,
-    "seconds": 2.8767240840243176,
-    "tokens": 5128
+    "cost_usd": 0.00078881,
+    "seconds": 4.390222209000058,
+    "tokens": 5047
   },
   {
     "name": "synthetic-07",
@@ -1931,9 +1931,9 @@
     "failed_checks": [],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.0007925999999999999,
-    "seconds": 4.631267625023611,
-    "tokens": 4402
+    "cost_usd": 0.00088561,
+    "seconds": 6.093902833000357,
+    "tokens": 4427
   },
   {
     "name": "synthetic-08",
@@ -2108,9 +2108,9 @@
     "failed_checks": [],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.0008639400000000001,
-    "seconds": 4.270042833988555,
-    "tokens": 5234
+    "cost_usd": 0.00087879,
+    "seconds": 5.35166554099942,
+    "tokens": 5261
   },
   {
     "name": "synthetic-09",
@@ -2251,9 +2251,9 @@
     "failed_checks": [],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.000557,
-    "seconds": 3.272557624964975,
-    "tokens": 3166
+    "cost_usd": 0.0005984,
+    "seconds": 4.766071417000603,
+    "tokens": 3140
   },
   {
     "name": "synthetic-10",
@@ -2401,9 +2401,9 @@
     "failed_checks": [],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.0007568000000000001,
-    "seconds": 3.7692950000055134,
-    "tokens": 4996
+    "cost_usd": 0.0006915,
+    "seconds": 4.339254999999866,
+    "tokens": 5003
   },
   {
     "name": "synthetic-11",
@@ -2722,9 +2722,9 @@
     "failed_checks": [],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.00093236,
-    "seconds": 5.716601166990586,
-    "tokens": 4512
+    "cost_usd": 0.00101431,
+    "seconds": 6.818172374999449,
+    "tokens": 4661
   },
   {
     "name": "synthetic-12",
@@ -3007,9 +3007,9 @@
     "failed_checks": [],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.00093786,
-    "seconds": 4.491776542039588,
-    "tokens": 5370
+    "cost_usd": 0.00091091,
+    "seconds": 5.04740587500055,
+    "tokens": 5321
   },
   {
     "name": "synthetic-13",
@@ -3261,9 +3261,9 @@
     ],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.00086735,
-    "seconds": 5.4790990829933435,
-    "tokens": 3629
+    "cost_usd": 0.0008866000000000001,
+    "seconds": 6.2070336249998945,
+    "tokens": 3664
   },
   {
     "name": "synthetic-14",
@@ -3546,9 +3546,9 @@
     "failed_checks": [],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.0007747,
-    "seconds": 3.1266060000052676,
-    "tokens": 5223
+    "cost_usd": 0.00099352,
+    "seconds": 5.617855665999741,
+    "tokens": 5480
   },
   {
     "name": "synthetic-15",
@@ -3759,9 +3759,9 @@
     "failed_checks": [],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.0007461,
-    "seconds": 3.863849667017348,
-    "tokens": 4309
+    "cost_usd": 0.0007501,
+    "seconds": 5.539448042000004,
+    "tokens": 4317
   },
   {
     "name": "synthetic-16",
@@ -3936,9 +3936,9 @@
     "failed_checks": [],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.00080179,
-    "seconds": 3.542249041958712,
-    "tokens": 5061
+    "cost_usd": 0.0007379,
+    "seconds": 4.119839791999766,
+    "tokens": 5079
   },
   {
     "name": "synthetic-17",
@@ -4259,9 +4259,9 @@
     "failed_checks": [],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.00093555,
-    "seconds": 5.8420998750953,
-    "tokens": 3753
+    "cost_usd": 0.00095975,
+    "seconds": 6.101831750000201,
+    "tokens": 3797
   },
   {
     "name": "synthetic-18",
@@ -4544,9 +4544,9 @@
     "failed_checks": [],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.0008385999999999999,
-    "seconds": 4.266371416975744,
-    "tokens": 5338
+    "cost_usd": 0.0009351100000000001,
+    "seconds": 4.900233833000129,
+    "tokens": 5361
   },
   {
     "name": "synthetic-19",
@@ -4793,9 +4793,9 @@
     "failed_checks": [],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.0007216,
-    "seconds": 3.7920836250996217,
-    "tokens": 4260
+    "cost_usd": 0.0007615999999999999,
+    "seconds": 5.148088666000149,
+    "tokens": 4340
   },
   {
     "name": "synthetic-20",
@@ -5114,9 +5114,9 @@
     "failed_checks": [],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.00090134,
-    "seconds": 3.931162500055507,
-    "tokens": 5330
+    "cost_usd": 0.0008799,
+    "seconds": 4.861057750000327,
+    "tokens": 5451
   },
   {
     "name": "synthetic-21",
@@ -5399,9 +5399,9 @@
     "failed_checks": [],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.00095513,
-    "seconds": 4.652455374947749,
-    "tokens": 5407
+    "cost_usd": 0.00091608,
+    "seconds": 5.026202666000245,
+    "tokens": 5336
   },
   {
     "name": "synthetic-22",
@@ -5621,9 +5621,9 @@
     "failed_checks": [],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.0007642,
-    "seconds": 3.674914999981411,
-    "tokens": 5178
+    "cost_usd": 0.0007757,
+    "seconds": 4.4766797499996756,
+    "tokens": 5201
   },
   {
     "name": "synthetic-23",
@@ -5942,9 +5942,9 @@
     "failed_checks": [],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.0009719600000000001,
-    "seconds": 6.0446268330561,
-    "tokens": 4584
+    "cost_usd": 0.0008785999999999999,
+    "seconds": 6.758516542000507,
+    "tokens": 4574
   },
   {
     "name": "synthetic-24",
@@ -6119,9 +6119,9 @@
     "failed_checks": [],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.00074,
-    "seconds": 3.285694457939826,
-    "tokens": 5120
+    "cost_usd": 0.0007335,
+    "seconds": 5.261161582999193,
+    "tokens": 5107
   },
   {
     "name": "synthetic-25",
@@ -6296,9 +6296,9 @@
     "failed_checks": [],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.0006881,
-    "seconds": 3.0591274589532986,
-    "tokens": 5021
+    "cost_usd": 0.00077121,
+    "seconds": 4.35384137499932,
+    "tokens": 5047
   },
   {
     "name": "synthetic-26",
@@ -6437,9 +6437,9 @@
     "failed_checks": [],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.0007734100000000001,
-    "seconds": 4.296324708964676,
-    "tokens": 4987
+    "cost_usd": 0.00078111,
+    "seconds": 4.156017583999528,
+    "tokens": 5001
   },
   {
     "name": "synthetic-27",
@@ -6760,9 +6760,9 @@
     "failed_checks": [],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.0008990999999999999,
-    "seconds": 5.199762083939277,
-    "tokens": 4615
+    "cost_usd": 0.00098241,
+    "seconds": 5.869839207999576,
+    "tokens": 4603
   },
   {
     "name": "synthetic-28",
@@ -7014,9 +7014,9 @@
     ],
     "injection_flagged": false,
     "total_correct": true,
-    "cost_usd": 0.0007799,
-    "seconds": 3.9528136670123786,
-    "tokens": 5243
+    "cost_usd": 0.00085019,
+    "seconds": 4.832343457999741,
+    "tokens": 5229
   },
   {
     "name": "synthetic-29",
@@ -7238,8 +7238,8 @@
     "failed_checks": [],
     "injection_flagged": true,
     "total_correct": true,
-    "cost_usd": 0.000902,
-    "seconds": 5.568886167020537,
-    "tokens": 5312
+    "cost_usd": 0.0008085,
+    "seconds": 4.911894249999932,
+    "tokens": 5289
   }
 ]

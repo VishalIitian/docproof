@@ -1,0 +1,55 @@
+{
+  "doc_type": "other",
+  "template": "insurance_policy",
+  "fields": {
+    "insurer": "Navyug Motor Insurance",
+    "policy_number": "NMI-PC-7781203",
+    "insured": "Pooja Bhatt",
+    "start_date": "2026-08-15",
+    "end_date": "2027-08-14",
+    "sum_insured": 1140000,
+    "premium": 21946,
+    "deductible": 1000,
+    "nominee": "Kunal Bhatt"
+  },
+  "questions": [
+    {
+      "q": "What is the registration number of the car?",
+      "expect": [
+        [
+          "MH-31-FK-4402"
+        ]
+      ],
+      "source": "Vehicle: Kestrel Aria 1.5 petrol, registration MH-31-FK-4402, manufactured 2024",
+      "page": 1
+    },
+    {
+      "q": "What is the no claim bonus?",
+      "expect": [
+        [
+          "25%"
+        ]
+      ],
+      "source": "No claim bonus: 25%",
+      "page": 1
+    },
+    {
+      "q": "Which add-on covers are included?",
+      "expect": [
+        [
+          "zero depreciation"
+        ],
+        [
+          "roadside assistance"
+        ]
+      ],
+      "source": "Add-on covers: zero depreciation, roadside assistance",
+      "page": 1
+    },
+    {
+      "q": "Who is the car's financier?",
+      "not_found": true
+    }
+  ],
+  "variant": "digital"
+}

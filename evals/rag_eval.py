@@ -57,7 +57,7 @@ def build_store(store: Store, llm: LLM, labels: dict[str, dict]) -> dict[str, st
                    if (HERE / "docs" / f"{name}{s}").exists())
         invoice = {k: v for k, v in labels[name].items() if not k.startswith("_")}
         stand_in = LabelAsExtraction(llm, invoice)
-        result, pages = pipeline.run(doc, llm=stand_in)
+        result, pages = pipeline.run(doc, llm=stand_in, doc_type="invoice")
         doc_id = store.save(result, pages, doc.name, file_sha256(doc), source=doc)
         rag.index_document(store, stand_in, doc_id, result, pages)
         return name, doc_id

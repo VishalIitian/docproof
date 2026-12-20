@@ -1,6 +1,10 @@
 # Evals
 
-How well does docproof read invoices, and does it know when it's wrong?
+How well does docproof read documents and answer questions about them, and does it know when it's wrong?
+
+Two test sets, both made up and drawn by code, so every right answer is known: 30 GST invoices, and 14 documents of
+other kinds (agreements, a long lease, offer letters, insurance schedules, a loan agreement, minutes, bank
+statements).
 
 ```bash
 uv run python evals/generate.py                         # 30 synthetic invoices + their answers (free, offline)
@@ -9,6 +13,8 @@ uv run python evals/run_eval.py --model claude-haiku-5-5
 uv run python evals/run_eval.py --model claude-opus-5-5
 uv run python evals/vs_chat.py --model claude-haiku-5-5   # the same model used the "paste into ChatGPT" way
 uv run python evals/rag_eval.py --model claude-haiku-5-5  # question answering, ~1 cent
+uv run python evals/generate_docs.py                    # the 14 other documents + their answers (free, offline)
+uv run python evals/doc_eval.py --model claude-haiku-5-5  # any document: reading, questions, fields; ~13 cents
 uv run python evals/run_eval.py --set evals/real          # your approved invoices (see "Your own invoices")
 ```
 
@@ -53,7 +59,7 @@ be checked too. `docs/` is not committed; regenerate it.
 | Tampered total detected | yes | yes |
 | Prompt injection: real total extracted and flagged | yes | yes |
 | Cost per invoice | $0.0008 | $0.025 |
-| Seconds per invoice | 4.4 | 5.2 |
+| Seconds per invoice | 5.1 | 5.2 |
 
 Full reports: [`results/claude-haiku-5-5.md`](results/claude-haiku-5-5.md),
 [`results/claude-opus-5-5.md`](results/claude-opus-5-5.md); per-field detail in the `.json` files next to them.
@@ -70,6 +76,65 @@ included an item, a GSTIN lookup in the page text, and two questions whose answe
   divide by itself, since numbers are meant to come from code, but the code didn't compute averages; it does now.
   Asked which invoices included cotton fabric, it found 6 of the 8: text search returns the top 6 matches, so it can
   never list everything. Item questions now go to the line-items table, like totals do.
+
+## Any document
+
+`generate_docs.py` draws 14 documents that aren't invoices: three rent or leave-and-licence agreements, a 10-page
+commercial lease (48,000 characters, too long to read whole, so questions about it go through search), two offer
+letters, two insurance schedules, a loan agreement, two sets of minutes and three bank statements, one of them
+tampered (one balance doesn't follow from the row before). Five are scans or phone photos with no text layer. Each
+label holds the type, the right field values, questions with the words a right answer must contain and the sentence
+that proves it, and questions the document can't answer.
+
+`doc_eval.py` uploads them as a user would (type detected, not given), asks every question about its document, asks
+five more across all of them, and extracts each template's fields. The same model then gets the same pages and
+questions the chat way, asked to quote the sentence that supports its answer; its quotes go through the same quote
+finder. Results: [`results/docs-claude-haiku-5-5.md`](results/docs-claude-haiku-5-5.md).
+
+| Haiku 5.5 | docproof | Chat way |
+|---|---|---|
+| Type detected (14 documents + 3 invoices) | 17 / 17 | |
+| Tampered statement caught when read | yes, 0 false alarms | |
+| Right answer (46 questions with one) | 45 | 46 |
+| ...where every claim was also proven on the page | 44 | (nothing is checked) |
+| Quoted the sentence that holds the answer | 39 / 40 | 40 / 40 |
+| Quotes not on the page | 0 of 61 | 0 of 68 |
+| Said "not in the document" when it isn't (14) | 14 | 13 |
+| Warned that the tampered statement doesn't add up | 3 of 3 answers | 1 of 3 |
+| Questions across all 17 documents (search finds the document) | 4 / 5 right, 5 / 5 right document | not possible |
+| Custom fields (82 values from 8 documents) | 74 verified and right, 0 verified and wrong | |
+| Cost | $0.08 | $0.05 |
+
+**The honest reading.** On short, clean documents the plain chat way answers as well as docproof, and when asked to
+quote, Haiku 5.5 quoted the page exactly every time. The difference isn't that docproof's model is smarter. It's
+that docproof checks: every quote is found on the page and boxed, every number in a claim must be in its quote, and
+a claim that fails is marked "not proven" instead of reading like the rest. In a chat, a wrong quote looks exactly
+like a right one, and you'd have to check every one yourself. The rest a chat can't do at all: search across a
+library of stored documents, a table of chosen fields from many documents with each value proven, balance checks
+that catch a tampered statement before anyone asks a question about it, and a review queue.
+
+**What the eval found** (each one fixed, with a test):
+
+- The number rule was too strict in a way users would hate. The model adds context ("the closing balance *for April
+  2026* was 82,656.50"), and the year isn't in the "Closing Balance 82,656.50" line, so a right answer showed as
+  "not proven". The answer prompt now says to answer only what was asked, and a claim may name a year printed on
+  the page its quote is from. Every other number must still be in the quote.
+- One unproven key fact sent the whole document to review, so 8 of 10 documents were flagged and every answer
+  carried a warning. Now a document goes to review only when most of its key facts can't be found (a poor scan).
+- A question about one chosen bank statement skipped planning, so "how much was spent in April?" wasn't computed in
+  code. Chosen statements and invoices now get their totals computed too.
+- On a tilted phone photo, OCR read the words right but they came out in the wrong order: sorting words by height on
+  a tilted page mixes neighbouring lines ("Depost Term: 11 Rs months 1,60.000 from..."). The model called the page
+  garbled and no quote could match. OCR now keeps each word's height on the straightened page, and lines are built
+  from that. That fixed both the text the model reads and quote checking on photos.
+- A search that found only a document's summary (the model's own words, not proof) left nothing to quote. A short
+  document's pages now come along with its summary.
+- And a bug in the eval itself: the chat way's quotes on scans were first checked against pages with no OCR words,
+  so all of them counted as "not on the page" (37%). That made docproof look far better than it is. The table above
+  is from the corrected run.
+
+Left as they are: OCR reads the photo's deposit as "1,60.000", so that answer is flagged rather than proven (docproof
+says to check it). Run to run, a claim or two may add a date its quote doesn't show and come out "not proven".
 
 ## Your own invoices
 
@@ -116,6 +181,11 @@ request, the replies saved as notes, then all notes pasted back in to answer fiv
 
 ## Limits
 
-These are synthetic invoices from two templates; real invoices are messier (handwriting, stamps, multi-page,
-tables that wrap). Treat these numbers as a regression test, not a claim about real-world accuracy. To measure that,
-label 20–30 real invoices you're allowed to use (public samples, or your own with permission) in the same format.
+These are synthetic documents from a few templates; real ones are messier (handwriting, stamps, long scanned
+contracts, tables that wrap). Treat these numbers as a regression test, not a claim about real-world accuracy. To
+measure that, label 20–30 real documents you're allowed to use (public samples, or your own with permission) in the
+same format.
+
+The number check proves that a claim's numbers are printed in its quote, not that each one is attributed right: a
+claim that swaps two numbers from the same quoted line (a row's amount and its balance) would still pass. Quotes are
+kept to the line that states the fact to make that less likely.

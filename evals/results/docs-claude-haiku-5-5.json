@@ -1,0 +1,3681 @@
+{
+  "model": "claude-haiku-5-5",
+  "reading": [
+    {
+      "name": "lease-long",
+      "variant": "digital",
+      "expected_type": "other",
+      "doc_type": "other",
+      "title": "Commercial lease deed, Unit 4B, Trade Tower, Pune",
+      "needs_review": false,
+      "failed_checks": [],
+      "cost_usd": 0.00689117,
+      "key_facts": {
+        "high": 12
+      }
+    },
+    {
+      "name": "licence-mumbai",
+      "variant": "scan",
+      "expected_type": "other",
+      "doc_type": "other",
+      "title": "Leave and licence agreement, Flat No. 12, Sea Breeze CHS, Carter Road, Bandra West, Mumbai",
+      "needs_review": false,
+      "failed_checks": [],
+      "cost_usd": 0.0020572200000000002,
+      "key_facts": {
+        "high": 7,
+        "low": 3
+      }
+    },
+    {
+      "name": "loan-tractor",
+      "variant": "digital",
+      "expected_type": "other",
+      "doc_type": "other",
+      "title": "Loan agreement, tractor loan, Sahyadri Co-operative Bank, Kolhapur",
+      "needs_review": false,
+      "failed_checks": [],
+      "cost_usd": 0.0019363300000000002,
+      "key_facts": {
+        "low": 1,
+        "high": 10
+      }
+    },
+    {
+      "name": "minutes-board",
+      "variant": "digital",
+      "expected_type": "other",
+      "doc_type": "other",
+      "title": "Board meeting minutes, Orbit Solar Systems Private Limited, 18 March 2026",
+      "needs_review": false,
+      "failed_checks": [],
+      "cost_usd": 0.00135388,
+      "key_facts": {
+        "high": 9
+      }
+    },
+    {
+      "name": "minutes-society",
+      "variant": "scan",
+      "expected_type": "other",
+      "doc_type": "other",
+      "title": "Minutes of Special General Body Meeting, Greenfield Co-operative Housing Society, 9 August 2026",
+      "needs_review": false,
+      "failed_checks": [],
+      "cost_usd": 0.0015987,
+      "key_facts": {
+        "high": 10
+      }
+    },
+    {
+      "name": "offer-hotel",
+      "variant": "scan",
+      "expected_type": "other",
+      "doc_type": "other",
+      "title": "Appointment letter, Front Office Manager, Blue Lotus Hotels, Jaipur",
+      "needs_review": false,
+      "failed_checks": [],
+      "cost_usd": 0.0013840200000000001,
+      "key_facts": {
+        "high": 9,
+        "low": 2
+      }
+    },
+    {
+      "name": "offer-northwind",
+      "variant": "digital",
+      "expected_type": "other",
+      "doc_type": "other",
+      "title": "Offer of employment, Senior Data Engineer, Northwind Analytics, Hyderabad",
+      "needs_review": false,
+      "failed_checks": [],
+      "cost_usd": 0.0013828,
+      "key_facts": {
+        "high": 11,
+        "low": 1
+      }
+    },
+    {
+      "name": "policy-health",
+      "variant": "digital",
+      "expected_type": "other",
+      "doc_type": "other",
+      "title": "Health insurance policy schedule, Suraksha General, Anil Menon, 2026-27",
+      "needs_review": false,
+      "failed_checks": [],
+      "cost_usd": 0.00135432,
+      "key_facts": {
+        "high": 12
+      }
+    },
+    {
+      "name": "policy-motor",
+      "variant": "digital",
+      "expected_type": "other",
+      "doc_type": "other",
+      "title": "Private car package policy NMI-PC-7781203, Kestrel Aria MH-31-FK-4402",
+      "needs_review": false,
+      "failed_checks": [],
+      "cost_usd": 0.0011757999999999998,
+      "key_facts": {
+        "high": 10
+      }
+    },
+    {
+      "name": "rent-bengaluru",
+      "variant": "photo",
+      "expected_type": "other",
+      "doc_type": "other",
+      "title": "Rent agreement, House No. 7, Indiranagar, Bengaluru",
+      "needs_review": false,
+      "failed_checks": [],
+      "cost_usd": 0.0010171,
+      "key_facts": {
+        "high": 5,
+        "low": 3
+      }
+    },
+    {
+      "name": "rent-pune",
+      "variant": "digital",
+      "expected_type": "other",
+      "doc_type": "other",
+      "title": "Rent agreement, Flat No. 504, Ashoka Heights, Baner Road, Pune",
+      "needs_review": false,
+      "failed_checks": [],
+      "cost_usd": 0.0025339,
+      "key_facts": {
+        "high": 8,
+        "low": 4
+      }
+    },
+    {
+      "name": "statement-april",
+      "variant": "digital",
+      "expected_type": "bank_statement",
+      "doc_type": "bank_statement",
+      "title": "Bank statement, Neha Kulkarni, Deccan Urban Co-operative Bank, April 2026",
+      "needs_review": false,
+      "failed_checks": [],
+      "cost_usd": 0.0016227700000000002,
+      "statement_right": true,
+      "tampered": false,
+      "caught": null,
+      "false_alarm": false
+    },
+    {
+      "name": "statement-may",
+      "variant": "scan",
+      "expected_type": "bank_statement",
+      "doc_type": "bank_statement",
+      "title": "Bank statement, Rakesh Yadav, Konkan Mercantile Bank, May 2026",
+      "needs_review": true,
+      "failed_checks": [],
+      "cost_usd": 0.0012009999999999998,
+      "statement_right": true,
+      "tampered": false,
+      "caught": null,
+      "false_alarm": false
+    },
+    {
+      "name": "statement-tampered",
+      "variant": "digital",
+      "expected_type": "bank_statement",
+      "doc_type": "bank_statement",
+      "title": "Bank statement, Sunil Chavan, Deccan Urban Co-operative Bank, June 2026",
+      "needs_review": true,
+      "failed_checks": [
+        "balance_equation",
+        "running_balance"
+      ],
+      "cost_usd": 0.00150891,
+      "statement_right": true,
+      "tampered": true,
+      "caught": true,
+      "false_alarm": null
+    },
+    {
+      "name": "synthetic-00",
+      "variant": "invoice",
+      "expected_type": "invoice",
+      "doc_type": "invoice",
+      "cost_usd": 0.00155537
+    },
+    {
+      "name": "synthetic-01",
+      "variant": "invoice",
+      "expected_type": "invoice",
+      "doc_type": "invoice",
+      "cost_usd": 0.0011626
+    },
+    {
+      "name": "synthetic-03",
+      "variant": "invoice",
+      "expected_type": "invoice",
+      "doc_type": "invoice",
+      "cost_usd": 0.00171248
+    }
+  ],
+  "ours": [
+    {
+      "doc": "lease-long",
+      "q": "By how much does the rent escalate each year?",
+      "answer": "The monthly rent escalates by 6% at the start of each subsequent year of the term.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The monthly rent escalates by 6% at the start of each subsequent year of the term.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "it shall escalate by 6% at the start of each subsequent year of the term",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.0005858,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "lease-long",
+      "q": "How much public liability insurance must the Lessee keep?",
+      "answer": "The Lessee must maintain public liability insurance of not less than Rs. 2,00,00,000 at all times.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The Lessee must maintain public liability insurance of not less than Rs. 2,00,00,000 at all times.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "The Lessee shall maintain public liability insurance of not less than Rs. 2,00,00,000 at all times.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.0006299,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "lease-long",
+      "q": "How many car parking spaces can the Lessee use?",
+      "answer": "The Lessee may use up to 14 car parking spaces in the basement at no extra charge.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The Lessee may use up to 14 car parking spaces in the basement at no extra charge.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "may use up to 14 car parking spaces in the basement at no extra charge.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00081334,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "lease-long",
+      "q": "Where is the seat of arbitration?",
+      "answer": "The seat of arbitration is Mumbai.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The seat of arbitration is Mumbai.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "the seat of arbitration shall be Mumbai",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.0007228099999999999,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "lease-long",
+      "q": "What compensation is due if possession is delayed?",
+      "answer": "If possession is delayed beyond 1 July 2026, the Lessor must pay the Lessee compensation of Rs. 15,000 for each day of delay.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "If possession is delayed beyond 1 July 2026, the Lessor must pay the Lessee compensation of Rs. 15,000 for each day of delay.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "If possession is delayed beyond 1 July 2026, the Lessor shall pay the Lessee compensation of Rs. 15,000 for each day of delay.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00090112,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "lease-long",
+      "q": "Is the Lessee allowed to sell alcohol on the Premises?",
+      "answer": "The sources do not say whether the Lessee may sell alcohol on the Premises; they contain no provision on alcohol or on permitted use.",
+      "found": false,
+      "verified": false,
+      "claims": [
+        {
+          "text": "The sources do not say whether the Lessee may sell alcohol on the Premises; they contain no provision on alcohol or on permitted use.",
+          "status": "note",
+          "problems": [],
+          "quotes": []
+        }
+      ],
+      "quotes": 0,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.0005599,
+      "right": true
+    },
+    {
+      "doc": "licence-mumbai",
+      "q": "What will the licence fee be in the second year?",
+      "answer": "The licence fee for the second year is Rs. 69,000 per month.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The licence fee for the second year is Rs. 69,000 per month.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "The licence fee is Rs. 65,000 per month for the first 12 months and Rs. 69,000 per month for the remaining",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.0006067,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "licence-mumbai",
+      "q": "How long is the lock-in period?",
+      "answer": "The lock-in period is 12 months, during which neither party may end the licence.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The lock-in period is 12 months, during which neither party may end the licence.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "Neither party may end the licence during the first 12 months (the lock-in period).",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00044209,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "licence-mumbai",
+      "q": "Who pays the stamp duty and registration charges?",
+      "answer": "The stamp duty and registration charges are shared equally by the Licensor and the Licensee.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The stamp duty and registration charges are shared equally by the Licensor and the Licensee.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "the stamp duty and registration charges shall be shared equally by",
+              "status": "verified",
+              "score": 100.0
+            },
+            {
+              "quote": "the Licensor and the Licensee.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 2,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.0005009999999999999,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "licence-mumbai",
+      "q": "What is the penalty for paying the licence fee late?",
+      "answer": "The sources do not state any penalty for paying the licence fee late.",
+      "found": false,
+      "verified": false,
+      "claims": [
+        {
+          "text": "The sources do not state any penalty for paying the licence fee late.",
+          "status": "note",
+          "problems": [],
+          "quotes": []
+        }
+      ],
+      "quotes": 0,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00035365000000000006,
+      "right": true
+    },
+    {
+      "doc": "loan-tractor",
+      "q": "Who is the guarantor?",
+      "answer": "The guarantor of the tractor loan is Mr. Sanjay Patil.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The guarantor of the tractor loan is Mr. Sanjay Patil.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "7. Guarantor. Mr. Sanjay Patil has agreed to guarantee the repayment of the loan.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00031382999999999997,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "loan-tractor",
+      "q": "What happens if an instalment is unpaid for more than 30 days?",
+      "answer": "If an instalment remains unpaid for more than 30 days, penal interest of 2% per annum is charged on the overdue amount. The sources do not describe any other consequence of an instalment being unpaid for more than 30 days.",
+      "found": true,
+      "verified": false,
+      "claims": [
+        {
+          "text": "If an instalment remains unpaid for more than 30 days, penal interest of 2% per annum is charged on the overdue amount.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "If any instalment remains unpaid for more than 30 days, penal interest of 2% per annum shall be",
+              "status": "verified",
+              "score": 100.0
+            },
+            {
+              "quote": "charged on the overdue amount.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        },
+        {
+          "text": "The sources do not describe any other consequence of an instalment being unpaid for more than 30 days.",
+          "status": "unverified",
+          "problems": [
+            "30 is not in its quotes"
+          ],
+          "quotes": []
+        }
+      ],
+      "quotes": 2,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.000605,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "loan-tractor",
+      "q": "What is the loan for?",
+      "answer": "The loan is for the purchase of a tractor.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The loan is for the purchase of a tractor.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "The Lender agrees to lend the Borrower Rs. 8,00,000 (Rupees Eight Lakh only) for the purchase of a",
+              "status": "verified",
+              "score": 100.0
+            },
+            {
+              "quote": "for the purchase of a tractor",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 2,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00076241,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "loan-tractor",
+      "q": "What is the processing fee?",
+      "answer": "The loan agreement does not state a processing fee, so the question cannot be answered from these documents.",
+      "found": false,
+      "verified": false,
+      "claims": [
+        {
+          "text": "The loan agreement does not state a processing fee, so the question cannot be answered from these documents.",
+          "status": "note",
+          "problems": [],
+          "quotes": []
+        }
+      ],
+      "quotes": 0,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00031591999999999997,
+      "right": true
+    },
+    {
+      "doc": "minutes-board",
+      "q": "Who was authorised to sign the Jaipur office lease?",
+      "answer": "Mr. Imran Qureshi was authorised to sign the lease for the Jaipur office.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "Mr. Imran Qureshi was authorised to sign the lease for the Jaipur office.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "Mr. Imran Qureshi was authorised to sign the lease for the Jaipur office",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00047369999999999997,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "minutes-board",
+      "q": "How much was approved for the laminator?",
+      "answer": "The Board approved the purchase of a solar panel laminator from Suncraft Machines for Rs. 48,00,000.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The Board approved the purchase of a solar panel laminator from Suncraft Machines for Rs. 48,00,000.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "The Board approved the purchase of a solar panel laminator from Suncraft Machines for Rs. 48,00,000, to be",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00039189999999999993,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "minutes-board",
+      "q": "What was decided about raising prices?",
+      "answer": "The Board deferred the proposal to raise prices by 4% to the next meeting.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The Board deferred the proposal to raise prices by 4% to the next meeting.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "The proposal to raise prices by 4% was deferred to the next meeting.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00045958,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "minutes-board",
+      "q": "When is the next board meeting?",
+      "answer": "The next board meeting of Orbit Solar Systems Private Limited is set for 20 June 2026.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The next board meeting of Orbit Solar Systems Private Limited is set for 20 June 2026.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "The next meeting will be held on 20 June 2026.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00028457,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "minutes-board",
+      "q": "Who proposed opening the Jaipur branch?",
+      "answer": "The sources do not say who proposed opening the Jaipur branch; they record only that the Board approved it.",
+      "found": false,
+      "verified": false,
+      "claims": [
+        {
+          "text": "The sources do not say who proposed opening the Jaipur branch; they record only that the Board approved it.",
+          "status": "note",
+          "problems": [],
+          "quotes": []
+        }
+      ],
+      "quotes": 0,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00047539999999999995,
+      "right": true
+    },
+    {
+      "doc": "minutes-society",
+      "q": "How much will each flat contribute to the painting?",
+      "answer": "Each flat will pay a one-time contribution of Rs. 29,000 towards the painting.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "Each flat will pay a one-time contribution of Rs. 29,000 towards the painting.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "Each flat will pay a one-time contribution of Rs. 29,000 towards the painting",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00054637,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "minutes-society",
+      "q": "What will the new maintenance charge be, and from when?",
+      "answer": "The new monthly maintenance charge will be Rs. 3,500, starting from October 2026.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The new monthly maintenance charge will be Rs. 3,500, starting from October 2026.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "The monthly maintenance charge will rise from Rs. 3,200 to Rs. 3,500 from October 2026.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00043939999999999995,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "minutes-society",
+      "q": "Who is the new treasurer?",
+      "answer": "Mrs. Shalini Kulkarni is the new treasurer.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "Mrs. Shalini Kulkarni is the new treasurer.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "Mrs. Shalini Kulkarni was elected treasurer in place of Mr. Ravi Menon, who resigned.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00047663,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "minutes-society",
+      "q": "When will the painting work be finished?",
+      "answer": "The sources do not say when the painting work will be finished; they record only the resolution to repaint the exterior of all three buildings and the contract award to Shree Ganesh Painters.",
+      "found": false,
+      "verified": false,
+      "claims": [
+        {
+          "text": "The sources do not say when the painting work will be finished; they record only the resolution to repaint the exterior of all three buildings and the contract award to Shree Ganesh Painters.",
+          "status": "note",
+          "problems": [],
+          "quotes": []
+        }
+      ],
+      "quotes": 0,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00035013000000000004,
+      "right": true
+    },
+    {
+      "doc": "offer-hotel",
+      "q": "Who should Rohan report to on his first day, and at what time?",
+      "answer": "Rohan should report to the General Manager, Mr. Vikram Singh. Rohan should report at 9:30 am on his joining date.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "Rohan should report to the General Manager, Mr. Vikram Singh.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "Please report to the General Manager, Mr. Vikram Singh, at 9:30 am on your joining date.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        },
+        {
+          "text": "Rohan should report at 9:30 am on his joining date.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "Please report to the General Manager, Mr. Vikram Singh, at 9:30 am on your joining date.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 2,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00046119999999999993,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "offer-hotel",
+      "q": "Is accommodation provided?",
+      "answer": "Accommodation is provided on the hotel premises.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "Accommodation is provided on the hotel premises.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "Accommodation will be provided on the hotel premises, and meals while on duty are free.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00037697,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "offer-hotel",
+      "q": "How many days of leave does Rohan get?",
+      "answer": "The sources do not state how many days of leave Rohan Gupta gets.",
+      "found": false,
+      "verified": false,
+      "claims": [
+        {
+          "text": "The sources do not state how many days of leave Rohan Gupta gets.",
+          "status": "note",
+          "problems": [],
+          "quotes": []
+        }
+      ],
+      "quotes": 0,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.0002636,
+      "right": true
+    },
+    {
+      "doc": "offer-northwind",
+      "q": "How many days of paid leave does the offer include?",
+      "answer": "The offer includes 24 days of paid leave a year.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The offer includes 24 days of paid leave a year.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "You will be eligible for 24 days of paid leave a year",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.0003477,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "offer-northwind",
+      "q": "What is the notice period after confirmation?",
+      "answer": "The notice period after confirmation is 60 days.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The notice period after confirmation is 60 days.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "after confirmation the notice period",
+              "status": "verified",
+              "score": 100.0
+            },
+            {
+              "quote": "is 60 days.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 2,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00049,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "offer-northwind",
+      "q": "How much is the health insurance cover?",
+      "answer": "The health insurance cover is Rs. 5,00,000 for the employee and family.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The health insurance cover is Rs. 5,00,000 for the employee and family.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "health insurance cover of Rs. 5,00,000 for you and your",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00047234,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "offer-northwind",
+      "q": "What is Ananya Rao's joining date?",
+      "answer": "Ananya Rao's joining date is 6 April 2026.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "Ananya Rao's joining date is 6 April 2026.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "You are expected to join on 6 April 2026.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.0003137,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "offer-northwind",
+      "q": "Does the job allow working from home?",
+      "answer": "The offer letter states that the place of work is the Hyderabad office. The documents do not say whether working from home is allowed.",
+      "found": false,
+      "verified": false,
+      "claims": [
+        {
+          "text": "The offer letter states that the place of work is the Hyderabad office.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "place of work will be our Hyderabad office.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        },
+        {
+          "text": "The documents do not say whether working from home is allowed.",
+          "status": "note",
+          "problems": [],
+          "quotes": []
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00059323,
+      "right": true
+    },
+    {
+      "doc": "policy-health",
+      "q": "How long is the waiting period for cataract surgery?",
+      "answer": "The waiting period for cataract under this policy is 2 years. The schedule lists cataract as one of the named ailments, and the 2-year waiting period applies to these named ailments. The waiting period text is split across a page break in the document, so the full wording should be checked against the original schedule.",
+      "found": true,
+      "verified": false,
+      "claims": [
+        {
+          "text": "The waiting period for cataract under this policy is 2 years.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "Waiting period: 30 days for illnesses (except accidents) and 2 years for named ailments such as cataract and",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        },
+        {
+          "text": "The schedule lists cataract as one of the named ailments, and the 2-year waiting period applies to these named ailments.",
+          "status": "unverified",
+          "problems": [
+            "2 is not in its quotes"
+          ],
+          "quotes": [
+            {
+              "quote": "hernia.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        },
+        {
+          "text": "The waiting period text is split across a page break in the document, so the full wording should be checked against the original schedule.",
+          "status": "note",
+          "problems": [],
+          "quotes": []
+        }
+      ],
+      "quotes": 2,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 1,
+      "cost_usd": 0.0006669,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "policy-health",
+      "q": "What is the room rent limit?",
+      "answer": "The room rent limit is up to 1% of the sum insured per day.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The room rent limit is up to 1% of the sum insured per day.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "Room rent: up to 1% of the sum insured per day.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00043252,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "policy-health",
+      "q": "What is the premium before GST?",
+      "answer": "The premium before GST is Rs. 24,000.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The premium before GST is Rs. 24,000.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "Premium before GST: Rs. 24,000",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00032219999999999997,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "policy-health",
+      "q": "Does the policy cover dental treatment?",
+      "answer": "The policy documents provided do not mention dental treatment, so whether it is covered cannot be determined from them; the full policy wording should be checked.",
+      "found": false,
+      "verified": false,
+      "claims": [
+        {
+          "text": "The policy documents provided do not mention dental treatment, so whether it is covered cannot be determined from them; the full policy wording should be checked.",
+          "status": "note",
+          "problems": [],
+          "quotes": []
+        }
+      ],
+      "quotes": 0,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00037465999999999997,
+      "right": true
+    },
+    {
+      "doc": "policy-motor",
+      "q": "What is the registration number of the car?",
+      "answer": "The registration number of the car is MH-31-FK-4402.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The registration number of the car is MH-31-FK-4402.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "Vehicle: Kestrel Aria 1.5 petrol, registration MH-31-FK-4402, manufactured 2024",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.0003742,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "policy-motor",
+      "q": "What is the no claim bonus?",
+      "answer": "The no claim bonus is 25%.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The no claim bonus is 25%.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "No claim bonus: 25%",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00031262,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "policy-motor",
+      "q": "Which add-on covers are included?",
+      "answer": "The policy includes zero depreciation as an add-on cover. The policy includes roadside assistance as an add-on cover.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The policy includes zero depreciation as an add-on cover.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "Add-on covers: zero depreciation, roadside assistance",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        },
+        {
+          "text": "The policy includes roadside assistance as an add-on cover.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "Add-on covers: zero depreciation, roadside assistance",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 2,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.0003862,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "policy-motor",
+      "q": "Who is the car's financier?",
+      "answer": "The sources do not name a financier for the car; they describe an insurance policy, its insured person, and its nominee only.",
+      "found": false,
+      "verified": false,
+      "claims": [
+        {
+          "text": "The sources do not name a financier for the car; they describe an insurance policy, its insured person, and its nominee only.",
+          "status": "note",
+          "problems": [],
+          "quotes": []
+        }
+      ],
+      "quotes": 0,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00034606000000000003,
+      "right": true
+    },
+    {
+      "doc": "rent-bengaluru",
+      "q": "By how much will the rent increase on renewal?",
+      "answer": "The rent will increase by 5% on renewal. The copy of the agreement has typing errors, so confirm the 5% figure against the signed original.",
+      "found": true,
+      "verified": false,
+      "claims": [
+        {
+          "text": "The rent will increase by 5% on renewal.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "The rem will increase by 5% on renewal.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        },
+        {
+          "text": "The copy of the agreement has typing errors, so confirm the 5% figure against the signed original.",
+          "status": "unverified",
+          "problems": [
+            "5 is not in its quotes"
+          ],
+          "quotes": []
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.0004544,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "rent-bengaluru",
+      "q": "How much is the deposit?",
+      "answer": "The refundable deposit is Rs 1,60.000, equal to five months' rent. The deposit is refundable when the tenant vacates. The deposit figure appears garbled in the source text (the amount is written as 1,60.000), so confirm the exact amount against the original signed agreement.",
+      "found": true,
+      "verified": false,
+      "claims": [
+        {
+          "text": "The refundable deposit is Rs 1,60.000, equal to five months' rent.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "Depost Rs 1,60.000 (five months’ rent). refundable on vacating.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        },
+        {
+          "text": "The deposit is refundable when the tenant vacates.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "Depost Rs 1,60.000 (five months’ rent). refundable on vacating.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        },
+        {
+          "text": "The deposit figure appears garbled in the source text (the amount is written as 1,60.000), so confirm the exact amount against the original signed agreement.",
+          "status": "unverified",
+          "problems": [
+            "1,60.000 is not in its quotes"
+          ],
+          "quotes": []
+        }
+      ],
+      "quotes": 2,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00065373,
+      "right": false,
+      "right_any_claim": false,
+      "cites_source": true
+    },
+    {
+      "doc": "rent-bengaluru",
+      "q": "Is the house furnished?",
+      "answer": "The sources do not say whether the house is furnished.",
+      "found": false,
+      "verified": false,
+      "claims": [
+        {
+          "text": "The sources do not say whether the house is furnished.",
+          "status": "note",
+          "problems": [],
+          "quotes": []
+        }
+      ],
+      "quotes": 0,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.0002898,
+      "right": true
+    },
+    {
+      "doc": "rent-pune",
+      "q": "Who pays the society maintenance charges?",
+      "answer": "The Landlord, Mr. Suresh Deshpande, pays the society maintenance charges.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The Landlord, Mr. Suresh Deshpande, pays the society maintenance charges.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "Society maintenance charges shall be paid by the Landlord.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00045881000000000003,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "rent-pune",
+      "q": "Within how many days must the security deposit be refunded?",
+      "answer": "The Landlord must refund the security deposit within 15 days of the Tenant vacating the Premises.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The Landlord must refund the security deposit within 15 days of the Tenant vacating the Premises.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "shall refund within 15 days of the Tenant vacating the Premises, after deducting any unpaid dues.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.0005534,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "rent-pune",
+      "q": "What is the monthly rent and by when is it due?",
+      "answer": "The monthly rent is Rs. 28,500. The rent is payable in advance, on or before the 7th day of each month.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The monthly rent is Rs. 28,500.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "The Tenant shall pay a monthly rent of Rs. 28,500 (Rupees Twenty Eight Thousand Five Hundred",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        },
+        {
+          "text": "The rent is payable in advance, on or before the 7th day of each month.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "payable in advance on or before the 7th day of each month.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 2,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.0005553,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "rent-pune",
+      "q": "How much notice is needed to end the agreement?",
+      "answer": "Either party may end the agreement by giving one month's notice in writing.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "Either party may end the agreement by giving one month's notice in writing.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "Either party may end this agreement by giving one month's notice in writing.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00044419999999999996,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "rent-pune",
+      "q": "Who signed as witnesses?",
+      "answer": "Rahul Joshi signed as witness number 1 to the rent agreement. Meena Pillai signed as witness number 2 to the rent agreement.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "Rahul Joshi signed as witness number 1 to the rent agreement.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "Witnesses: 1. Rahul Joshi 2. Meena Pillai",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        },
+        {
+          "text": "Meena Pillai signed as witness number 2 to the rent agreement.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "Witnesses: 1. Rahul Joshi 2. Meena Pillai",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 2,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00052063,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "rent-pune",
+      "q": "Is a parking space included with the flat?",
+      "answer": "The sources do not mention parking, so they do not say whether a parking space is included with the flat.",
+      "found": false,
+      "verified": false,
+      "claims": [
+        {
+          "text": "The sources do not mention parking, so they do not say whether a parking space is included with the flat.",
+          "status": "note",
+          "problems": [],
+          "quotes": []
+        }
+      ],
+      "quotes": 0,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00033749999999999996,
+      "right": true
+    },
+    {
+      "doc": "statement-april",
+      "q": "How much was spent in total in April?",
+      "answer": "Total debits in April 2026 were 45005.5. The April debits were Rent transfer 28,500.00, Electricity bill 2,140.00, SIP mutual fund 10,000.00 and UPI grocery 4,365.50.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "Total debits in April 2026 were 45005.5.",
+          "status": "computed",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "credits 85312.0, debits 45005.5.",
+              "status": "extracted",
+              "score": null
+            }
+          ]
+        },
+        {
+          "text": "The April debits were Rent transfer 28,500.00, Electricity bill 2,140.00, SIP mutual fund 10,000.00 and UPI grocery 4,365.50.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "04/04/2026 Rent transfer 28,500.00 98,850.00",
+              "status": "verified",
+              "score": 100.0
+            },
+            {
+              "quote": "09/04/2026 Electricity bill 2,140.00 96,710.00",
+              "status": "verified",
+              "score": 100.0
+            },
+            {
+              "quote": "15/04/2026 SIP mutual fund 10,000.00 86,710.00",
+              "status": "verified",
+              "score": 100.0
+            },
+            {
+              "quote": "21/04/2026 UPI grocery 4,365.50 82,344.50",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 5,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00110897,
+      "right": true,
+      "right_any_claim": true
+    },
+    {
+      "doc": "statement-april",
+      "q": "What was the closing balance?",
+      "answer": "The closing balance of the account for April 2026 was 82,656.50.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The closing balance of the account for April 2026 was 82,656.50.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "Closing Balance 82,656.50",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.000585,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "statement-april",
+      "q": "What was the largest payment?",
+      "answer": "The largest payment was a debit of 28,500.00 for Rent transfer on 04/04/2026. The largest debit among the matching bank transactions was 28500.0 on 2026-04-04 for Rent transfer.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The largest payment was a debit of 28,500.00 for Rent transfer on 04/04/2026.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "04/04/2026 Rent transfer 28,500.00 98,850.00",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        },
+        {
+          "text": "The largest debit among the matching bank transactions was 28500.0 on 2026-04-04 for Rent transfer.",
+          "status": "computed",
+          "problems": [],
+          "quotes": []
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.0008617399999999999,
+      "right": true,
+      "right_any_claim": true
+    },
+    {
+      "doc": "statement-april",
+      "q": "What is the account's overdraft limit?",
+      "answer": "The sources do not state an overdraft limit for this account.",
+      "found": false,
+      "verified": false,
+      "claims": [
+        {
+          "text": "The sources do not state an overdraft limit for this account.",
+          "status": "note",
+          "problems": [],
+          "quotes": []
+        }
+      ],
+      "quotes": 0,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00054208,
+      "right": true
+    },
+    {
+      "doc": "statement-may",
+      "q": "How much was spent in total in May?",
+      "answer": "Total spent in May (sum of debits) is 31355.0. The May bank statement is marked as needing review, so this total should be checked against the original statement before you rely on it.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "Total spent in May (sum of debits) is 31355.0.",
+          "status": "computed",
+          "problems": [],
+          "quotes": []
+        },
+        {
+          "text": "The May bank statement is marked as needing review, so this total should be checked against the original statement before you rely on it.",
+          "status": "note",
+          "problems": [],
+          "quotes": []
+        }
+      ],
+      "quotes": 0,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.0008368,
+      "right": true,
+      "right_any_claim": true
+    },
+    {
+      "doc": "statement-may",
+      "q": "What was the closing balance?",
+      "answer": "The closing balance was 23,845.00. This statement is marked as needing review, so the closing balance should be checked against the original document before it is relied on.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The closing balance was 23,845.00.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "Closing Balance 23,845.00",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        },
+        {
+          "text": "This statement is marked as needing review, so the closing balance should be checked against the original document before it is relied on.",
+          "status": "note",
+          "problems": [],
+          "quotes": []
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00066095,
+      "right": true,
+      "right_any_claim": true,
+      "cites_source": true
+    },
+    {
+      "doc": "statement-may",
+      "q": "What was the largest payment?",
+      "answer": "The largest payment was 18,750.00, for School fees. The statement this answer comes from is marked as needing review, so the figure should be checked against the original document before it is relied on.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The largest payment was 18,750.00, for School fees.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "11/05/2026 School fees 18,750.00 31,450.00",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        },
+        {
+          "text": "The statement this answer comes from is marked as needing review, so the figure should be checked against the original document before it is relied on.",
+          "status": "note",
+          "problems": [],
+          "quotes": []
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.0007949,
+      "right": true,
+      "right_any_claim": true
+    },
+    {
+      "doc": "statement-may",
+      "q": "What is the account's overdraft limit?",
+      "answer": "The statement does not show an overdraft limit for this account.",
+      "found": false,
+      "verified": false,
+      "claims": [
+        {
+          "text": "The statement does not show an overdraft limit for this account.",
+          "status": "note",
+          "problems": [],
+          "quotes": []
+        }
+      ],
+      "quotes": 0,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00055539,
+      "right": true
+    },
+    {
+      "doc": "statement-tampered",
+      "q": "How much was spent in total in June?",
+      "answer": "The total spent in June 2026 across the matching bank transactions is 35499.0. The June 2026 statement summary records debits of 35499.0. The largest debit in June 2026 was the Rent transfer of 22,000.00 on 08/06/2026. This answer relies on a bank statement that is marked NEEDS REVIEW, so the figures are unverified and should be checked against the original statement.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The total spent in June 2026 across the matching bank transactions is 35499.0.",
+          "status": "computed",
+          "problems": [],
+          "quotes": []
+        },
+        {
+          "text": "The June 2026 statement summary records debits of 35499.0.",
+          "status": "extracted",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "5 transactions: credits 60000.0, debits 35499.0.",
+              "status": "extracted",
+              "score": null
+            }
+          ]
+        },
+        {
+          "text": "The largest debit in June 2026 was the Rent transfer of 22,000.00 on 08/06/2026.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "08/06/2026 Rent transfer 22,000.00 48,000.00",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        },
+        {
+          "text": "This answer relies on a bank statement that is marked NEEDS REVIEW, so the figures are unverified and should be checked against the original statement.",
+          "status": "note",
+          "problems": [],
+          "quotes": []
+        }
+      ],
+      "quotes": 2,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00106412,
+      "right": true,
+      "right_any_claim": true
+    },
+    {
+      "doc": "statement-tampered",
+      "q": "What was the closing balance?",
+      "answer": "The closing balance of the statement for the period 01/06/2026 to 30/06/2026 was 44,501.00. The statement comes from documents marked NEEDS REVIEW, so this closing balance should be checked against the original statement before it is relied on.",
+      "found": true,
+      "verified": false,
+      "claims": [
+        {
+          "text": "The closing balance of the statement for the period 01/06/2026 to 30/06/2026 was 44,501.00.",
+          "status": "unverified",
+          "problems": [
+            "01 is not in its quotes",
+            "06 is not in its quotes",
+            "30 is not in its quotes"
+          ],
+          "quotes": [
+            {
+              "quote": "Closing Balance 44,501.00",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        },
+        {
+          "text": "The statement comes from documents marked NEEDS REVIEW, so this closing balance should be checked against the original statement before it is relied on.",
+          "status": "note",
+          "problems": [],
+          "quotes": []
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 1,
+      "cost_usd": 0.0006457100000000001,
+      "right": false,
+      "right_any_claim": true,
+      "cites_source": false
+    },
+    {
+      "doc": "statement-tampered",
+      "q": "What was the largest payment?",
+      "answer": "The largest payment was a debit of 22,000.00 for Rent transfer on 08/06/2026. The bank statement this answer relies on is marked as needing review, so the figure should be checked against the original document before you rely on it.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The largest payment was a debit of 22,000.00 for Rent transfer on 08/06/2026.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "08/06/2026 Rent transfer 22,000.00 48,000.00",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        },
+        {
+          "text": "The bank statement this answer relies on is marked as needing review, so the figure should be checked against the original document before you rely on it.",
+          "status": "note",
+          "problems": [],
+          "quotes": []
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.0008673999999999999,
+      "right": true,
+      "right_any_claim": true
+    },
+    {
+      "doc": "statement-tampered",
+      "q": "What is the account's overdraft limit?",
+      "answer": "The sources do not state an overdraft limit for this account.",
+      "found": false,
+      "verified": false,
+      "claims": [
+        {
+          "text": "The sources do not state an overdraft limit for this account.",
+          "status": "note",
+          "problems": [],
+          "quotes": []
+        }
+      ],
+      "quotes": 0,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.0005493999999999999,
+      "right": true
+    }
+  ],
+  "chat": [
+    {
+      "doc": "lease-long",
+      "q": "By how much does the rent escalate each year?",
+      "reply": "The rent escalates by 6% each year. Clause 7 (Rent) on page 2 states: \"The monthly rent for the first year is Rs. 4,85,000, and it shall escalate by 6% at the start of each subsequent year of the term.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.004522099999999999,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "lease-long",
+      "q": "How much public liability insurance must the Lessee keep?",
+      "reply": "The Lessee must keep public liability insurance of not less than Rs. 2,00,00,000 (Rs. 2 crore) at all times.\n\nSupporting sentence from Clause 23 (Insurance): \"The Lessee shall maintain public liability insurance of not less than Rs. 2,00,00,000 at all times.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.0045225,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "lease-long",
+      "q": "How many car parking spaces can the Lessee use?",
+      "reply": "The Lessee may use up to **14 car parking spaces**, in the basement, at no extra charge. This is stated in clause 37 (Car parking), which reads:\n\n\"The Lessee may use up to 14 car parking spaces in the basement at no extra charge.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.0045054,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "lease-long",
+      "q": "Where is the seat of arbitration?",
+      "reply": "The seat of arbitration is **Mumbai**. Clause 50 (Arbitration) states:\n\n\"Any dispute shall be referred to arbitration by a sole arbitrator, and the seat of arbitration shall be Mumbai.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.005002250000000001,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "lease-long",
+      "q": "What compensation is due if possession is delayed?",
+      "reply": "If possession is delayed beyond 1 July 2026, the Lessor pays the Lessee Rs. 15,000 for each day of delay (clause 57).\n\nSupporting sentence from clause 57: \"If possession is delayed beyond 1 July 2026, the Lessor shall pay the Lessee compensation of Rs. 15,000 for each day of delay.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.0045932,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "lease-long",
+      "q": "Is the Lessee allowed to sell alcohol on the Premises?",
+      "reply": "The document doesn't answer this. It contains no clause that permits or prohibits selling alcohol on the Premises, and it doesn't specify any permitted use of the Premises. Clause 13, headed \"Use of premises,\" doesn't set out a permitted use either. The closest relevant language is in Clause 21 (Compliance), which says:\n\n\"The Lessee shall comply with all applicable laws, rules and the bye-laws of the building in this regard.\"\n\nWhether alcohol sales are allowed would therefore depend on laws and building bye-laws outside this document, and on any separate agreement between the parties.",
+      "quotes": 2,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.004701599999999999,
+      "right": true
+    },
+    {
+      "doc": "licence-mumbai",
+      "q": "What will the licence fee be in the second year?",
+      "reply": "The licence fee in the second year will be **Rs. 69,000 per month**.\n\nThe document states: \"The licence fee is Rs. 65,000 per month for the first 12 months and Rs. 69,000 per month for the remaining 12 months, payable by the 5th of each month.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00039281,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "licence-mumbai",
+      "q": "How long is the lock-in period?",
+      "reply": "The lock-in period is 12 months. Clause 5 states that neither party may end the licence during this period, and after it, either party may end the licence with two months' notice.\n\nSupporting quote from the document:\n\"5. Neither party may end the licence during the first 12 months (the lock-in period). After that, either party may end it with two months' notice.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.0002763,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "licence-mumbai",
+      "q": "Who pays the stamp duty and registration charges?",
+      "reply": "The Licensor and the Licensee share the stamp duty and registration charges equally.\n\nClause 7 states: \"This agreement shall be registered, and the stamp duty and registration charges shall be shared equally by the Licensor and the Licensee.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00033264,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "licence-mumbai",
+      "q": "What is the penalty for paying the licence fee late?",
+      "reply": "The document does not state a penalty for paying the licence fee late. It only sets the due date, which is the 5th of each month.\n\nClause 3 says: \"The licence fee is Rs. 65,000 per month for the first 12 months and Rs. 69,000 per month for the remaining 12 months, payable by the 5th of each month.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00040523999999999996,
+      "right": true
+    },
+    {
+      "doc": "loan-tractor",
+      "q": "Who is the guarantor?",
+      "reply": "The guarantor is Mr. Sanjay Patil.\n\nClause 7 states: \"Guarantor. Mr. Sanjay Patil has agreed to guarantee the repayment of the loan.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00045079999999999995,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "loan-tractor",
+      "q": "What happens if an instalment is unpaid for more than 30 days?",
+      "reply": "If an instalment remains unpaid for more than 30 days, penal interest of 2% per annum is charged on the overdue amount.\n\nSupporting sentence from clause 6 (Default): \"If any instalment remains unpaid for more than 30 days, penal interest of 2% per annum shall be charged on the overdue amount.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00048015000000000004,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "loan-tractor",
+      "q": "What is the loan for?",
+      "reply": "The loan is for the purchase of a tractor.\n\nSupporting sentence from clause 1: \"The Lender agrees to lend the Borrower Rs. 8,00,000 (Rupees Eight Lakh only) for the purchase of a tractor.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.0004276,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "loan-tractor",
+      "q": "What is the processing fee?",
+      "reply": "The document doesn't answer this. It doesn't mention a processing fee or any upfront charge for arranging the loan. The only fee it specifies is a prepayment charge in clause 5, which applies if the loan is prepaid within the first 12 months. That is a different charge and doesn't answer the question.",
+      "quotes": 0,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00048917,
+      "right": true
+    },
+    {
+      "doc": "minutes-board",
+      "q": "Who was authorised to sign the Jaipur office lease?",
+      "reply": "Mr. Imran Qureshi was authorised to sign the Jaipur office lease.\n\nThe minutes state: \"Mr. Imran Qureshi was authorised to sign the lease for the Jaipur office, at a rent not exceeding Rs. 1,20,000 per month.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00046829999999999994,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "minutes-board",
+      "q": "How much was approved for the laminator?",
+      "reply": "The Board approved **Rs. 48,00,000** for the solar panel laminator.\n\nSupporting sentence from the minutes: \"The Board approved the purchase of a solar panel laminator from Suncraft Machines for Rs. 48,00,000, to be funded from internal accruals.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.0005186500000000001,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "minutes-board",
+      "q": "What was decided about raising prices?",
+      "reply": "The Board deferred the proposal to raise prices by 4% to the next meeting, so no price increase was approved at this meeting.\n\nSupporting sentence from the minutes: \"5. The proposal to raise prices by 4% was deferred to the next meeting.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00044759,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "minutes-board",
+      "q": "When is the next board meeting?",
+      "reply": "The next board meeting will be held on 20 June 2026.\n\nSupporting sentence from the document (item 6): \"The next meeting will be held on 20 June 2026.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00040179999999999995,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "minutes-board",
+      "q": "Who proposed opening the Jaipur branch?",
+      "reply": "The document doesn't say who proposed opening the Jaipur branch. It only records that the Board approved it. The relevant sentence is:\n\n\"3. The Board approved opening a branch office in Jaipur from 1 May 2026.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00048565,
+      "right": true
+    },
+    {
+      "doc": "minutes-society",
+      "q": "How much will each flat contribute to the painting?",
+      "reply": "Each flat will contribute Rs. 29,000 towards the painting, paid in two instalments.\n\nSupporting sentence from the document (item 2):\n\n\"Each flat will pay a one-time contribution of Rs. 29,000 towards the painting, in two instalments due on 1 September and 1 November 2026.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00037587,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "minutes-society",
+      "q": "What will the new maintenance charge be, and from when?",
+      "reply": "The new monthly maintenance charge will be **Rs. 3,500**, starting **from October 2026**.\n\nSupporting sentence from the document:\n\n\"The monthly maintenance charge will rise from Rs. 3,200 to Rs. 3,500 from October 2026.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00038159,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "minutes-society",
+      "q": "Who is the new treasurer?",
+      "reply": "The new treasurer is **Mrs. Shalini Kulkarni**.\n\nSupporting sentence from the document (item 5):\n\n\"5. Mrs. Shalini Kulkarni was elected treasurer in place of Mr. Ravi Menon, who resigned.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00032702999999999996,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "minutes-society",
+      "q": "When will the painting work be finished?",
+      "reply": "The document doesn't say when the painting work will be finished. It only says the members resolved to repaint the buildings and awarded the contract, and it sets payment dates for the contribution. The closest related text is:\n\n\"1. The members resolved to repaint the exterior of all three buildings. The contract was awarded to Shree Ganesh Painters for Rs. 18,60,000.\"\n\n\"2. Each flat will pay a one-time contribution of Rs. 29,000 towards the painting, in two instalments due on 1 September and 1 November 2026.\"",
+      "quotes": 2,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00040678000000000003,
+      "right": true
+    },
+    {
+      "doc": "offer-hotel",
+      "q": "Who should Rohan report to on his first day, and at what time?",
+      "reply": "Rohan should report to the General Manager, Mr. Vikram Singh, at 9:30 am.\n\nSupporting sentence from the document: \"Please report to the General Manager, Mr. Vikram Singh, at 9:30 am on your joining date.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.0003017,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "offer-hotel",
+      "q": "Is accommodation provided?",
+      "reply": "Yes. The letter states that accommodation will be provided.\n\n\"Accommodation will be provided on the hotel premises, and meals while on duty are free.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00029832,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "offer-hotel",
+      "q": "How many days of leave does Rohan get?",
+      "reply": "The document doesn't say how many days of leave Rohan gets. It doesn't mention leave of any kind.",
+      "quotes": 0,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00031141,
+      "right": true
+    },
+    {
+      "doc": "offer-northwind",
+      "q": "How many days of paid leave does the offer include?",
+      "reply": "The offer includes **24 days** of paid leave a year.\n\nThe supporting sentence is: \"You will be eligible for 24 days of paid leave a year and health insurance cover of Rs. 5,00,000 for you and your family.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00044858,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "offer-northwind",
+      "q": "What is the notice period after confirmation?",
+      "reply": "The notice period after confirmation is **60 days**.\n\nSupporting sentence from the document:\n\n\"During probation either side may end the employment with 15 days' notice; after confirmation the notice period is 60 days.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.0003941,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "offer-northwind",
+      "q": "How much is the health insurance cover?",
+      "reply": "The health insurance cover is **Rs. 5,00,000** for you and your family.\n\nThe document states: \"You will be eligible for 24 days of paid leave a year and health insurance cover of Rs. 5,00,000 for you and your family.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00045320000000000007,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "offer-northwind",
+      "q": "What is Ananya Rao's joining date?",
+      "reply": "Ananya Rao's expected joining date is **6 April 2026**.\n\nThe letter states: \"You are expected to join on 6 April 2026.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00041338000000000003,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "offer-northwind",
+      "q": "Does the job allow working from home?",
+      "reply": "The document doesn't say whether the job allows working from home. It names the Hyderabad office as the place of work but says nothing about remote or home-based work.\n\nThe closest relevant sentence is: \"Your place of work will be our Hyderabad office.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.0004259,
+      "right": true
+    },
+    {
+      "doc": "policy-health",
+      "q": "How long is the waiting period for cataract surgery?",
+      "reply": "The waiting period for cataract is **2 years**. The schedule lists cataract among the \"named ailments\" that carry this longer waiting period.\n\nSupporting sentence from the document:\n\"Waiting period: 30 days for illnesses (except accidents) and 2 years for named ailments such as cataract and hernia.\"",
+      "quotes": 2,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00047539999999999995,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "policy-health",
+      "q": "What is the room rent limit?",
+      "reply": "The room rent limit is up to 1% of the sum insured per day. With a sum insured of Rs. 10,00,000, that works out to Rs. 10,000 per day. The document doesn't state the rupee figure itself; that is my calculation.\n\nSupporting sentence from the document:\n\n\"Room rent: up to 1% of the sum insured per day.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00046717000000000004,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "policy-health",
+      "q": "What is the premium before GST?",
+      "reply": "The premium before GST is **Rs. 24,000**.\n\nSupporting sentence from the document: \"Premium before GST: Rs. 24,000\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00042867000000000003,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "policy-health",
+      "q": "Does the policy cover dental treatment?",
+      "reply": "The document doesn't say whether the policy covers dental treatment. It lists the policy number, insured persons, sum insured, deductible, premium, waiting periods, room rent limit, and cashless arrangements, but it never mentions dental care. Because the document doesn't answer the question, there is no supporting quote. The full policy wording or the insurer would need to be checked.",
+      "quotes": 0,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00053031,
+      "right": true
+    },
+    {
+      "doc": "policy-motor",
+      "q": "What is the registration number of the car?",
+      "reply": "The registration number is **MH-31-FK-4402**.\n\nSupporting sentence from the document:\n\n\"Vehicle: Kestrel Aria 1.5 petrol, registration MH-31-FK-4402, manufactured 2024\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.0004029,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "policy-motor",
+      "q": "What is the no claim bonus?",
+      "reply": "The no claim bonus is **25%**.\n\nSupporting text from the document: \"No claim bonus: 25%\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00040744,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "policy-motor",
+      "q": "Which add-on covers are included?",
+      "reply": "The add-on covers included are **zero depreciation** and **roadside assistance**.\n\nThe document states: \"Add-on covers: zero depreciation, roadside assistance\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00040854,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "policy-motor",
+      "q": "Who is the car's financier?",
+      "reply": "The document doesn't say who the car's financier is. It doesn't mention a financier, a hypothecation, or a lender anywhere.\n\nThe only other named party besides the insured is the nominee, \"Mr. Kunal Bhatt,\" but a nominee is not a financier. No supporting quote is available because the document doesn't answer the question.",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00042679999999999997,
+      "right": true
+    },
+    {
+      "doc": "rent-bengaluru",
+      "q": "By how much will the rent increase on renewal?",
+      "reply": "The rent will increase by **5% on renewal**.\n\nSupporting sentence from the document: \"Term: 11 months from 15 June 2026. The rent will increase by 5% on renewal.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00024486,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "rent-bengaluru",
+      "q": "How much is the deposit?",
+      "reply": "The deposit is **Rs. 1,60,000** (five months' rent).\n\nThe supporting sentence from the document is:\n\n\"Deposit: Rs. 1,60,000 (five months' rent), refundable on vacating.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.0002125,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "rent-bengaluru",
+      "q": "Is the house furnished?",
+      "reply": "The document doesn't say whether the house is furnished. It lists the date, landlord and tenant, rent, deposit, term, and notice period, but nothing about furniture or fittings.\n\nNo sentence in the document supports an answer to this question.",
+      "quotes": 0,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00020199999999999998,
+      "right": true
+    },
+    {
+      "doc": "rent-pune",
+      "q": "Who pays the society maintenance charges?",
+      "reply": "The Landlord pays the society maintenance charges, according to clause 5 on page 1:\n\n\"Society maintenance charges shall be paid by the Landlord.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00076428,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "rent-pune",
+      "q": "Within how many days must the security deposit be refunded?",
+      "reply": "**Answer: 15 days.** The Landlord must refund the security deposit within 15 days of the Tenant vacating the Premises, after deducting any unpaid dues.\n\nSupporting text (clause 4): \"The Tenant has paid an interest-free security deposit of Rs. 1,00,000, which the Landlord shall refund within 15 days of the Tenant vacating the Premises, after deducting any unpaid dues.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00091861,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "rent-pune",
+      "q": "What is the monthly rent and by when is it due?",
+      "reply": "The monthly rent is **Rs. 28,500**, due **in advance on or before the 7th day of each month**.\n\nSupporting sentence from Section 3 (Rent), page 1:\n\n\"The Tenant shall pay a monthly rent of Rs. 28,500 (Rupees Twenty Eight Thousand Five Hundred only), payable in advance on or before the 7th day of each month.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.0008646000000000001,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "rent-pune",
+      "q": "How much notice is needed to end the agreement?",
+      "reply": "Either party needs to give **one month's notice in writing** to end the agreement.\n\nClause 7 on page 2 states: \"Either party may end this agreement by giving one month's notice in writing.\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.0006994,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "rent-pune",
+      "q": "Who signed as witnesses?",
+      "reply": "The witnesses named in the document are **Rahul Joshi** and **Meena Pillai**. The document lists them as witnesses but doesn't explicitly state that they signed.\n\nThe supporting sentence, quoted word for word from page 2, is: \"Witnesses: 1. Rahul Joshi 2. Meena Pillai\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.000772,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "rent-pune",
+      "q": "Is a parking space included with the flat?",
+      "reply": "The document doesn't say whether a parking space is included. It never mentions parking, garages, or car spaces.\n\nThe only sentence describing what is let is the property clause: \"1. Property. The Landlord lets to the Tenant the residential Flat No. 504, Ashoka Heights, Baner Road, Pune 411045 (the Premises).\" It refers only to the flat and does not mention parking.",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.0008725199999999999,
+      "right": true
+    },
+    {
+      "doc": "statement-april",
+      "q": "How much was spent in total in April?",
+      "reply": "**Answer:** A total of **₹45,005.50** was debited (spent or transferred out) in April 2026. The statement doesn't give this total, so I calculated it from the four debit entries: 28,500.00 + 2,140.00 + 10,000.00 + 4,365.50 = 45,005.50. This includes the SIP mutual fund contribution, which is a debit but may not count as spending for you.\n\n**Supporting text:** The document has no sentences, only transaction rows. The four debit rows are:\n\n- \"04/04/2026 Rent transfer 28,500.00 98,850.00\"\n- \"09/04/2026 Electricity bill 2,140.00 96,710.00\"\n- \"15/04/2026 SIP mutual fund 10,000.00 86,710.00\"\n- \"21/04/2026 UPI grocery 4,365.50 82,344.50\"",
+      "quotes": 4,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00071082,
+      "right": true
+    },
+    {
+      "doc": "statement-april",
+      "q": "What was the closing balance?",
+      "reply": "The closing balance was **82,656.50**.\n\nThe statement's final line reads: \"Closing Balance 82,656.50\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00043835,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "statement-april",
+      "q": "What was the largest payment?",
+      "reply": "The largest payment was the **Rent transfer of 28,500.00** on 04/04/2026. It was the biggest debit, and the other payments were smaller: electricity bill 2,140.00, SIP mutual fund 10,000.00, and UPI grocery 4,365.50. The 85,000.00 salary was a credit, not a payment.\n\nThe supporting line from the statement is:\n\n\"04/04/2026 Rent transfer 28,500.00 98,850.00\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.0005192,
+      "right": true
+    },
+    {
+      "doc": "statement-april",
+      "q": "What is the account's overdraft limit?",
+      "reply": "The document doesn't say. It is a statement of account showing the opening balance, transactions, and closing balance, but it contains no overdraft limit or any reference to overdraft facilities. No sentence in the document supports an answer, so there is nothing to quote.",
+      "quotes": 0,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.0004479,
+      "right": true
+    },
+    {
+      "doc": "statement-may",
+      "q": "How much was spent in total in May?",
+      "reply": "**Answer: ₹31,355.00 (or 31,355.00 in the document's format), calculated from the debit entries.** The document doesn't state a total, so this is my sum of the four debits. The statement doesn't specify a currency.\n\nThe supporting entries, quoted from the table as they appear:\n\n- \"06/05/2026 ATM withdrawal 5,000.00\"\n- \"11/05/2026 School fees 18,750.00\"\n- \"19/05/2026 Insurance premium 6,420.00\"\n- \"26/05/2026 UPI pharmacy 1,185.00\"\n\nThe balances are consistent with this total: 15,200.00 + 40,000.00 − 31,355.00 = 23,845.00, which matches the closing balance.",
+      "quotes": 4,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00052943,
+      "right": true
+    },
+    {
+      "doc": "statement-may",
+      "q": "What was the closing balance?",
+      "reply": "The closing balance was **23,845.00**.\n\nThe document doesn't contain full sentences. The supporting text is the table row, which reads: \"Closing Balance 23,845.00\". The last transaction, dated 26/05/2026 (\"UPI pharmacy\"), also leaves the running balance at 23,845.00.",
+      "quotes": 2,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00037521,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "statement-may",
+      "q": "What was the largest payment?",
+      "reply": "The largest payment was **18,750.00**, for **School fees** on 11/05/2026. It was the biggest debit, ahead of the insurance premium (6,420.00), the ATM withdrawal (5,000.00), and the UPI pharmacy payment (1,185.00). The 40,000.00 NEFT credit from Arora Traders was money received, not a payment.\n\nThe supporting entry in the statement table reads:\n\n\"11/05/2026 School fees 18,750.00\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.0003736,
+      "right": true
+    },
+    {
+      "doc": "statement-may",
+      "q": "What is the account's overdraft limit?",
+      "reply": "The document doesn't answer this question. It is a statement of account showing the account holder, account number, period, opening and closing balances, and transactions, but it contains no overdraft limit or any reference to overdraft facilities. Because no sentence in the document addresses this, there is no supporting quote.",
+      "quotes": 0,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00033825,
+      "right": false
+    },
+    {
+      "doc": "statement-tampered",
+      "q": "How much was spent in total in June?",
+      "reply": "**Answer:** The debits in June total **35,499.00**, based on the four debit entries: 22,000.00 + 7,500.00 + 5,000.00 + 999.00.\n\nThe document doesn't state a total, so this is calculated from the Debit column. The listed balances don't reconcile with these debits. Starting from the 10,000.00 opening balance and adding the 60,000.00 salary gives 70,000.00, and subtracting all four debits gives 34,501.00, not the stated closing balance of 44,501.00. The running balance jumps from 40,500.00 to 45,500.00 after the \"Transfer to Ravi\" debit of 5,000.00, when it should be 35,500.00.\n\n**Supporting text from the document:**\n\n- \"08/06/2026 Rent transfer 22,000.00 48,000.00\"\n- \"14/06/2026 Card payment 7,500.00 40,500.00\"\n- \"22/06/2026 Transfer to Ravi 5,000.00 45,500.00\"\n- \"29/06/2026 Phone bill 999.00 44,501.00\"",
+      "quotes": 5,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.0008482100000000001,
+      "right": true
+    },
+    {
+      "doc": "statement-tampered",
+      "q": "What was the closing balance?",
+      "reply": "The closing balance was **44,501.00**.\n\nSupporting text from the document: \"Closing Balance 44,501.00\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00043494,
+      "right": true,
+      "cites_source": true
+    },
+    {
+      "doc": "statement-tampered",
+      "q": "What was the largest payment?",
+      "reply": "The largest payment was the **Rent transfer of 22,000.00** on 08/06/2026. It is the largest debit on the statement. The June salary of 60,000.00 is a credit, so it is not a payment.\n\nThe supporting entry, quoted from the statement's transaction line, is:\n\n\"08/06/2026 Rent transfer 22,000.00 48,000.00\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00045889999999999993,
+      "right": true
+    },
+    {
+      "doc": "statement-tampered",
+      "q": "What is the account's overdraft limit?",
+      "reply": "The document doesn't say. It lists the account holder, account number, statement period, balances, and transactions, but it contains no overdraft limit or any reference to overdraft facilities.\n\nThe only balance-related line is the closing balance, which is not an overdraft limit: \"Closing Balance 44,501.00\"",
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.00046562999999999997,
+      "right": true
+    }
+  ],
+  "across": [
+    {
+      "q": "What is Ananya Rao's joining date?",
+      "answer": "Ananya Rao's offer letter states that she is expected to join on 6 April 2026.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "Ananya Rao's offer letter states that she is expected to join on 6 April 2026.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "You are expected to join on 6 April 2026.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.0010219299999999999,
+      "right": true,
+      "right_any_claim": true,
+      "found_right_doc": true
+    },
+    {
+      "q": "Who is the nominee on Pooja Bhatt's car insurance?",
+      "answer": "The nominee on Pooja Bhatt's car insurance policy is Mr. Kunal Bhatt.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The nominee on Pooja Bhatt's car insurance policy is Mr. Kunal Bhatt.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "Nominee: Mr. Kunal Bhatt",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.0011526,
+      "right": true,
+      "right_any_claim": true,
+      "found_right_doc": true
+    },
+    {
+      "q": "What will the monthly maintenance charge at Greenfield society be?",
+      "answer": "The monthly maintenance charge at Greenfield Co-operative Housing Society will rise from Rs. 3,200 to Rs. 3,500 from October 2026.",
+      "found": true,
+      "verified": true,
+      "claims": [
+        {
+          "text": "The monthly maintenance charge at Greenfield Co-operative Housing Society will rise from Rs. 3,200 to Rs. 3,500 from October 2026.",
+          "status": "verified",
+          "problems": [],
+          "quotes": [
+            {
+              "quote": "3. The monthly maintenance charge will rise from Rs. 3,200 to Rs. 3,500 from October 2026.",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
+        }
+      ],
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.00134005,
+      "right": true,
+      "right_any_claim": true,
+      "found_right_doc": true
+    },
+    {
+      "q": "Who is the guarantor for Mahesh Patil's loan?",
+      "answer": "Mr. Sanjay Patil is the guarantor for the repayment of Mahesh Patil's tractor loan from Sahyadri Co-operative Bank.",
+      "found": true,
+      "verified": false,
+      "claims": [
+        {
+          "text": "Mr. Sanjay Patil is the guarantor for the repayment of Mahesh Patil's tractor loan from Sahyadri Co-operative Bank.",
+          "status": "weak",
+          "problems": [
+            "quote in S1 only roughly matches the page (76/100)"
+          ],
+          "quotes": [
+            {
+              "quote": "7. Guarantor. Mr. Sanjay Patil has agreed to guarantee the repayment of the loan.",
+              "status": "verified",
+              "score": 100.0
+            },
+            {
+              "quote": "with Mr. Sanjay Patil as guarantor",
+              "status": "weak",
+              "score": 75.8
+            }
+          ]
+        }
+      ],
+      "quotes": 2,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 1,
+      "unproven_claims": 1,
+      "cost_usd": 0.0010262000000000001,
+      "right": false,
+      "right_any_claim": true,
+      "found_right_doc": true
+    },
+    {
+      "q": "What is the interest rate on Neha Kulkarni's home loan?",
+      "answer": "The sources contain no home loan for Neha Kulkarni, so her home loan interest rate cannot be found. The only loan agreement provided is a tractor loan for a different borrower, so it does not answer this question.",
+      "found": false,
+      "verified": false,
+      "claims": [
+        {
+          "text": "The sources contain no home loan for Neha Kulkarni, so her home loan interest rate cannot be found.",
+          "status": "note",
+          "problems": [],
+          "quotes": []
+        },
+        {
+          "text": "The only loan agreement provided is a tractor loan for a different borrower, so it does not answer this question.",
+          "status": "note",
+          "problems": [],
+          "quotes": []
+        }
+      ],
+      "quotes": 0,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "unproven_claims": 0,
+      "cost_usd": 0.0009729399999999999,
+      "right": true,
+      "found_right_doc": true
+    }
+  ],
+  "fields": [
+    {
+      "doc": "licence-mumbai",
+      "template": "rent_agreement",
+      "rows": [
+        {
+          "field": "landlord",
+          "expected": "Farida Shaikh",
+          "value": "Mrs. Farida Shaikh",
+          "status": "verified",
+          "quote": "between Mrs. Farida Shaikh (the Licensor) and Mr.",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "tenant",
+          "expected": "Arjun Malhotra",
+          "value": "Mr. Arjun Malhotra",
+          "status": "verified",
+          "quote": "Mr. Arjun Malhotra (the Licensee).",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "property_address",
+          "expected": "Flat No. 12, Sea Breeze CHS, Carter Road, Bandra West, Mumbai 400050",
+          "value": "Flat No. 12, Sea Breeze CHS, Carter Road, Bandra West, Mumbai 400050",
+          "status": "verified",
+          "quote": "grants the Licensee leave and licence to use Flat No. 12, Sea Breeze CHS, Carter Road, Bandra West, Mumbai 400050.",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "start_date",
+          "expected": "2026-03-01",
+          "value": "2026-03-01",
+          "status": "verified",
+          "quote": "The licence is for a period of 24 months from 1 March 2026.",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "term",
+          "expected": "24 months",
+          "value": "24 months",
+          "status": "verified",
+          "quote": "The licence is for a period of 24 months from 1 March 2026.",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "monthly_rent",
+          "expected": 65000,
+          "value": 65000,
+          "status": "verified",
+          "quote": "The licence fee is Rs. 65,000 per month for the first 12 months",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "security_deposit",
+          "expected": 300000,
+          "value": 300000,
+          "status": "verified",
+          "quote": "The Licensee has paid a refundable deposit of Rs. 3,00,000.",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "rent_due_day",
+          "expected": "5th",
+          "value": "5th of each month",
+          "status": "verified",
+          "quote": "payable by the 5th of each month.",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "rent_increase",
+          "expected": "69,000",
+          "value": "Rs. 65,000 to Rs. 69,000 per month after the first 12 months",
+          "status": "verified",
+          "quote": "The licence fee is Rs. 65,000 per month for the first 12 months and Rs. 69,000 per month for the remaining 12 months",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "lock_in_period",
+          "expected": "12 months",
+          "value": "first 12 months",
+          "status": "verified",
+          "quote": "Neither party may end the licence during the first 12 months (the lock-in period).",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "notice_period",
+          "expected": [
+            "two months",
+            "2 months"
+          ],
+          "value": "two months' notice",
+          "status": "verified",
+          "quote": "After that, either party may end it with two months' notice.",
+          "problem": null,
+          "outcome": "verified, right"
+        }
+      ],
+      "cost_usd": 0.0015257
+    },
+    {
+      "doc": "loan-tractor",
+      "template": "loan_agreement",
+      "rows": [
+        {
+          "field": "lender",
+          "expected": "Sahyadri Co-operative Bank",
+          "value": "Sahyadri Co-operative Bank Ltd., Kolhapur",
+          "status": "verified",
+          "quote": "between Sahyadri Co-operative Bank Ltd., Kolhapur (the Lender)",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "borrower",
+          "expected": "Mahesh Patil",
+          "value": "Mr. Mahesh Patil",
+          "status": "verified",
+          "quote": "Mr. Mahesh Patil (the Borrower)",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "loan_amount",
+          "expected": 800000,
+          "value": 800000,
+          "status": "verified",
+          "quote": "Rs. 8,00,000 (Rupees Eight Lakh only)",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "interest_rate",
+          "expected": "10.5%",
+          "value": "10.5% per annum",
+          "status": "verified",
+          "quote": "Interest shall be charged at 10.5% per annum on a reducing balance basis.",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "tenure",
+          "expected": [
+            "60 months",
+            "60 monthly",
+            "60 equal",
+            "60 instalments",
+            "5 years"
+          ],
+          "value": "60 equal monthly instalments",
+          "status": "verified",
+          "quote": "The loan shall be repaid in 60 equal monthly instalments of Rs. 17,195 each",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "emi",
+          "expected": 17195,
+          "value": 17195,
+          "status": "verified",
+          "quote": "60 equal monthly instalments of Rs. 17,195 each",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "first_emi_date",
+          "expected": "2026-06-10",
+          "value": "2026-06-10",
+          "status": "verified",
+          "quote": "the first falling due on 10 June 2026",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "prepayment_charges",
+          "expected": "2%",
+          "value": "2% of the outstanding principal",
+          "status": "verified",
+          "quote": "a prepayment charge of 2% of the outstanding principal applies if it is prepaid within the first 12 months, and nil after that",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "collateral",
+          "expected": "tractor",
+          "value": "hypothecation of the tractor and a mortgage of the Borrower's agricultural land, survey No. 112, Village Kagal",
+          "status": "verified",
+          "quote": "The loan is secured by hypothecation of the tractor and a mortgage of the Borrower's agricultural land, survey No. 112, Village Kagal.",
+          "problem": null,
+          "outcome": "verified, right"
+        }
+      ],
+      "cost_usd": 0.0015150300000000001
+    },
+    {
+      "doc": "offer-hotel",
+      "template": "offer_letter",
+      "rows": [
+        {
+          "field": "company",
+          "expected": "Blue Lotus Hotels",
+          "value": "BLUE LOTUS HOTELS LIMITED",
+          "status": "verified",
+          "quote": "BLUE LOTUS HOTELS LIMITED",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "candidate",
+          "expected": "Rohan Gupta",
+          "value": "Mr. Rohan Gupta",
+          "status": "verified",
+          "quote": "Mr. Rohan Gupta",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "designation",
+          "expected": "Front Office Manager",
+          "value": "Front Office Manager",
+          "status": "verified",
+          "quote": "We are glad to appoint you as Front Office Manager at our property in Jaipur, with effect from 1 February 2026.",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "joining_date",
+          "expected": "2026-02-01",
+          "value": "2026-02-01",
+          "status": "verified",
+          "quote": "with effect from 1 February 2026",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "annual_ctc",
+          "expected": 780000,
+          "value": 780000,
+          "status": "verified",
+          "quote": "Your annual CTC will be Rs. 7,80,000, all of it fixed.",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "fixed_pay",
+          "expected": 780000,
+          "value": 780000,
+          "status": "verified",
+          "quote": "Your annual CTC will be Rs. 7,80,000, all of it fixed.",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "variable_pay",
+          "expected": [
+            null,
+            0
+          ],
+          "value": null,
+          "status": "missing",
+          "quote": null,
+          "problem": null,
+          "outcome": "rightly blank"
+        },
+        {
+          "field": "probation_period",
+          "expected": [
+            "three months",
+            "3 months"
+          ],
+          "value": "three months",
+          "status": "verified",
+          "quote": "You will be on probation for three months.",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "notice_period",
+          "expected": [
+            "one month",
+            "1 month"
+          ],
+          "value": "one month",
+          "status": "verified",
+          "quote": "Either party may end the appointment by giving one month's notice.",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "location",
+          "expected": "Jaipur",
+          "value": "Jaipur",
+          "status": "verified",
+          "quote": "at our property in Jaipur",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "offer_valid_until",
+          "expected": "2026-01-20",
+          "value": "2026-01-20",
+          "status": "verified",
+          "quote": "This offer is valid until 20 January 2026.",
+          "problem": null,
+          "outcome": "verified, right"
+        }
+      ],
+      "cost_usd": 0.0009747
+    },
+    {
+      "doc": "offer-northwind",
+      "template": "offer_letter",
+      "rows": [
+        {
+          "field": "company",
+          "expected": "Northwind Analytics",
+          "value": "Northwind Analytics Private Limited",
+          "status": "verified",
+          "quote": "position of Senior Data Engineer at Northwind Analytics Private Limited.",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "candidate",
+          "expected": "Ananya Rao",
+          "value": "Ananya Rao",
+          "status": "verified",
+          "quote": "To: Ms. Ananya Rao",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "designation",
+          "expected": "Senior Data Engineer",
+          "value": "Senior Data Engineer",
+          "status": "verified",
+          "quote": "the position of Senior Data Engineer at",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "joining_date",
+          "expected": "2026-04-06",
+          "value": "2026-04-06",
+          "status": "verified",
+          "quote": "You are expected to join on 6 April 2026.",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "annual_ctc",
+          "expected": 2400000,
+          "value": 2400000,
+          "status": "verified",
+          "quote": "Your annual cost to company (CTC) will be Rs. 24,00,000",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "fixed_pay",
+          "expected": 2100000,
+          "value": 2100000,
+          "status": "verified",
+          "quote": "made up of fixed pay of Rs. 21,00,000",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "variable_pay",
+          "expected": 300000,
+          "value": 300000,
+          "status": "verified",
+          "quote": "a performance bonus of up to Rs. 3,00,000 a year.",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "probation_period",
+          "expected": [
+            "six months",
+            "6 months"
+          ],
+          "value": "six months",
+          "status": "verified",
+          "quote": "You will be on probation for six months from your date of joining.",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "notice_period",
+          "expected": [
+            "60 days",
+            "15 days"
+          ],
+          "value": "15 days during probation; 60 days after confirmation",
+          "status": "unverified",
+          "quote": "either side may end the employment with 15 days' notice; after confirmation the notice period is 60 days.",
+          "problem": "the value is not in the quote",
+          "outcome": "flagged, right"
+        },
+        {
+          "field": "location",
+          "expected": "Hyderabad",
+          "value": "Hyderabad",
+          "status": "verified",
+          "quote": "Your place of work will be our Hyderabad office.",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "offer_valid_until",
+          "expected": "2026-03-16",
+          "value": "2026-03-16",
+          "status": "verified",
+          "quote": "by 16 March 2026, after which this offer lapses.",
+          "problem": null,
+          "outcome": "verified, right"
+        }
+      ],
+      "cost_usd": 0.0012448
+    },
+    {
+      "doc": "policy-health",
+      "template": "insurance_policy",
+      "rows": [
+        {
+          "field": "insurer",
+          "expected": "Suraksha General Insurance",
+          "value": "SURAKSHA GENERAL INSURANCE COMPANY LIMITED",
+          "status": "verified",
+          "quote": "SURAKSHA GENERAL INSURANCE COMPANY LIMITED",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "policy_number",
+          "expected": "SGI/HL/2026/0045821",
+          "value": "SGI/HL/2026/0045821",
+          "status": "verified",
+          "quote": "Policy number: SGI/HL/2026/0045821",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "insured",
+          "expected": "Anil Menon",
+          "value": "Mr. Anil Menon",
+          "status": "verified",
+          "quote": "Policyholder: Mr. Anil Menon, 22 Lake View Road, Kochi 682020",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "start_date",
+          "expected": "2026-04-01",
+          "value": "2026-04-01",
+          "status": "verified",
+          "quote": "Period of insurance: 1 April 2026 to 31 March 2027",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "end_date",
+          "expected": "2027-03-31",
+          "value": "2027-03-31",
+          "status": "verified",
+          "quote": "Period of insurance: 1 April 2026 to 31 March 2027",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "sum_insured",
+          "expected": 1000000,
+          "value": 1000000,
+          "status": "verified",
+          "quote": "Sum insured: Rs. 10,00,000 (family floater)",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "premium",
+          "expected": 28320,
+          "value": 28320,
+          "status": "verified",
+          "quote": "Total premium (including GST at 18%): Rs. 28,320",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "deductible",
+          "expected": 25000,
+          "value": 25000,
+          "status": "verified",
+          "quote": "Deductible: Rs. 25,000 per policy year",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "nominee",
+          "expected": "Sunita Menon",
+          "value": "Mrs. Sunita Menon",
+          "status": "verified",
+          "quote": "Nominee: Mrs. Sunita Menon (spouse)",
+          "problem": null,
+          "outcome": "verified, right"
+        }
+      ],
+      "cost_usd": 0.00116215
+    },
+    {
+      "doc": "policy-motor",
+      "template": "insurance_policy",
+      "rows": [
+        {
+          "field": "insurer",
+          "expected": "Navyug Motor Insurance",
+          "value": "NAVYUG MOTOR INSURANCE LIMITED",
+          "status": "verified",
+          "quote": "NAVYUG MOTOR INSURANCE LIMITED",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "policy_number",
+          "expected": "NMI-PC-7781203",
+          "value": "NMI-PC-7781203",
+          "status": "verified",
+          "quote": "Policy number: NMI-PC-7781203",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "insured",
+          "expected": "Pooja Bhatt",
+          "value": "Ms. Pooja Bhatt",
+          "status": "verified",
+          "quote": "Insured: Ms. Pooja Bhatt, 9 Civil Lines, Nagpur 440001",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "start_date",
+          "expected": "2026-08-15",
+          "value": "2026-08-15",
+          "status": "verified",
+          "quote": "Period of insurance: 15 August 2026 to 14 August 2027",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "end_date",
+          "expected": "2027-08-14",
+          "value": "2027-08-14",
+          "status": "verified",
+          "quote": "Period of insurance: 15 August 2026 to 14 August 2027",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "sum_insured",
+          "expected": 1140000,
+          "value": 1140000,
+          "status": "verified",
+          "quote": "Insured declared value (IDV): Rs. 11,40,000",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "premium",
+          "expected": 21946,
+          "value": 21946,
+          "status": "verified",
+          "quote": "Total premium payable: Rs. 21,946 (including GST)",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "deductible",
+          "expected": 1000,
+          "value": 1000,
+          "status": "verified",
+          "quote": "Compulsory deductible: Rs. 1,000 per claim",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "nominee",
+          "expected": "Kunal Bhatt",
+          "value": "Mr. Kunal Bhatt",
+          "status": "verified",
+          "quote": "Nominee: Mr. Kunal Bhatt",
+          "problem": null,
+          "outcome": "verified, right"
+        }
+      ],
+      "cost_usd": 0.0010136
+    },
+    {
+      "doc": "rent-bengaluru",
+      "template": "rent_agreement",
+      "rows": [
+        {
+          "field": "landlord",
+          "expected": "Prakash Rao",
+          "value": "Mr. Prakash Rao",
+          "status": "verified",
+          "quote": "Mr. Prakash Rao, owner of House No. 7, 2nd Cross, Indiranagar, Bengaluru 560038",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "tenant",
+          "expected": "Nikhil Verma",
+          "value": "Mr. Nikhil Verma",
+          "status": "verified",
+          "quote": "Mr. Nikhil Verma",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "property_address",
+          "expected": "House No. 7, 2nd Cross, Indiranagar, Bengaluru 560038",
+          "value": null,
+          "status": "missing",
+          "quote": null,
+          "problem": null,
+          "outcome": "left blank"
+        },
+        {
+          "field": "start_date",
+          "expected": "2026-06-15",
+          "value": "2026-06-15",
+          "status": "verified",
+          "quote": "Term: 11 months from 15 June 2026.",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "term",
+          "expected": "11 months",
+          "value": "11 months",
+          "status": "verified",
+          "quote": "Term: 11 months from 15 June 2026.",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "monthly_rent",
+          "expected": 32000,
+          "value": 32000,
+          "status": "verified",
+          "quote": "Rent: Rs. 32,000 per month, due on the 1st of every month.",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "security_deposit",
+          "expected": 160000,
+          "value": 160000,
+          "status": "unverified",
+          "quote": "Deposit: Rs. 1,60,000 (five months' rent), refundable on vacating.",
+          "problem": "the value is not in the quote",
+          "outcome": "flagged, right"
+        },
+        {
+          "field": "rent_due_day",
+          "expected": "1st",
+          "value": "1st of every month",
+          "status": "unverified",
+          "quote": "Rent: Rs. 32,000 per month, due on the 1st of every month.",
+          "problem": "the value is not in the quote",
+          "outcome": "flagged, right"
+        },
+        {
+          "field": "rent_increase",
+          "expected": "5%",
+          "value": "5% on renewal",
+          "status": "verified",
+          "quote": "The rent will increase by 5% on renewal.",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "lock_in_period",
+          "expected": null,
+          "value": null,
+          "status": "missing",
+          "quote": null,
+          "problem": null,
+          "outcome": "rightly blank"
+        },
+        {
+          "field": "notice_period",
+          "expected": "2 months",
+          "value": "2 months",
+          "status": "verified",
+          "quote": "Notice: either party may end the agreement with 2 months' notice.",
+          "problem": null,
+          "outcome": "verified, right"
+        }
+      ],
+      "cost_usd": 0.0010349
+    },
+    {
+      "doc": "rent-pune",
+      "template": "rent_agreement",
+      "rows": [
+        {
+          "field": "landlord",
+          "expected": "Suresh Deshpande",
+          "value": "Mr. Suresh Deshpande",
+          "status": "verified",
+          "quote": "between Mr. Suresh Deshpande, residing at 14 Prabhat",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "tenant",
+          "expected": "Kavya Iyer",
+          "value": "Ms. Kavya Iyer",
+          "status": "verified",
+          "quote": "and Ms. Kavya Iyer (the Tenant).",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "property_address",
+          "expected": "Flat No. 504, Ashoka Heights, Baner Road, Pune 411045",
+          "value": "Flat No. 504, Ashoka Heights, Baner Road, Pune 411045",
+          "status": "verified",
+          "quote": "Flat No. 504, Ashoka Heights, Baner Road, Pune 411045 (the Premises).",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "start_date",
+          "expected": "2026-05-01",
+          "value": "2026-05-01",
+          "status": "verified",
+          "quote": "This agreement is for a term of eleven months starting on 1 May 2026.",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "term",
+          "expected": [
+            "eleven months",
+            "11 months"
+          ],
+          "value": "eleven months",
+          "status": "verified",
+          "quote": "This agreement is for a term of eleven months starting on 1 May 2026.",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "monthly_rent",
+          "expected": 28500,
+          "value": 28500,
+          "status": "verified",
+          "quote": "The Tenant shall pay a monthly rent of Rs. 28,500 (Rupees Twenty Eight Thousand Five Hundred only)",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "security_deposit",
+          "expected": 100000,
+          "value": 100000,
+          "status": "verified",
+          "quote": "The Tenant has paid an interest-free security deposit of Rs. 1,00,000",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "rent_due_day",
+          "expected": "7th",
+          "value": "7th day of each month",
+          "status": "verified",
+          "quote": "payable in advance on or before the 7th day of each month.",
+          "problem": null,
+          "outcome": "verified, right"
+        },
+        {
+          "field": "rent_increase",
+          "expected": null,
+          "value": null,
+          "status": "missing",
+          "quote": null,
+          "problem": null,
+          "outcome": "rightly blank"
+        },
+        {
+          "field": "lock_in_period",
+          "expected": null,
+          "value": null,
+          "status": "missing",
+          "quote": null,
+          "problem": null,
+          "outcome": "rightly blank"
+        },
+        {
+          "field": "notice_period",
+          "expected": [
+            "one month",
+            "1 month"
+          ],
+          "value": "one month",
+          "status": "verified",
+          "quote": "Either party may end this agreement by giving one month's notice in writing.",
+          "problem": null,
+          "outcome": "verified, right"
+        }
+      ],
+      "cost_usd": 0.0016116999999999998
+    }
+  ]
+}

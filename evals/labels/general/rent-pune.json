@@ -1,0 +1,87 @@
+{
+  "doc_type": "other",
+  "template": "rent_agreement",
+  "fields": {
+    "landlord": "Suresh Deshpande",
+    "tenant": "Kavya Iyer",
+    "property_address": "Flat No. 504, Ashoka Heights, Baner Road, Pune 411045",
+    "start_date": "2026-05-01",
+    "term": [
+      "eleven months",
+      "11 months"
+    ],
+    "monthly_rent": 28500,
+    "security_deposit": 100000,
+    "rent_due_day": "7th",
+    "rent_increase": null,
+    "lock_in_period": null,
+    "notice_period": [
+      "one month",
+      "1 month"
+    ]
+  },
+  "questions": [
+    {
+      "q": "Who pays the society maintenance charges?",
+      "expect": [
+        [
+          "Landlord"
+        ]
+      ],
+      "source": "5. Maintenance. Society maintenance charges shall be paid by the Landlord. Electricity and piped gas bills shall be paid by the Tenant as per actual use.",
+      "page": 1
+    },
+    {
+      "q": "Within how many days must the security deposit be refunded?",
+      "expect": [
+        [
+          "15"
+        ]
+      ],
+      "source": "4. Security deposit. The Tenant has paid an interest-free security deposit of Rs. 1,00,000, which the Landlord shall refund within 15 days of the Tenant vacating the Premises, after deducting any unpaid dues.",
+      "page": 1
+    },
+    {
+      "q": "What is the monthly rent and by when is it due?",
+      "expect": [
+        [
+          "28,500"
+        ],
+        [
+          "7th"
+        ]
+      ],
+      "source": "3. Rent. The Tenant shall pay a monthly rent of Rs. 28,500 (Rupees Twenty Eight Thousand Five Hundred only), payable in advance on or before the 7th day of each month.",
+      "page": 1
+    },
+    {
+      "q": "How much notice is needed to end the agreement?",
+      "expect": [
+        [
+          "one month",
+          "1 month"
+        ]
+      ],
+      "source": "7. Notice. Either party may end this agreement by giving one month's notice in writing.",
+      "page": 2
+    },
+    {
+      "q": "Who signed as witnesses?",
+      "expect": [
+        [
+          "Rahul Joshi"
+        ],
+        [
+          "Meena Pillai"
+        ]
+      ],
+      "source": "Witnesses: 1. Rahul Joshi 2. Meena Pillai",
+      "page": 2
+    },
+    {
+      "q": "Is a parking space included with the flat?",
+      "not_found": true
+    }
+  ],
+  "variant": "digital"
+}

@@ -1,6 +1,6 @@
 # Question answering eval: claude-haiku-5-5
 
-13 questions over the 30 synthetic invoices, stored exactly as labeled (extraction is not being tested here). 13 of 13 answered right; questions cost $0.0094 in all.
+13 questions over the 30 synthetic invoices, stored exactly as labeled (extraction is not being tested here). 13 of 13 answered right; questions cost $0.0153 in all.
 
 Search and lookup answers cited 9 of the 9 invoices they should have.
 

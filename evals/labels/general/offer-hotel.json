@@ -1,0 +1,57 @@
+{
+  "doc_type": "other",
+  "template": "offer_letter",
+  "fields": {
+    "company": "Blue Lotus Hotels",
+    "candidate": "Rohan Gupta",
+    "designation": "Front Office Manager",
+    "joining_date": "2026-02-01",
+    "annual_ctc": 780000,
+    "fixed_pay": 780000,
+    "variable_pay": [
+      null,
+      0
+    ],
+    "probation_period": [
+      "three months",
+      "3 months"
+    ],
+    "notice_period": [
+      "one month",
+      "1 month"
+    ],
+    "location": "Jaipur",
+    "offer_valid_until": "2026-01-20"
+  },
+  "questions": [
+    {
+      "q": "Who should Rohan report to on his first day, and at what time?",
+      "expect": [
+        [
+          "Vikram Singh"
+        ],
+        [
+          "9:30"
+        ]
+      ],
+      "source": "Please report to the General Manager, Mr. Vikram Singh, at 9:30 am on your joining date.",
+      "page": 1
+    },
+    {
+      "q": "Is accommodation provided?",
+      "expect": [
+        [
+          "hotel premises",
+          "on the premises"
+        ]
+      ],
+      "source": "Accommodation will be provided on the hotel premises, and meals while on duty are free.",
+      "page": 1
+    },
+    {
+      "q": "How many days of leave does Rohan get?",
+      "not_found": true
+    }
+  ],
+  "variant": "scan"
+}

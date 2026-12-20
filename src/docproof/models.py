@@ -37,6 +37,9 @@ class BBox(BaseModel):
 class Word(BaseModel):
     text: str
     bbox: BBox
+    # OCR words only: the word's height on the straightened page (0 at the top, 1 at the bottom). On a tilted photo
+    # the boxes are tilted with it, and sorting them by height would mix neighbouring lines; this keeps them apart.
+    row: float | None = None
 
 
 @dataclass

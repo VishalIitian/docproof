@@ -1,0 +1,58 @@
+{
+  "doc_type": "other",
+  "template": "loan_agreement",
+  "fields": {
+    "lender": "Sahyadri Co-operative Bank",
+    "borrower": "Mahesh Patil",
+    "loan_amount": 800000,
+    "interest_rate": "10.5%",
+    "tenure": [
+      "60 months",
+      "60 monthly",
+      "60 equal",
+      "60 instalments",
+      "5 years"
+    ],
+    "emi": 17195,
+    "first_emi_date": "2026-06-10",
+    "prepayment_charges": "2%",
+    "collateral": "tractor"
+  },
+  "questions": [
+    {
+      "q": "Who is the guarantor?",
+      "expect": [
+        [
+          "Sanjay Patil"
+        ]
+      ],
+      "source": "7. Guarantor. Mr. Sanjay Patil has agreed to guarantee the repayment of the loan.",
+      "page": 1
+    },
+    {
+      "q": "What happens if an instalment is unpaid for more than 30 days?",
+      "expect": [
+        [
+          "2%"
+        ]
+      ],
+      "source": "6. Default. If any instalment remains unpaid for more than 30 days, penal interest of 2% per annum shall be charged on the overdue amount.",
+      "page": 1
+    },
+    {
+      "q": "What is the loan for?",
+      "expect": [
+        [
+          "tractor"
+        ]
+      ],
+      "source": "1. Loan. The Lender agrees to lend the Borrower Rs. 8,00,000 (Rupees Eight Lakh only) for the purchase of a tractor.",
+      "page": 1
+    },
+    {
+      "q": "What is the processing fee?",
+      "not_found": true
+    }
+  ],
+  "variant": "digital"
+}

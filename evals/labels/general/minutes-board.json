@@ -1,0 +1,59 @@
+{
+  "doc_type": "other",
+  "template": null,
+  "fields": {},
+  "questions": [
+    {
+      "q": "Who was authorised to sign the Jaipur office lease?",
+      "expect": [
+        [
+          "Imran Qureshi"
+        ]
+      ],
+      "source": "4. Mr. Imran Qureshi was authorised to sign the lease for the Jaipur office, at a rent not exceeding Rs. 1,20,000 per month.",
+      "page": 1
+    },
+    {
+      "q": "How much was approved for the laminator?",
+      "expect": [
+        [
+          "48,00,000"
+        ]
+      ],
+      "source": "2. The Board approved the purchase of a solar panel laminator from Suncraft Machines for Rs. 48,00,000, to be funded from internal accruals.",
+      "page": 1
+    },
+    {
+      "q": "What was decided about raising prices?",
+      "expect": [
+        [
+          "deferred"
+        ]
+      ],
+      "source": "5. The proposal to raise prices by 4% was deferred to the next meeting.",
+      "page": 1
+    },
+    {
+      "q": "When is the next board meeting?",
+      "expect": [
+        [
+          "20 June 2026",
+          "June 20, 2026",
+          "June 20 2026",
+          "20 Jun 2026",
+          "20th June",
+          "2026-06-20",
+          "20/06/2026",
+          "20-06-2026"
+        ]
+      ],
+      "source": "6. The next meeting will be held on 20 June 2026.",
+      "page": 1
+    },
+    {
+      "q": "Who proposed opening the Jaipur branch?",
+      "not_found": true
+    }
+  ],
+  "variant": "digital"
+}

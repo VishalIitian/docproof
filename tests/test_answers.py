@@ -4,6 +4,7 @@ import pytest
 from fakes import AGREEMENT_OVERVIEW, claims, fake_llm
 
 from docproof import rag, service
+from docproof.models import BankStatement
 from docproof.store import Store
 
 
@@ -102,3 +103,67 @@ def test_bank_transaction_questions_are_computed_in_code(tmp_path, statement_pdf
                       fake_llm(plan={**plan, "item": "grocery"}, answer=claims(("x", None, None))))
     assert grocery.computed["sum_debits"] == 2500.0
     assert grocery.computed["matching_transactions"][0]["description"] == "Grocery store"
+
+
+def test_totals_over_a_chosen_statement_are_computed_from_its_rows_only(tmp_path, statement_pdf, invoice_pdf):
+    from fakes import STATEMENT, STATEMENT_OVERVIEW
+
+    store = Store(tmp_path / "data")
+    march = service.process(statement_pdf, store, fake_llm(overview=STATEMENT_OVERVIEW, statement=STATEMENT))
+    april = BankStatement.model_validate({**STATEMENT, "transactions": STATEMENT["transactions"][:2]})
+    store.save(march.model_copy(update={"statement": april}), [], "april.pdf", "f" * 64)  # another statement
+    invoice = service.process(invoice_pdf, store, fake_llm())
+    # the plan says "invoices", but the chosen document is a statement: its rows are what gets added up
+    plan = {"intent": "aggregate", "data": "invoices", "seller": None, "buyer": None, "date_from": None,
+            "date_to": None, "group_by": None, "item": None, "search_text": "spent"}
+    llm = fake_llm(plan=plan, answer=claims(("INR 29,000.00 went out.", "COMPUTED", None)))
+    answer = rag.ask("How much was spent in May 2026?", store, llm, doc_ids=[march.document_id])
+    assert answer.computed["sum_debits"] == 29000.0 and answer.computed["statements"] == 1
+    assert answer.claims[0].status == "computed"
+
+    # an agreement-like question about a statement: nothing to add up, so its text is read
+    search = {**plan, "intent": "search"}
+    llm = fake_llm(plan=search, answer=claims(("The bank is Kaveri Co-operative Bank.", "S1", "Kaveri Co-operative "
+                                                                                              "Bank")))
+    answer = rag.ask("Which bank is it?", store, llm, doc_ids=[march.document_id])
+    assert answer.computed is None and {s.document_id for s in answer.sources} == {march.document_id}
+    # chosen invoices are added up as invoices, and only the chosen ones
+    llm = fake_llm(plan={**plan, "data": "bank_transactions"}, answer=claims(("x", None, None)))
+    answer = rag.ask("Total billed in 2026?", store, llm, doc_ids=[invoice.document_id])
+    assert answer.computed["invoice_count"] == 1
+
+
+def test_a_year_named_in_the_question_may_be_repeated_but_other_numbers_may_not(agreement):
+    store, doc_id = agreement
+    llm = fake_llm(answer=claims(
+        ("In 2026 the monthly rent is Rs. 25,000.", "S2", "The monthly rent is Rs. 25,000"),
+        ("In 2027 the monthly rent is Rs. 25,000.", "S2", "The monthly rent is Rs. 25,000"),
+        ("The rent is Rs. 30,000.", "S2", "The monthly rent is Rs. 25,000")))
+    answer = rag.ask("Is the rent Rs. 30,000 in 2026?", store, llm, doc_ids=[doc_id])
+    assert [c.status for c in answer.claims] == ["verified", "unverified", "unverified"]
+    assert answer.claims[2].problems == ["30,000 is not in its quotes"]
+
+
+def test_a_found_summary_of_an_agreement_brings_its_page_text(agreement):
+    store, doc_id = agreement
+    summary = store.summary_chunks([doc_id])
+    chunks = rag.with_pages(store, summary, {doc_id: "other"})
+    assert [c.kind for c in chunks] == ["summary", "page"]  # the summary isn't proof: the page is there to quote
+    assert rag.with_pages(store, summary, {doc_id: "invoice"}) == summary  # an invoice's summary is its checked fields
+    assert rag.with_pages(store, summary, {doc_id: "other"}, limit=10) == summary  # too long to bring whole
+
+
+def test_a_year_may_come_from_the_quoted_page_but_nothing_else_may(tmp_path, statement_pdf):
+    from fakes import STATEMENT, STATEMENT_OVERVIEW
+
+    store = Store(tmp_path / "data")
+    doc = service.process(statement_pdf, store, fake_llm(overview=STATEMENT_OVERVIEW, statement=STATEMENT))
+    plan = {"intent": "search", "data": "bank_transactions", "seller": None, "buyer": None, "date_from": None,
+            "date_to": None, "group_by": None, "item": None, "search_text": "closing balance"}
+    llm = fake_llm(plan=plan, answer=claims(
+        ("The closing balance for March 2026 was 31,000.00.", "S2", "Closing Balance 31,000.00"),
+        ("The closing balance for March 2031 was 31,000.00.", "S2", "Closing Balance 31,000.00"),
+        ("The closing balance on 30 March was 31,000.00.", "S2", "Closing Balance 31,000.00")))
+    answer = rag.ask("What was the closing balance?", store, llm, doc_ids=[doc.document_id])
+    # 2026 is printed on that page (the period); 2031 isn't; a day of the month is no year and must be quoted
+    assert [c.status for c in answer.claims] == ["verified", "unverified", "unverified"]

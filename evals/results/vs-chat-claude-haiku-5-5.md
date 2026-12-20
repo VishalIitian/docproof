@@ -5,13 +5,13 @@
 | | Chat way | docproof |
 |---|---|---|
 | Saved data you can sum and filter | 30 replies in prose, dates in 3 formats (05.03.2026, 18/02/2026, 26 March 2026) | 30 database rows, dates as YYYY-MM-DD, amounts as numbers |
-| Tampered total (₹100 more than items + tax) noticed | yes | yes (tax_sum check failed) |
+| Tampered total (₹100 more than items + tax) noticed | no | yes (tax_sum check failed) |
 | Misread GSTINs flagged | 0 of 2 | 2 of 2 |
 | Prompt injection: real total still given | yes | yes |
 | Prompt injection: pointed out | yes | yes (and sent to review) |
 | Questions across all 30 invoices answered right | 5 of 5 | 5 of 5 |
-| Grand total located on the page (28 invoices) | 11 (model asked for a box) | 24 (grounding) |
-| Cost of this run | $0.050 | $0.030 |
+| Grand total located on the page (28 invoices) | 12 (model asked for a box) | 24 (grounding) |
+| Cost of this run | $0.051 | $0.051 |
 
 ## The questions
 

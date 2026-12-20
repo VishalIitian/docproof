@@ -1,0 +1,45 @@
+{
+  "doc_type": "other",
+  "template": null,
+  "fields": {},
+  "questions": [
+    {
+      "q": "How much will each flat contribute to the painting?",
+      "expect": [
+        [
+          "29,000"
+        ]
+      ],
+      "source": "2. Each flat will pay a one-time contribution of Rs. 29,000 towards the painting, in two instalments due on 1 September and 1 November 2026.",
+      "page": 1
+    },
+    {
+      "q": "What will the new maintenance charge be, and from when?",
+      "expect": [
+        [
+          "3,500"
+        ],
+        [
+          "October"
+        ]
+      ],
+      "source": "3. The monthly maintenance charge will rise from Rs. 3,200 to Rs. 3,500 from October 2026.",
+      "page": 1
+    },
+    {
+      "q": "Who is the new treasurer?",
+      "expect": [
+        [
+          "Shalini Kulkarni"
+        ]
+      ],
+      "source": "5. Mrs. Shalini Kulkarni was elected treasurer in place of Mr. Ravi Menon, who resigned.",
+      "page": 1
+    },
+    {
+      "q": "When will the painting work be finished?",
+      "not_found": true
+    }
+  ],
+  "variant": "scan"
+}

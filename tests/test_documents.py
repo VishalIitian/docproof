@@ -93,7 +93,17 @@ def test_other_documents_get_key_facts_proven_on_the_page(agreement_pdf):
     assert rent.text.startswith("1. The monthly rent") or rent.text.startswith("The monthly rent")
     assert "key_facts[2]" in result.citations  # the quote is real; it's the value that isn't in it
     assert "key_facts[3]" not in result.citations  # invented: nowhere on the page
-    assert result.needs_review and any("key_facts[3]" in r for r in result.review_reasons)
+    # each unproven fact is shown as such, and answers are checked on their own: two of four isn't a reason to review
+    assert not result.needs_review
+
+
+def test_a_page_where_most_key_facts_cant_be_found_goes_to_review(agreement_pdf):
+    invented = [{"label": f"Clause {i}", "value": "yes", "page": 1, "quote": f"Nothing like clause {i} is printed."}
+                for i in range(3)]
+    overview = {**AGREEMENT_OVERVIEW, "key_facts": AGREEMENT_OVERVIEW["key_facts"][:1] + invented}
+    result = pipeline.extract(agreement_pdf, llm=fake_llm(overview=overview))
+    assert result.needs_review
+    assert "3 of 4 key facts couldn't be found on the page (a poor scan?)" in result.review_reasons
 
 
 def test_naming_the_type_skips_the_first_read(invoice_pdf):

@@ -1,0 +1,59 @@
+{
+  "doc_type": "other",
+  "template": "rent_agreement",
+  "fields": {
+    "landlord": "Farida Shaikh",
+    "tenant": "Arjun Malhotra",
+    "property_address": "Flat No. 12, Sea Breeze CHS, Carter Road, Bandra West, Mumbai 400050",
+    "start_date": "2026-03-01",
+    "term": "24 months",
+    "monthly_rent": 65000,
+    "security_deposit": 300000,
+    "rent_due_day": "5th",
+    "rent_increase": "69,000",
+    "lock_in_period": "12 months",
+    "notice_period": [
+      "two months",
+      "2 months"
+    ]
+  },
+  "questions": [
+    {
+      "q": "What will the licence fee be in the second year?",
+      "expect": [
+        [
+          "69,000"
+        ]
+      ],
+      "source": "3. The licence fee is Rs. 65,000 per month for the first 12 months and Rs. 69,000 per month for the remaining 12 months, payable by the 5th of each month.",
+      "page": 1
+    },
+    {
+      "q": "How long is the lock-in period?",
+      "expect": [
+        [
+          "12 months"
+        ]
+      ],
+      "source": "5. Neither party may end the licence during the first 12 months (the lock-in period). After that, either party may end it with two months' notice.",
+      "page": 1
+    },
+    {
+      "q": "Who pays the stamp duty and registration charges?",
+      "expect": [
+        [
+          "equally",
+          "shared",
+          "both"
+        ]
+      ],
+      "source": "7. This agreement shall be registered, and the stamp duty and registration charges shall be shared equally by the Licensor and the Licensee.",
+      "page": 1
+    },
+    {
+      "q": "What is the penalty for paying the licence fee late?",
+      "not_found": true
+    }
+  ],
+  "variant": "scan"
+}

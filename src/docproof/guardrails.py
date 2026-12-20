@@ -183,9 +183,16 @@ def review_reasons(result: ExtractionResult) -> list[str]:
                f"{d.invoice_date or '?'}, total {d.total if d.total is not None else '?'})" for d in result.duplicates]
     reasons += [f"possible prompt injection: {flag}" for flag in result.injection_flags]
     reasons += [f"check failed: {c.name} ({c.detail})" for c in result.checks if not c.passed]
-    low = [path for path, tier in result.confidence.items() if tier == "low"]
+    # A key fact is the model's own summary, shown as "not proven" when its quote isn't on the page; answers are
+    # checked on their own. So one unproven fact isn't a reason to review the document, but a page where most of
+    # them can't be found (a poor scan, or the model reading something else) is.
+    low = [path for path, tier in result.confidence.items() if tier == "low" and not path.startswith("key_facts[")]
     if low:
         reasons.append(f"low confidence: {', '.join(low[:8])}" + (" ..." if len(low) > 8 else ""))
+    facts = [tier for path, tier in result.confidence.items() if path.startswith("key_facts[")]
+    unproven = sum(tier == "low" for tier in facts)
+    if len(facts) >= 3 and unproven > len(facts) / 2:
+        reasons.append(f"{unproven} of {len(facts)} key facts couldn't be found on the page (a poor scan?)")
     reasons += result.warnings
     return reasons
 

@@ -1,0 +1,50 @@
+{
+  "doc_type": "bank_statement",
+  "template": null,
+  "fields": {},
+  "statement": {
+    "opening_balance": 42350.0,
+    "closing_balance": 82656.5,
+    "transactions": 6,
+    "sum_debits": 45005.5,
+    "sum_credits": 85312.0,
+    "tampered": false
+  },
+  "questions": [
+    {
+      "q": "How much was spent in total in April?",
+      "expect": [
+        [
+          "45,005.50"
+        ]
+      ],
+      "source": "",
+      "page": 1
+    },
+    {
+      "q": "What was the closing balance?",
+      "expect": [
+        [
+          "82,656.50"
+        ]
+      ],
+      "source": "Closing Balance 82,656.50",
+      "page": 1
+    },
+    {
+      "q": "What was the largest payment?",
+      "expect": [
+        [
+          "28,500.00"
+        ]
+      ],
+      "source": "",
+      "page": 1
+    },
+    {
+      "q": "What is the account's overdraft limit?",
+      "not_found": true
+    }
+  ],
+  "variant": "digital"
+}

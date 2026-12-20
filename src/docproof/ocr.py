@@ -55,9 +55,11 @@ def read_words(page: Page) -> list[Word]:
         if not text or float(conf) < MIN_CONFIDENCE:
             continue
         box = (left / w, top / h, (left + width) / w, (top + height) / h)
+        row = (box[1] + box[3]) / 2  # on the straightened page, where lines are level
         if angle:
             box = rotate_box(box, -angle, w / h)  # back to the unrotated page
-        words.append(Word(text=text, bbox=BBox(page=page.number, x0=box[0], y0=box[1], x1=box[2], y1=box[3])))
+        words.append(Word(text=text, bbox=BBox(page=page.number, x0=box[0], y0=box[1], x1=box[2], y1=box[3]),
+                          row=row))
     return words
 
 

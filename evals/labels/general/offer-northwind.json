@@ -1,0 +1,77 @@
+{
+  "doc_type": "other",
+  "template": "offer_letter",
+  "fields": {
+    "company": "Northwind Analytics",
+    "candidate": "Ananya Rao",
+    "designation": "Senior Data Engineer",
+    "joining_date": "2026-04-06",
+    "annual_ctc": 2400000,
+    "fixed_pay": 2100000,
+    "variable_pay": 300000,
+    "probation_period": [
+      "six months",
+      "6 months"
+    ],
+    "notice_period": [
+      "60 days",
+      "15 days"
+    ],
+    "location": "Hyderabad",
+    "offer_valid_until": "2026-03-16"
+  },
+  "questions": [
+    {
+      "q": "How many days of paid leave does the offer include?",
+      "expect": [
+        [
+          "24"
+        ]
+      ],
+      "source": "You will be eligible for 24 days of paid leave a year and health insurance cover of Rs. 5,00,000 for you and your family.",
+      "page": 1
+    },
+    {
+      "q": "What is the notice period after confirmation?",
+      "expect": [
+        [
+          "60 days"
+        ]
+      ],
+      "source": "During probation either side may end the employment with 15 days' notice; after confirmation the notice period is 60 days.",
+      "page": 1
+    },
+    {
+      "q": "How much is the health insurance cover?",
+      "expect": [
+        [
+          "5,00,000"
+        ]
+      ],
+      "source": "You will be eligible for 24 days of paid leave a year and health insurance cover of Rs. 5,00,000 for you and your family.",
+      "page": 1
+    },
+    {
+      "q": "What is Ananya Rao's joining date?",
+      "expect": [
+        [
+          "6 April 2026",
+          "April 6, 2026",
+          "April 6 2026",
+          "6 Apr 2026",
+          "6th April",
+          "2026-04-06",
+          "06/04/2026",
+          "06-04-2026"
+        ]
+      ],
+      "source": "You are expected to join on 6 April 2026. You will be on probation for six months from your date of joining.",
+      "page": 1
+    },
+    {
+      "q": "Does the job allow working from home?",
+      "not_found": true
+    }
+  ],
+  "variant": "digital"
+}

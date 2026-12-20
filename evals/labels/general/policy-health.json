@@ -1,0 +1,53 @@
+{
+  "doc_type": "other",
+  "template": "insurance_policy",
+  "fields": {
+    "insurer": "Suraksha General Insurance",
+    "policy_number": "SGI/HL/2026/0045821",
+    "insured": "Anil Menon",
+    "start_date": "2026-04-01",
+    "end_date": "2027-03-31",
+    "sum_insured": 1000000,
+    "premium": 28320,
+    "deductible": 25000,
+    "nominee": "Sunita Menon"
+  },
+  "questions": [
+    {
+      "q": "How long is the waiting period for cataract surgery?",
+      "expect": [
+        [
+          "2 years",
+          "two years"
+        ]
+      ],
+      "source": "Waiting period: 30 days for illnesses (except accidents) and 2 years for named ailments such as cataract and hernia.",
+      "page": 1
+    },
+    {
+      "q": "What is the room rent limit?",
+      "expect": [
+        [
+          "1%"
+        ]
+      ],
+      "source": "Room rent: up to 1% of the sum insured per day.",
+      "page": 1
+    },
+    {
+      "q": "What is the premium before GST?",
+      "expect": [
+        [
+          "24,000"
+        ]
+      ],
+      "source": "Premium before GST: Rs. 24,000",
+      "page": 1
+    },
+    {
+      "q": "Does the policy cover dental treatment?",
+      "not_found": true
+    }
+  ],
+  "variant": "digital"
+}

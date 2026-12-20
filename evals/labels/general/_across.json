@@ -1,0 +1,66 @@
+[
+  {
+    "q": "What is Ananya Rao's joining date?",
+    "expect": [
+      [
+        "6 April 2026",
+        "April 6, 2026",
+        "April 6 2026",
+        "6 Apr 2026",
+        "6th April",
+        "2026-04-06",
+        "06/04/2026",
+        "06-04-2026"
+      ]
+    ],
+    "source": "",
+    "page": 1,
+    "docs": [
+      "offer-northwind"
+    ]
+  },
+  {
+    "q": "Who is the nominee on Pooja Bhatt's car insurance?",
+    "expect": [
+      [
+        "Kunal Bhatt"
+      ]
+    ],
+    "source": "",
+    "page": 1,
+    "docs": [
+      "policy-motor"
+    ]
+  },
+  {
+    "q": "What will the monthly maintenance charge at Greenfield society be?",
+    "expect": [
+      [
+        "3,500"
+      ]
+    ],
+    "source": "",
+    "page": 1,
+    "docs": [
+      "minutes-society"
+    ]
+  },
+  {
+    "q": "Who is the guarantor for Mahesh Patil's loan?",
+    "expect": [
+      [
+        "Sanjay Patil"
+      ]
+    ],
+    "source": "",
+    "page": 1,
+    "docs": [
+      "loan-tractor"
+    ]
+  },
+  {
+    "q": "What is the interest rate on Neha Kulkarni's home loan?",
+    "not_found": true,
+    "docs": []
+  }
+]

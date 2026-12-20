@@ -1,0 +1,62 @@
+{
+  "doc_type": "other",
+  "template": null,
+  "fields": {},
+  "questions": [
+    {
+      "q": "By how much does the rent escalate each year?",
+      "expect": [
+        [
+          "6%"
+        ]
+      ],
+      "source": "The monthly rent for the first year is Rs. 4,85,000, and it shall escalate by 6% at the start of each subsequent year of the term.",
+      "page": 1
+    },
+    {
+      "q": "How much public liability insurance must the Lessee keep?",
+      "expect": [
+        [
+          "2,00,00,000"
+        ]
+      ],
+      "source": "The Lessee shall maintain public liability insurance of not less than Rs. 2,00,00,000 at all times.",
+      "page": 1
+    },
+    {
+      "q": "How many car parking spaces can the Lessee use?",
+      "expect": [
+        [
+          "14"
+        ]
+      ],
+      "source": "The Lessee may use up to 14 car parking spaces in the basement at no extra charge.",
+      "page": 1
+    },
+    {
+      "q": "Where is the seat of arbitration?",
+      "expect": [
+        [
+          "Mumbai"
+        ]
+      ],
+      "source": "Any dispute shall be referred to arbitration by a sole arbitrator, and the seat of arbitration shall be Mumbai.",
+      "page": 1
+    },
+    {
+      "q": "What compensation is due if possession is delayed?",
+      "expect": [
+        [
+          "15,000"
+        ]
+      ],
+      "source": "If possession is delayed beyond 1 July 2026, the Lessor shall pay the Lessee compensation of Rs. 15,000 for each day of delay.",
+      "page": 1
+    },
+    {
+      "q": "Is the Lessee allowed to sell alcohol on the Premises?",
+      "not_found": true
+    }
+  ],
+  "variant": "digital"
+}
