@@ -1,7 +1,7 @@
 """SQLite storage: extraction results, page images, invoice rows for exact queries, and text chunks with
 embeddings and a full-text index for RAG.
 
-Everything lives in INVOICELENS_DATA_DIR (default ~/.invoicelens).
+Everything lives in DOCPROOF_DATA_DIR (default ~/.docproof).
 """
 
 from __future__ import annotations
@@ -66,9 +66,9 @@ def file_sha256(path: str | Path) -> str:
 
 class Store:
     def __init__(self, data_dir: str | Path | None = None):
-        self.dir = Path(data_dir or os.environ.get("INVOICELENS_DATA_DIR") or "~/.invoicelens").expanduser()
+        self.dir = Path(data_dir or os.environ.get("DOCPROOF_DATA_DIR") or "~/.docproof").expanduser()
         (self.dir / "pages").mkdir(parents=True, exist_ok=True)
-        self.db = sqlite3.connect(self.dir / "invoicelens.db", check_same_thread=False)
+        self.db = sqlite3.connect(self.dir / "docproof.db", check_same_thread=False)
         self.db.row_factory = sqlite3.Row
         self.lock = threading.Lock()
         with self.lock:

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>invoicelens</title>
+<title>docproof</title>
 <style>
   :root {
     --bg: #f6f7f9; --panel: #fff; --ink: #1d232b; --muted: #66707c; --line: #e3e6ea; --accent: #2f5bd3;
@@ -85,7 +85,7 @@
 </head>
 <body>
 <header>
-  <h1>invoicelens</h1>
+  <h1>docproof</h1>
   <span class="muted">invoice fields with a source box for every value</span>
   <span class="stats" id="stats"></span>
 </header>
@@ -120,12 +120,12 @@ let current = null, currentPage = 1, editing = false;
 const STATUS = {pending: "needs review", not_needed: "checks passed", approved: "approved", rejected: "rejected"};
 
 async function api(path, options = {}) {
-  const key = localStorage.getItem("invoicelens-key");
+  const key = localStorage.getItem("docproof-key");
   options.headers = {...(options.headers || {}), ...(key ? {Authorization: `Bearer ${key}`} : {})};
   const res = await fetch(path, options);
   if (res.status === 401) {
-    const entered = prompt("This server needs an API key (INVOICELENS_API_KEY):");
-    if (entered) { localStorage.setItem("invoicelens-key", entered); return api(path, options); }
+    const entered = prompt("This server needs an API key (DOCPROOF_API_KEY):");
+    if (entered) { localStorage.setItem("docproof-key", entered); return api(path, options); }
   }
   if (!res.ok) throw new Error((await res.json().catch(() => ({}))).detail || res.statusText);
   return res;

@@ -3,8 +3,8 @@ from types import SimpleNamespace
 import pytest
 from PIL import Image
 
-from invoicelens.llm import INVOICE_SCHEMA
-from invoicelens.providers import FastRouterLLM, ImagePart, ModelError, to_anthropic_id, to_fastrouter_id
+from docproof.llm import INVOICE_SCHEMA
+from docproof.providers import FastRouterLLM, ImagePart, ModelError, to_anthropic_id, to_fastrouter_id
 
 
 def test_model_ids():
@@ -76,9 +76,9 @@ def test_fastrouter_non_json_is_an_error():
 def test_broken_json_is_retried_once(invoice_pdf):
     from fakes import INVOICE
 
-    from invoicelens import ingest
-    from invoicelens.llm import extract_invoice
-    from invoicelens.providers import BadJsonError, FakeLLM
+    from docproof import ingest
+    from docproof.llm import extract_invoice
+    from docproof.providers import BadJsonError, FakeLLM
 
     answers = iter([BadJsonError("Expecting ',' delimiter"), INVOICE])
 

@@ -4,9 +4,9 @@ import pytest
 from fakes import fake_llm
 from fastapi.testclient import TestClient
 
-from invoicelens.mcp_server import build_server
-from invoicelens.server import create_app
-from invoicelens.store import Store
+from docproof.mcp_server import build_server
+from docproof.server import create_app
+from docproof.store import Store
 
 
 @pytest.fixture
@@ -50,7 +50,7 @@ def test_bad_uploads(client, tmp_path):
 
 
 def test_api_key(client, monkeypatch, invoice_pdf):
-    monkeypatch.setenv("INVOICELENS_API_KEY", "s3cret")
+    monkeypatch.setenv("DOCPROOF_API_KEY", "s3cret")
     assert client.get("/api/documents").status_code == 401
     assert client.get("/api/documents", headers={"Authorization": "Bearer s3cret"}).status_code == 200
     assert client.get("/").status_code == 200  # the page itself is public; it asks for the key

@@ -3,8 +3,8 @@
 import pytest
 from PIL import Image
 
-from invoicelens.grounding import ground
-from invoicelens.models import BBox, Invoice, LineItem, Page, Word
+from docproof.grounding import ground
+from docproof.models import BBox, Invoice, LineItem, Page, Word
 
 
 def word(text, x0, y0, x1, y1):
@@ -59,8 +59,8 @@ def test_values_not_on_the_page_get_no_citation(page):
 def test_quantity_one_rows_cite_the_amount_column(tmp_path):
     from conftest import make_pdf
 
-    from invoicelens import ingest
-    from invoicelens.models import Invoice, LineItem
+    from docproof import ingest
+    from docproof.models import Invoice, LineItem
 
     path = tmp_path / "q1.pdf"
     path.write_bytes(make_pdf([(72, 600, "Laptop repair"), (250, 600, "1"), (320, 600, "2,145.00"),

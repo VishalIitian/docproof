@@ -1,6 +1,6 @@
 import pytest
 
-from invoicelens.models import BBox, Invoice, LineItem, flatten
+from docproof.models import BBox, Invoice, LineItem, flatten
 
 
 def test_flatten_gives_paths_for_non_null_values():

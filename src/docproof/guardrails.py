@@ -22,8 +22,8 @@ from PIL import Image
 from .models import ExtractionResult, Invoice, Page
 from .textutil import page_text
 
-MAX_FILE_BYTES = int(float(os.environ.get("INVOICELENS_MAX_FILE_MB", 20)) * 1024 * 1024)
-MAX_PAGES = int(os.environ.get("INVOICELENS_MAX_PAGES", 10))
+MAX_FILE_BYTES = int(float(os.environ.get("DOCPROOF_MAX_FILE_MB", 20)) * 1024 * 1024)
+MAX_PAGES = int(os.environ.get("DOCPROOF_MAX_PAGES", 10))
 MAX_PIXELS = 60_000_000
 Image.MAX_IMAGE_PIXELS = MAX_PIXELS  # Pillow refuses larger images (decompression bombs)
 
@@ -146,13 +146,13 @@ def quiet_http_logs() -> None:
 
 
 def get_logger() -> logging.Logger:
-    logger = logging.getLogger("invoicelens")
+    logger = logging.getLogger("docproof")
     if not logger.handlers:
         handler = logging.StreamHandler()
         handler.addFilter(PiiFilter())
         handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
         logger.addHandler(handler)
-        logger.setLevel(os.environ.get("INVOICELENS_LOG_LEVEL", "INFO"))
+        logger.setLevel(os.environ.get("DOCPROOF_LOG_LEVEL", "INFO"))
     return logger
 
 

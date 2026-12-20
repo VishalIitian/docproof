@@ -1,8 +1,8 @@
 """Getting the data out: Excel, CSV and Tally.
 
-    invoicelens export --format xlsx --out invoices.xlsx
-    invoicelens export --format tally-ledgers --out suppliers.xml     # import this into Tally first
-    invoicelens export --format tally --out purchases.xml
+    docproof export --format xlsx --out invoices.xlsx
+    docproof export --format tally-ledgers --out suppliers.xml     # import this into Tally first
+    docproof export --format tally --out purchases.xml
 
 What gets exported:
 - Rejected invoices: never.
@@ -279,7 +279,7 @@ def _tally_vouchers(rows: list[_Row], ledgers: TallyLedgers, company: str | None
         _text(voucher, "PARTYLEDGERNAME", inv.seller_name)
         if inv.seller_gstin:
             _text(voucher, "PARTYGSTIN", inv.seller_gstin)
-        _text(voucher, "NARRATION", f"From invoicelens, document {r.doc['id']} ({r.doc['filename']})")
+        _text(voucher, "NARRATION", f"From docproof, document {r.doc['id']} ({r.doc['filename']})")
         _text(voucher, "PERSISTEDVIEW", "Accounting Voucher View")
         for i, (ledger, amount) in enumerate(voucher_entries(r.result, ledgers)):
             el = _entry(voucher, ledger, amount)

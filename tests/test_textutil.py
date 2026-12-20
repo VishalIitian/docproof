@@ -1,7 +1,7 @@
 import pytest
 
-from invoicelens.models import BBox, Word
-from invoicelens.textutil import compact, date_candidates, page_lines, parse_number
+from docproof.models import BBox, Word
+from docproof.textutil import compact, date_candidates, page_lines, parse_number
 
 
 @pytest.mark.parametrize("text, value", [

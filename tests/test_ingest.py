@@ -1,6 +1,6 @@
 import pytest
 
-from invoicelens import ingest
+from docproof import ingest
 
 
 def test_pdf_text_layer_words_and_image(text_pdf):

@@ -1,8 +1,8 @@
 """Arithmetic and GST checks, and the confidence tiers built on them."""
 
 
-from invoicelens.checks import run_all, score_confidence
-from invoicelens.models import BBox, Citation, Invoice, LineItem
+from docproof.checks import run_all, score_confidence
+from docproof.models import BBox, Citation, Invoice, LineItem
 
 
 def good_invoice(**changes):

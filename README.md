@@ -1,4 +1,4 @@
-# invoicelens
+# docproof
 
 Read Indian GST invoices (PDFs, scans, phone photos) with a vision model, and **don't trust the answer blindly**:
 every value is found on the page and boxed, the arithmetic and GSTINs are checked, uncertain invoices and possible
@@ -6,11 +6,11 @@ duplicates go to a review queue where a person corrects and approves them, and y
 them with cited, computed-in-code answers. Every correction is recorded and becomes eval data.
 
 ```
-$ invoicelens extract invoice.pdf          → JSON, with a source box and a confidence level for every value
-$ invoicelens ask "How much did we pay Bluefin in March?"
+$ docproof extract invoice.pdf          → JSON, with a source box and a confidence level for every value
+$ docproof ask "How much did we pay Bluefin in March?"
   We paid INR 1,23,726.00 across 1 invoice [S1] ...
-$ invoicelens serve                         → web page: upload, see the boxes, review, ask
-$ invoicelens mcp                           → the same as tools for Claude Desktop / Claude Code
+$ docproof serve                         → web page: upload, see the boxes, review, ask
+$ docproof mcp                           → the same as tools for Claude Desktop / Claude Code
 ```
 
 **Results** on 30 synthetic invoices, 703 fields ([details](evals/README.md)):
@@ -29,10 +29,10 @@ with no answer): **13 of 13** right with Haiku 5.5, about a cent in all ([detail
 ## Why not just paste invoices into ChatGPT?
 
 For a few invoices, you can: the model reads them just as well. We measured the same model (Haiku 5.5) both ways on
-the 30 dummy invoices: upload each with a plain request and keep the replies, versus invoicelens
+the 30 dummy invoices: upload each with a plain request and keep the replies, versus docproof
 ([script](evals/vs_chat.py), [full results](evals/results/vs-chat-claude-haiku-5-5.md)).
 
-| | Chat, replies saved | invoicelens |
+| | Chat, replies saved | docproof |
 |---|---|---|
 | Questions across all 30 invoices (sums, counts, top supplier) | 5 of 5 | 5 of 5 |
 | Prompt injection ignored and pointed out | yes | yes |
@@ -75,7 +75,7 @@ Requires [uv](https://docs.astral.sh/uv/), Python 3.12+, and Tesseract for scans
 (`brew install tesseract` or `sudo apt install tesseract-ocr`).
 
 ```bash
-git clone https://github.com/VishalIitian/invoicelens && cd invoicelens
+git clone https://github.com/VishalIitian/docproof && cd docproof
 uv sync
 ```
 
@@ -90,16 +90,16 @@ ant auth login                  # Anthropic directly (or export ANTHROPIC_API_KE
 Keep keys in your shell or a `.env` you load yourself; never commit them.
 
 ```bash
-uv run invoicelens extract path/to/invoice.pdf          # stores it too; --no-store to skip
-uv run invoicelens extract scan.jpg --model claude-haiku-5-5
-uv run invoicelens ask "Which invoices included office chairs?"
-uv run invoicelens list
-uv run invoicelens review
-uv run invoicelens correct <document-id> total=1575 seller_gstin=27AAPFU0939F1ZV --note "checked the PDF"
-uv run invoicelens approve <document-id>                  # or --reject
-uv run invoicelens corrections                            # what people fixed, and how often the model was right
-uv run invoicelens export --format xlsx --out invoices.xlsx   # or csv, csv-items, tally, tally-ledgers
-uv run invoicelens serve                                # http://127.0.0.1:8000
+uv run docproof extract path/to/invoice.pdf          # stores it too; --no-store to skip
+uv run docproof extract scan.jpg --model claude-haiku-5-5
+uv run docproof ask "Which invoices included office chairs?"
+uv run docproof list
+uv run docproof review
+uv run docproof correct <document-id> total=1575 seller_gstin=27AAPFU0939F1ZV --note "checked the PDF"
+uv run docproof approve <document-id>                  # or --reject
+uv run docproof corrections                            # what people fixed, and how often the model was right
+uv run docproof export --format xlsx --out invoices.xlsx   # or csv, csv-items, tally, tally-ledgers
+uv run docproof serve                                # http://127.0.0.1:8000
 uv run pytest -q                                        # 105 tests, no network or key needed
 ```
 
@@ -117,8 +117,8 @@ On the web page, open it, click **Correct values**, fix what's wrong, **Save**, 
 - updates the search index, the answers and the exports
 
 The corrections are also the most useful data the project collects: each one is a measured model error.
-`invoicelens corrections` shows which fields get fixed most and how often the model was right on the invoices people
-approved, and `invoicelens corrections --export-labels evals/real` turns approved invoices into an eval set
+`docproof corrections` shows which fields get fixed most and how often the model was right on the invoices people
+approved, and `docproof corrections --export-labels evals/real` turns approved invoices into an eval set
 (`uv run python evals/run_eval.py --set evals/real`). That's how the evals move from synthetic invoices to your own,
 without labeling anything by hand. `evals/real/` is gitignored: it holds real documents.
 
@@ -139,8 +139,8 @@ company first.** Every export is also on the web page and at `GET /api/export?fo
 ### Use it from Claude (MCP)
 
 ```bash
-claude mcp add invoicelens -e FASTROUTER_API_KEY=$FASTROUTER_API_KEY \
-  -- uv --directory "$PWD" run invoicelens mcp
+claude mcp add docproof -e FASTROUTER_API_KEY=$FASTROUTER_API_KEY \
+  -- uv --directory "$PWD" run docproof mcp
 ```
 
 Then ask Claude things like "extract ~/Downloads/invoice.pdf and tell me if anything looks off".
@@ -149,20 +149,20 @@ Then ask Claude things like "extract ~/Downloads/invoice.pdf and tell me if anyt
 
 | Variable | Default | |
 |---|---|---|
-| `INVOICELENS_MODEL` | `claude-opus-5-5` | `claude-haiku-5-5` is 30× cheaper and nearly as accurate here |
-| `INVOICELENS_PROVIDER` | `fastrouter` if its key is set, else `anthropic` | |
-| `INVOICELENS_EMBEDDING_MODEL` | `openai/text-embedding-3-small` | FastRouter only |
-| `INVOICELENS_DATA_DIR` | `~/.invoicelens` | the database and page images |
-| `INVOICELENS_API_KEY` | unset | when set, every `/api` call needs `Authorization: Bearer <key>` |
-| `INVOICELENS_MAX_FILE_MB` / `INVOICELENS_MAX_PAGES` | 20 / 10 | |
+| `DOCPROOF_MODEL` | `claude-opus-5-5` | `claude-haiku-5-5` is 30× cheaper and nearly as accurate here |
+| `DOCPROOF_PROVIDER` | `fastrouter` if its key is set, else `anthropic` | |
+| `DOCPROOF_EMBEDDING_MODEL` | `openai/text-embedding-3-small` | FastRouter only |
+| `DOCPROOF_DATA_DIR` | `~/.docproof` | the database and page images |
+| `DOCPROOF_API_KEY` | unset | when set, every `/api` call needs `Authorization: Bearer <key>` |
+| `DOCPROOF_MAX_FILE_MB` / `DOCPROOF_MAX_PAGES` | 20 / 10 | |
 
-The server listens on 127.0.0.1 only. Before putting it anywhere else, set `INVOICELENS_API_KEY` and put it behind
+The server listens on 127.0.0.1 only. Before putting it anywhere else, set `DOCPROOF_API_KEY` and put it behind
 HTTPS.
 
 ## Layout
 
 ```
-src/invoicelens/
+src/docproof/
   models.py        data types shared by every stage
   ingest.py        file → page images + text-layer words
   ocr.py           words for scans and photos (cleanup, deskew, Tesseract)
@@ -181,7 +181,7 @@ src/invoicelens/
   server.py        FastAPI
   static/          the web page
   mcp_server.py    MCP tools
-  cli.py           the `invoicelens` command
+  cli.py           the `docproof` command
 evals/             generate.py (synthetic invoices), run_eval.py (extraction), rag_eval.py (questions),
                    vs_chat.py (vs a chat app), labels/, results/
 tests/             unit and end-to-end tests with a fake model

@@ -1,8 +1,8 @@
-# Same model (claude-haiku-5-5), with and without invoicelens
+# Same model (claude-haiku-5-5), with and without docproof
 
 30 dummy invoices from `evals/generate.py`. The chat way: each invoice uploaded with a plain request, the replies kept as notes, then all the notes pasted back in for the questions.
 
-| | Chat way | invoicelens |
+| | Chat way | docproof |
 |---|---|---|
 | Saved data you can sum and filter | 30 replies in prose, dates in 3 formats (05.03.2026, 18/02/2026, 26 March 2026) | 30 database rows, dates as YYYY-MM-DD, amounts as numbers |
 | Tampered total (₹100 more than items + tax) noticed | yes | yes (tax_sum check failed) |
@@ -15,7 +15,7 @@
 
 ## The questions
 
-| Question | Right answer | Chat way | invoicelens |
+| Question | Right answer | Chat way | docproof |
 |---|---|---|---|
 | What is the combined total of all invoices from Bluefin Office Supplies? | 278,431.06 | ✅ 278,431.06 | ✅ 278,431.06 |
 | What is the combined total of all the invoices? | 1,652,288.80 | ✅ 1,652,288.80 | ✅ 1,652,288.80 |

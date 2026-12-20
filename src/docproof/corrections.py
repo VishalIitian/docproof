@@ -1,6 +1,6 @@
 """Corrections: a person fixes a value the model got wrong.
 
-    invoicelens correct 3f2a9c1b7d4e total=1575 seller_gstin=27AAPFU0939F1ZV --note "checked against the PDF"
+    docproof correct 3f2a9c1b7d4e total=1575 seller_gstin=27AAPFU0939F1ZV --note "checked against the PDF"
 
 A correction:
 - checks the new value against the schema (numbers must be numbers, dates YYYY-MM-DD)
@@ -11,7 +11,7 @@ A correction:
   A rejected invoice stays rejected.
 - rebuilds the invoice's search index, so questions see the new values
 
-Beyond fixing one invoice, every correction is a measured model error. `invoicelens corrections` counts them per
+Beyond fixing one invoice, every correction is a measured model error. `docproof corrections` counts them per
 field, and `--export-labels` turns invoices a person approved into an eval set (`evals/run_eval.py --set`), so the
 evals can move from synthetic invoices to real ones without labeling anything by hand.
 """

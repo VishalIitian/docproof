@@ -63,7 +63,7 @@ class LLM(Protocol):
 
 
 def default_model() -> str:
-    return os.environ.get("INVOICELENS_MODEL", DEFAULT_MODEL)
+    return os.environ.get("DOCPROOF_MODEL", DEFAULT_MODEL)
 
 
 def to_fastrouter_id(model: str) -> str:
@@ -141,7 +141,7 @@ class FastRouterLLM:
         if client is None and not key:
             raise ModelError("FASTROUTER_API_KEY is not set")
         self.model = to_fastrouter_id(model or default_model())
-        self.embedding_model = os.environ.get("INVOICELENS_EMBEDDING_MODEL", DEFAULT_EMBEDDING_MODEL)
+        self.embedding_model = os.environ.get("DOCPROOF_EMBEDDING_MODEL", DEFAULT_EMBEDDING_MODEL)
         self.client = client or OpenAI(api_key=key, timeout=300, max_retries=2,
                                        base_url=os.environ.get("FASTROUTER_BASE_URL", FASTROUTER_BASE_URL))
 
@@ -245,11 +245,11 @@ class FakeLLM:
 
 
 def get_llm(model: str | None = None) -> LLM:
-    """FastRouter when FASTROUTER_API_KEY is set, else the Anthropic API. INVOICELENS_PROVIDER overrides."""
-    provider = os.environ.get("INVOICELENS_PROVIDER") or (
+    """FastRouter when FASTROUTER_API_KEY is set, else the Anthropic API. DOCPROOF_PROVIDER overrides."""
+    provider = os.environ.get("DOCPROOF_PROVIDER") or (
         "fastrouter" if os.environ.get("FASTROUTER_API_KEY") else "anthropic")
     if provider == "fastrouter":
         return FastRouterLLM(model)
     if provider == "anthropic":
         return AnthropicLLM(model)
-    raise ValueError(f"unknown INVOICELENS_PROVIDER {provider!r}: use fastrouter or anthropic")
+    raise ValueError(f"unknown DOCPROOF_PROVIDER {provider!r}: use fastrouter or anthropic")

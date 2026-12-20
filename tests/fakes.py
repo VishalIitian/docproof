@@ -1,6 +1,6 @@
 """A fake model that answers like the real one, so the whole system can be tested without a network or a key."""
 
-from invoicelens.providers import FakeLLM
+from docproof.providers import FakeLLM
 
 INVOICE = {
     "invoice_number": "INV-2041", "invoice_date": "2026-03-01", "seller_name": "Acme Traders",

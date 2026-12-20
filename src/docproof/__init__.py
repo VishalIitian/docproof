@@ -1,4 +1,4 @@
-"""invoicelens: invoice fields with a box on the page for every value."""
+"""docproof: invoice fields with a box on the page for every value."""
 
 from .models import ExtractionResult, Invoice, LineItem
 from .pipeline import extract

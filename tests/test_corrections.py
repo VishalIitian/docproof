@@ -5,11 +5,11 @@ from conftest import INVOICE_LINES, make_pdf
 from fakes import INVOICE, fake_llm
 from fastapi.testclient import TestClient
 
-from invoicelens import corrections, service
-from invoicelens.cli import main
-from invoicelens.corrections import CorrectionError
-from invoicelens.server import create_app
-from invoicelens.store import Store
+from docproof import corrections, service
+from docproof.cli import main
+from docproof.corrections import CorrectionError
+from docproof.server import create_app
+from docproof.store import Store
 
 
 def add(store, tmp_path, name, **fields):
@@ -116,7 +116,7 @@ def test_api(store, tmp_path):
 
 
 def test_cli(store, tmp_path, monkeypatch, capsys):
-    monkeypatch.setenv("INVOICELENS_DATA_DIR", str(store.dir))
+    monkeypatch.setenv("DOCPROOF_DATA_DIR", str(store.dir))
     monkeypatch.delenv("FASTROUTER_API_KEY", raising=False)
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     doc = add(store, tmp_path, "a", total=1875.0).document_id

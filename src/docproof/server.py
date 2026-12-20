@@ -1,11 +1,11 @@
 """HTTP API and the demo page.
 
-    invoicelens serve             # http://127.0.0.1:8000
+    docproof serve             # http://127.0.0.1:8000
 
 Routes: POST /api/extract (upload), GET /api/documents, GET /api/documents/{id}, GET /api/documents/{id}/pages/{n},
 PATCH /api/documents/{id} (correct values), GET /api/documents/{id}/corrections, GET /api/corrections,
 POST /api/ask, GET /api/review, POST /api/documents/{id}/review, GET /api/export,
-GET /api/stats. If INVOICELENS_API_KEY is set,
+GET /api/stats. If DOCPROOF_API_KEY is set,
 every /api route needs "Authorization: Bearer <key>". It listens on 127.0.0.1 unless told otherwise.
 """
 
@@ -47,10 +47,10 @@ class CorrectionRequest(BaseModel):
 def create_app(store: Store | None = None, llm_factory: Callable[[], LLM] | None = None) -> FastAPI:
     store = store or Store()
     make_llm = llm_factory or get_llm
-    app = FastAPI(title="invoicelens", description="Invoice extraction with citations, checks and RAG")
+    app = FastAPI(title="docproof", description="Invoice extraction with citations, checks and RAG")
 
     def require_key(request: Request) -> None:
-        key = os.environ.get("INVOICELENS_API_KEY")
+        key = os.environ.get("DOCPROOF_API_KEY")
         if not key:
             return
         scheme, _, token = request.headers.get("authorization", "").partition(" ")
@@ -61,7 +61,7 @@ def create_app(store: Store | None = None, llm_factory: Callable[[], LLM] | None
 
     @app.get("/", response_class=HTMLResponse, include_in_schema=False)
     def index() -> str:
-        return resources.files("invoicelens").joinpath("static/index.html").read_text()
+        return resources.files("docproof").joinpath("static/index.html").read_text()
 
     @app.post("/api/extract", dependencies=auth)
     async def extract(file: Annotated[UploadFile, File()]) -> ExtractionResult:

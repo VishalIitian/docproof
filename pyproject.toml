@@ -1,7 +1,7 @@
 [project]
-name = "invoicelens"
+name = "docproof"
 version = "0.1.0"
-description = "Invoice extraction with citations, checks, guardrails, RAG and an MCP server"
+description = "Answers and data from any document, each proven against the page: citations, checks, review, RAG and MCP"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12"
@@ -23,7 +23,7 @@ dependencies = [
 ]
 
 [project.scripts]
-invoicelens = "invoicelens.cli:main"
+docproof = "docproof.cli:main"
 
 [dependency-groups]
 dev = [
@@ -38,7 +38,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/invoicelens"]
+packages = ["src/docproof"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

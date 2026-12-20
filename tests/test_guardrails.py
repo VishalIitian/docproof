@@ -1,8 +1,8 @@
 import pytest
 
-from invoicelens import guardrails
-from invoicelens.checks import gstin_valid
-from invoicelens.models import Invoice
+from docproof import guardrails
+from docproof.checks import gstin_valid
+from docproof.models import Invoice
 
 
 def test_file_bytes_must_match_the_extension(tmp_path):
@@ -25,7 +25,7 @@ def test_empty_and_oversized_files_are_rejected(tmp_path, monkeypatch):
 
 
 def test_injection_patterns(injection_pdf, invoice_pdf):
-    from invoicelens import ingest
+    from docproof import ingest
 
     assert guardrails.scan_for_injection(ingest.load(injection_pdf))
     assert guardrails.scan_for_injection(ingest.load(invoice_pdf)) == []
@@ -57,7 +57,7 @@ def test_gstin_checksum():
 def test_page_limit_is_checked_before_rendering(tmp_path, monkeypatch, invoice_pdf):
     from fakes import fake_llm
 
-    from invoicelens import pipeline
+    from docproof import pipeline
 
     monkeypatch.setattr(guardrails, "MAX_PAGES", 0)
     with pytest.raises(guardrails.InputRejected, match="limit is 0"):
@@ -67,7 +67,7 @@ def test_page_limit_is_checked_before_rendering(tmp_path, monkeypatch, invoice_p
 def test_parallel_pdf_loads_do_not_crash(invoice_pdf):
     from concurrent.futures import ThreadPoolExecutor
 
-    from invoicelens import ingest
+    from docproof import ingest
 
     with ThreadPoolExecutor(8) as pool:
         results = list(pool.map(lambda _: ingest.load(invoice_pdf), range(16)))

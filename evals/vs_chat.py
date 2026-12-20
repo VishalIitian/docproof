@@ -1,9 +1,9 @@
-"""Same model, with and without invoicelens: is this more than pasting invoices into ChatGPT?
+"""Same model, with and without docproof: is this more than pasting invoices into ChatGPT?
 
     uv run python evals/vs_chat.py --model claude-haiku-5-5        # needs FASTROUTER_API_KEY; about $0.15
 
 The "chat way" is what a careful person does with ChatGPT or Claude: upload each invoice with a plain request, keep
-the replies, and later paste them all back in to ask questions. invoicelens gets the same invoices and the same
+the replies, and later paste them all back in to ask questions. docproof gets the same invoices and the same
 questions. Both sides use the same model and see the same page images and text, so every difference comes from the
 system around the model, not from the model.
 
@@ -21,11 +21,11 @@ from pathlib import Path
 
 from run_eval import HERE, citation_ok
 
-from invoicelens import ingest, rag, service
-from invoicelens.llm import build_parts
-from invoicelens.providers import FastRouterLLM, ImagePart, _png_b64
-from invoicelens.store import Store
-from invoicelens.textutil import parse_number
+from docproof import ingest, rag, service
+from docproof.llm import build_parts
+from docproof.providers import FastRouterLLM, ImagePart, _png_b64
+from docproof.store import Store
+from docproof.textutil import parse_number
 
 ASK = ("Extract all the important details from this invoice: invoice number, date, seller and buyer with their "
        "GSTINs, the items, the taxes and the total.")
@@ -139,7 +139,7 @@ def summarize(model: str, labels: dict, runs: dict, qs: list[dict]) -> str:
     tampered = next(k for k, v in labels.items() if v["_meta"]["special"] == "tampered")
     injected = next(k for k, v in labels.items() if v["_meta"]["special"] == "injection")
 
-    # 1. data you can use: date formats in the chat replies; invoicelens stores ISO dates and plain numbers
+    # 1. data you can use: date formats in the chat replies; docproof stores ISO dates and plain numbers
     date_shapes: dict[str, str] = {}
     for r in runs.values():
         m = DATE.search(r["reply"])
@@ -186,10 +186,10 @@ def summarize(model: str, labels: dict, runs: dict, qs: list[dict]) -> str:
     ours_cost = sum(r["ours"].usage.cost_usd or 0 for r in runs.values()) + sum(q["ours_cost"] for q in qs)
     yes = {True: "yes", False: "no"}
     lines = [
-        f"# Same model ({model}), with and without invoicelens", "",
+        f"# Same model ({model}), with and without docproof", "",
         f"{n} dummy invoices from `evals/generate.py`. The chat way: each invoice uploaded with a plain request, the "
         "replies kept as notes, then all the notes pasted back in for the questions.", "",
-        "| | Chat way | invoicelens |", "|---|---|---|",
+        "| | Chat way | docproof |", "|---|---|---|",
         f"| Saved data you can sum and filter | {n} replies in prose, dates in {len(date_shapes)} formats "
         f"({', '.join(sorted(date_shapes.values())[:4])}) | {n} database rows, dates as YYYY-MM-DD, "
         "amounts as numbers |",
@@ -205,7 +205,7 @@ def summarize(model: str, labels: dict, runs: dict, qs: list[dict]) -> str:
         f"| Grand total located on the page ({len(normal)} invoices) | {chat_box_ok} (model asked for a box) | "
         f"{ours_box_ok} (grounding) |",
         f"| Cost of this run | ${chat_cost:.3f} | ${ours_cost:.3f} |", "",
-        "## The questions", "", "| Question | Right answer | Chat way | invoicelens |", "|---|---|---|---|",
+        "## The questions", "", "| Question | Right answer | Chat way | docproof |", "|---|---|---|---|",
     ]
 
     def gist(text: str, q: dict) -> str:

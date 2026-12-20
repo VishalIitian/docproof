@@ -1,9 +1,9 @@
 from conftest import INVOICE_LINES, make_pdf
 from fakes import INVOICE, fake_llm
 
-from invoicelens import duplicates, service
-from invoicelens.models import Invoice
-from invoicelens.store import Store
+from docproof import duplicates, service
+from docproof.models import Invoice
+from docproof.store import Store
 
 
 def add(store, tmp_path, name, **fields):

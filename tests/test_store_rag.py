@@ -1,8 +1,8 @@
 import pytest
 from fakes import INVOICE, fake_llm
 
-from invoicelens import rag, service
-from invoicelens.store import Store
+from docproof import rag, service
+from docproof.store import Store
 
 
 @pytest.fixture
@@ -98,8 +98,8 @@ def test_question_limits(store):
 def test_page_chunks_say_which_invoice_they_come_from(invoice_pdf):
     from fakes import INVOICE
 
-    from invoicelens import ingest
-    from invoicelens.models import ExtractionResult, Invoice
+    from docproof import ingest
+    from docproof.models import ExtractionResult, Invoice
 
     result = ExtractionResult(invoice=Invoice.model_validate(INVOICE))
     chunks = rag.build_chunks("d1", result, ingest.load(invoice_pdf))
@@ -108,7 +108,7 @@ def test_page_chunks_say_which_invoice_they_come_from(invoice_pdf):
 
 
 def test_diversify_takes_one_chunk_per_document_first():
-    from invoicelens.store import Chunk
+    from docproof.store import Chunk
 
     ranked = [Chunk("a", 1, "page", "a1"), Chunk("a", None, "summary", "a2"), Chunk("b", 1, "page", "b1"),
               Chunk("a", 1, "page", "a3"), Chunk("c", None, "summary", "c1")]

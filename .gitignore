@@ -12,5 +12,5 @@ evals/docs/*
 !evals/docs/.gitkeep
 
 
-# eval sets made from your own approved invoices (invoicelens corrections --export-labels): real data
+# eval sets made from your own approved invoices (docproof corrections --export-labels): real data
 evals/real/

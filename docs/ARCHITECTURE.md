@@ -1,6 +1,6 @@
 # Architecture
 
-invoicelens has two halves. **Extraction** turns one invoice into checked, cited JSON. **Questions** (RAG) answer
+docproof has two halves. **Extraction** turns one invoice into checked, cited JSON. **Questions** (RAG) answer
 across every stored invoice. Guardrails run through both.
 
 ## Extraction

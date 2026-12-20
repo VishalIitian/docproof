@@ -1,4 +1,4 @@
-"""invoicelens pages | extract | ask | list | review | export | serve | mcp"""
+"""docproof pages | extract | ask | list | review | export | serve | mcp"""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from .store import Store, to_json
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="invoicelens", description="Invoice extraction with citations and RAG.")
+    parser = argparse.ArgumentParser(prog="docproof", description="Invoice extraction with citations and RAG.")
     sub = parser.add_subparsers(dest="command", required=True)
 
     pages = sub.add_parser("pages", help="show what ingest sees: pages, image sizes, words")
@@ -21,7 +21,7 @@ def main(argv: list[str] | None = None) -> int:
 
     extract = sub.add_parser("extract", help="extract an invoice as JSON (and store it for `ask`)")
     extract.add_argument("file", type=Path)
-    extract.add_argument("--model", help="model id (default: $INVOICELENS_MODEL or claude-opus-5-5)")
+    extract.add_argument("--model", help="model id (default: $DOCPROOF_MODEL or claude-opus-5-5)")
     extract.add_argument("--no-store", action="store_true", help="don't store the result")
     extract.add_argument("--out", type=Path, help="write the JSON here instead of printing it")
 
@@ -71,7 +71,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         return _run(args)
     except (ingest.UnsupportedFile, guardrails.InputRejected, FileNotFoundError, ModelError, ValueError) as e:
-        print(f"invoicelens: {e}", file=sys.stderr)
+        print(f"docproof: {e}", file=sys.stderr)
         return 1
 
 
@@ -141,7 +141,7 @@ def _run(args: argparse.Namespace) -> int:
     elif args.command == "serve":
         import uvicorn
 
-        uvicorn.run("invoicelens.server:create_app", factory=True, host=args.host, port=args.port)
+        uvicorn.run("docproof.server:create_app", factory=True, host=args.host, port=args.port)
     elif args.command == "mcp":
         from .mcp_server import main as mcp_main
 

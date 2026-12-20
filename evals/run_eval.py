@@ -1,8 +1,8 @@
-"""Score invoicelens on the labeled invoices in evals/.
+"""Score docproof on the labeled invoices in evals/.
 
     uv run python evals/generate.py                       # once: make the synthetic invoices and their labels
     uv run python evals/run_eval.py --model claude-haiku-5-5
-    uv run python evals/run_eval.py --set evals/real          # invoices people approved (invoicelens corrections)
+    uv run python evals/run_eval.py --set evals/real          # invoices people approved (docproof corrections)
 
 For every invoice it measures field accuracy, whether each citation points at the right place on the page, whether
 the confidence tiers mean something, and whether review catches the errors. Results go to
@@ -21,11 +21,11 @@ from typing import Any
 
 from rapidfuzz import fuzz
 
-from invoicelens import pipeline
-from invoicelens.ingest import SUPPORTED_SUFFIXES
-from invoicelens.models import ExtractionResult, Invoice, flatten
-from invoicelens.providers import default_model, get_llm
-from invoicelens.textutil import compact, norm_text
+from docproof import pipeline
+from docproof.ingest import SUPPORTED_SUFFIXES
+from docproof.models import ExtractionResult, Invoice, flatten
+from docproof.providers import default_model, get_llm
+from docproof.textutil import compact, norm_text
 
 HERE = Path(__file__).parent
 CODES = {"invoice_number", "seller_gstin", "buyer_gstin", "hsn_sac", "invoice_date", "currency"}
@@ -185,7 +185,7 @@ def main() -> None:
     labels = sorted((args.set / "labels").glob("synthetic-*.json" if synthetic else "*.json"))[: args.limit]
     if not labels:
         sys.exit("no labels: run `uv run python evals/generate.py` first" if synthetic else
-                 f"no labels in {args.set}/labels: run `invoicelens corrections --export-labels {args.set}`")
+                 f"no labels in {args.set}/labels: run `docproof corrections --export-labels {args.set}`")
     with ThreadPoolExecutor(args.workers) as pool:
         docs = list(pool.map(lambda p: evaluate(p, args.model), labels))
     slug = re.sub(r"[^a-z0-9.-]+", "-", args.model.lower())

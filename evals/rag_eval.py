@@ -19,11 +19,11 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from invoicelens import pipeline, rag
-from invoicelens.ingest import SUPPORTED_SUFFIXES
-from invoicelens.models import Usage
-from invoicelens.providers import LLM, default_model, get_llm
-from invoicelens.store import Store, file_sha256
+from docproof import pipeline, rag
+from docproof.ingest import SUPPORTED_SUFFIXES
+from docproof.models import Usage
+from docproof.providers import LLM, default_model, get_llm
+from docproof.store import Store, file_sha256
 
 HERE = Path(__file__).parent
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",

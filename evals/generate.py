@@ -25,7 +25,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfgen import canvas
 
-from invoicelens.checks import gstin_check_char
+from docproof.checks import gstin_check_char
 
 HERE = Path(__file__).parent
 W, H = A4

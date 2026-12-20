@@ -1,9 +1,9 @@
-"""MCP server: invoicelens as tools for Claude Desktop, Claude Code or any MCP client.
+"""MCP server: docproof as tools for Claude Desktop, Claude Code or any MCP client.
 
-    invoicelens mcp        # speaks MCP over stdio
+    docproof mcp        # speaks MCP over stdio
 
 Add it to Claude Code with:
-    claude mcp add invoicelens -e FASTROUTER_API_KEY=... -- uv --directory /path/to/invoicelens run invoicelens mcp
+    claude mcp add docproof -e FASTROUTER_API_KEY=... -- uv --directory /path/to/docproof run docproof mcp
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ or invoices with needs_review=true should be confirmed by a person before anyone
 
 
 def build_server(store: Store | None = None, llm: LLM | None = None) -> MCPServer:
-    server = MCPServer("invoicelens", instructions=INSTRUCTIONS)
+    server = MCPServer("docproof", instructions=INSTRUCTIONS)
     state: dict[str, Any] = {"store": store, "llm": llm}
 
     def _store() -> Store:

@@ -1,14 +1,14 @@
-# invoicelens: project guide and interview prep
+# docproof: project guide and interview prep
 
 Last updated 19 December 2026. Everything here is measured on the code in this repo.
 
 ## What it is
 
-invoicelens reads Indian GST invoices (PDFs, scans and phone photos) with a vision model, then checks the result instead of trusting it. On 30 test invoices it got 99.7% of fields right for $0.0008 an invoice, and it catches the mistakes it does make.
+docproof reads Indian GST invoices (PDFs, scans and phone photos) with a vision model, then checks the result instead of trusting it. On 30 test invoices it got 99.7% of fields right for $0.0008 an invoice, and it catches the mistakes it does make.
 
 **The problem.** In most Indian businesses, someone types every supplier bill into Tally by hand: invoice number, date, GSTINs, items, CGST/SGST/IGST, total. It is slow, and a wrong GSTIN or tax amount can cost the input tax credit. A vision model reads invoices well, but when it is wrong it is wrong silently, and you cannot see where a number came from.
 
-**What invoicelens adds on top of the model:**
+**What docproof adds on top of the model:**
 
 - every value is found on the page and shown in a box, so a person can check it in a second
 - the maths and the GSTINs are checked in code
@@ -17,7 +17,7 @@ invoicelens reads Indian GST invoices (PDFs, scans and phone photos) with a visi
 
 **The 60-second pitch.** “It reads GST invoices with a vision model and doesn’t trust it blindly. Every value is boxed on the page, the arithmetic and GSTIN checksums are verified in code, and anything uncertain or duplicated goes to a review queue where a person fixes it; every fix is recorded and becomes test data. You can ask questions across all invoices and get cited answers with totals computed in code. I measured all of it, including a head-to-head against just pasting invoices into ChatGPT.”
 
-**Stack:** Python 3.12, FastAPI, SQLite (with full-text search), Tesseract OCR, Claude Haiku 5.5 and Opus 5.5 through FastRouter (an OpenAI-compatible gateway), an MCP server, pytest and GitHub Actions. Code: [github.com/VishalIitian/invoicelens](https://github.com/VishalIitian/invoicelens) (private). It was built with Claude Code as a pair programmer; this guide is what you need to explain every part yourself.
+**Stack:** Python 3.12, FastAPI, SQLite (with full-text search), Tesseract OCR, Claude Haiku 5.5 and Opus 5.5 through FastRouter (an OpenAI-compatible gateway), an MCP server, pytest and GitHub Actions. Code: [github.com/VishalIitian/docproof](https://github.com/VishalIitian/docproof) (private). It was built with Claude Code as a pair programmer; this guide is what you need to explain every part yourself.
 
 ## Features
 
@@ -76,7 +76,7 @@ For a handful of invoices, a chat app reads just as well. The difference is what
 
 This was measured, not assumed. The same model (Claude Haiku 5.5) ran both ways on the 30 test invoices: the chat way uploads each invoice with a plain request, keeps the replies as notes, then pastes all the notes back in to ask questions (`evals/vs_chat.py`).
 
-|  | Chat way, replies saved | invoicelens |
+|  | Chat way, replies saved | docproof |
 | --- | --- | --- |
 | Questions across all 30 invoices (sums, counts, top supplier) | 5 of 5 | 5 of 5 |
 | Prompt injection ignored and pointed out | yes | yes |
@@ -92,10 +92,10 @@ What this shows:
 - **A model can’t catch its own misreads.** On two blurry photos both ways misread one GSTIN character; only the checksum noticed.
 - **Code is consistent, a model is not.** The same model spotted the tampered total in one run and missed it in the next.
 - **Proof matters.** Asked where the total is, the model was right 11 times out of 28; grounding was right 24 times.
-- **Data beats text.** Chat leaves prose; invoicelens leaves rows that go straight to Excel or Tally, with no copying by hand.
+- **Data beats text.** Chat leaves prose; docproof leaves rows that go straight to Excel or Tally, with no copying by hand.
 - **The gap grows with volume.** At 30 invoices the chat way still works; at 3,000 you can’t paste everything into one prompt.
 
-The comparison also found a real gap in invoicelens: it couldn’t answer “which supplier did we spend the most with?”. That led to per-supplier, per-buyer and per-month breakdowns.
+The comparison also found a real gap in docproof: it couldn’t answer “which supplier did we spend the most with?”. That led to per-supplier, per-buyer and per-month breakdowns.
 
 ## Evals and results
 
@@ -162,7 +162,7 @@ Each of these was found by a measurement, then fixed and measured again. They ma
 | No averages; item questions found only 6 of 8 | Averages in code; item questions go to the line-items table | 11 of 13 to 13 of 13 |
 | The docs claimed models can’t add up many numbers | Measured: they can; claim removed | Honest docs |
 
-**The limit to own in an interview:** synthetic invoices are too easy, so real-world accuracy is unknown. The corrections loop exists to fix that: approved invoices become a real test set (`invoicelens corrections --export-labels`).
+**The limit to own in an interview:** synthetic invoices are too easy, so real-world accuracy is unknown. The corrections loop exists to fix that: approved invoices become a real test set (`docproof corrections --export-labels`).
 
 ## Design decisions
 
@@ -215,7 +215,7 @@ The project is feature-complete for a resume; its biggest gap is that nothing ha
 
 **What would make the project stronger, in order**
 
-1. Test on 20 to 30 real invoices (with permission): upload, correct, approve, then `invoicelens corrections --export-labels` gives a real accuracy number.
+1. Test on 20 to 30 real invoices (with permission): upload, correct, approve, then `docproof corrections --export-labels` gives a real accuracy number.
 2. A live demo link with dummy data and a 30-second GIF in the README; needs a Dockerfile and a limit on uploads so strangers can’t spend the API key.
 3. Be able to explain every design decision in this guide.
 
@@ -237,14 +237,14 @@ What breaks at 100,000 invoices: similarity search compares against every embedd
 
 Pick three. Keep the word “synthetic”: if an interviewer finds out the numbers are from generated invoices and the bullet didn’t say so, it costs more than the number earns.
 
-**invoicelens**: invoice extraction with verification, review and RAG (Python, FastAPI, SQLite, Claude, MCP)
+**docproof**: invoice extraction with verification, review and RAG (Python, FastAPI, SQLite, Claude, MCP)
 
 - Built a system that reads Indian GST invoices with a vision model into a strict schema, grounds every value to a box on the page, verifies GST arithmetic and GSTIN checksums in code, and routes uncertain or duplicate invoices to a human review queue.
 - Measured on a 30-invoice synthetic eval set (703 fields): 99.7% field accuracy at $0.0008 per invoice with Claude Haiku 5.5, 30x cheaper than Opus; the GSTIN checksum caught 2 of 2 misreads the model could not detect.
 - Built RAG over stored invoices: an LLM query planner, parameterized SQL with totals computed in code, BM25 plus embedding search merged by reciprocal rank fusion, and cited answers; 13 of 13 on a question eval; exposed as an MCP server.
 - Added guardrails and a feedback loop: prompt-injection and duplicate-invoice detection, formula-injection-safe Excel and Tally export, and human corrections with an audit trail that become eval labels.
 
-**A one-line version** for a skills-heavy resume: “invoicelens: GST invoice extraction with page-level citations, code-verified checks, human review and cited RAG; 99.7% field accuracy on a synthetic eval at $0.0008 per invoice.”
+**A one-line version** for a skills-heavy resume: “docproof: GST invoice extraction with page-level citations, code-verified checks, human review and cited RAG; 99.7% field accuracy on a synthetic eval at $0.0008 per invoice.”
 
 ## Interview questions with answers
 
@@ -323,7 +323,7 @@ The whole demo runs on a laptop with uv, Python 3.12 and Tesseract (`brew instal
 **Set up**
 
 ```bash
-git clone https://github.com/VishalIitian/invoicelens && cd invoicelens
+git clone https://github.com/VishalIitian/docproof && cd docproof
 uv sync
 export FASTROUTER_API_KEY=...
 ```
@@ -332,15 +332,15 @@ export FASTROUTER_API_KEY=...
 
 | Command | What it does |
 | --- | --- |
-| `uv run invoicelens serve` | Web page at http://127.0.0.1:8000: upload, boxes, correct, approve, export, ask |
-| `uv run invoicelens extract invoice.pdf` | Extract one invoice as JSON and store it |
-| `uv run invoicelens ask "Which supplier did we spend the most with?"` | Cited answer across stored invoices |
-| `uv run invoicelens review` | Invoices waiting for a person |
-| `uv run invoicelens correct <id> total=1575 --note "checked the PDF"` | Fix a value; it is re-checked and needs approving again |
-| `uv run invoicelens approve <id>` | Approve (or `--reject`) after review |
-| `uv run invoicelens corrections` | What people fixed, and field accuracy on approved invoices |
-| `uv run invoicelens export --format xlsx --out invoices.xlsx` | Also `csv`, `csv-items`, `tally`, `tally-ledgers` |
-| `uv run invoicelens mcp` | MCP server for Claude Desktop or Claude Code |
+| `uv run docproof serve` | Web page at http://127.0.0.1:8000: upload, boxes, correct, approve, export, ask |
+| `uv run docproof extract invoice.pdf` | Extract one invoice as JSON and store it |
+| `uv run docproof ask "Which supplier did we spend the most with?"` | Cited answer across stored invoices |
+| `uv run docproof review` | Invoices waiting for a person |
+| `uv run docproof correct <id> total=1575 --note "checked the PDF"` | Fix a value; it is re-checked and needs approving again |
+| `uv run docproof approve <id>` | Approve (or `--reject`) after review |
+| `uv run docproof corrections` | What people fixed, and field accuracy on approved invoices |
+| `uv run docproof export --format xlsx --out invoices.xlsx` | Also `csv`, `csv-items`, `tally`, `tally-ledgers` |
+| `uv run docproof mcp` | MCP server for Claude Desktop or Claude Code |
 | `uv run pytest -q` | 105 tests, no network or key |
 
 **Run the evals** (about 11 cents in all with Haiku)

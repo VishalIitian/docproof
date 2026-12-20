@@ -1,6 +1,6 @@
 # Evals
 
-How well does invoicelens read invoices, and does it know when it's wrong?
+How well does docproof read invoices, and does it know when it's wrong?
 
 ```bash
 uv run python evals/generate.py                         # 30 synthetic invoices + their answers (free, offline)
@@ -76,13 +76,13 @@ included an item, a GSTIN lookup in the page text, and two questions whose answe
 Every invoice a person approves (after correcting it or not) is a labeled example:
 
 ```bash
-invoicelens corrections --export-labels evals/real     # docs/ + labels/, the label is the approved invoice
+docproof corrections --export-labels evals/real     # docs/ + labels/, the label is the approved invoice
 uv run python evals/run_eval.py --set evals/real --model claude-haiku-5-5
 ```
 
 `evals/real/` is gitignored, results included: it holds real documents and their values.
 
-## Same model, without invoicelens
+## Same model, without docproof
 
 `vs_chat.py` runs the "paste it into ChatGPT" workflow with the same model: each invoice uploaded with a plain
 request, the replies saved as notes, then all notes pasted back in to answer five questions. Results:
@@ -94,7 +94,7 @@ request, the replies saved as notes, then all notes pasted back in to answer fiv
 - Misread GSTINs: on two phone photos both sides misread one character (same model, same photo). Nothing in the chat
   noticed; the checksum flagged both.
 - Where the total is: the model's own box was on the right spot for 11 of 28 invoices, grounding for 24.
-- The first run of this comparison found a real gap in invoicelens: it couldn't answer "which supplier did we spend
+- The first run of this comparison found a real gap in docproof: it couldn't answer "which supplier did we spend
   the most with?" because RAG could only total over a filter. Aggregates can now be grouped by seller, buyer or month.
 
 ## What we learned
@@ -106,7 +106,7 @@ request, the replies saved as notes, then all notes pasted back in to answer fiv
   before OCR was even consulted.
 - **OCR was the bottleneck on photos.** At first Tesseract found 1 of 126 values on the phone photos, so every
   value came out "low confidence". Evening out the lighting, straightening the tilt and stretching the contrast
-  (`src/invoicelens/ocr.py`) took that to 86 of 126 and citation accuracy from 82% to 94%. The remaining false alarms
+  (`src/docproof/ocr.py`) took that to 86 of 126 and citation accuracy from 82% to 94%. The remaining false alarms
   are almost all photos where OCR still can't confirm a value: the system says "I couldn't check this" rather than
   trusting the model blindly, which is the behaviour we want.
 - **Structured outputs are not a guarantee.** One Haiku answer (of 60 calls) came back as broken JSON. The extractor

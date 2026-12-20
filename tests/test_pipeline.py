@@ -2,8 +2,8 @@ import pytest
 from fakes import INVOICE, fake_llm
 from PIL import Image, ImageDraw, ImageFont
 
-from invoicelens import ocr, pipeline
-from invoicelens.providers import ImagePart
+from docproof import ocr, pipeline
+from docproof.providers import ImagePart
 
 
 def test_end_to_end_with_citations_checks_and_no_review(invoice_pdf):
@@ -58,7 +58,7 @@ def test_scanned_image_gets_ocr_words_and_citations(tmp_path):
 
 @pytest.mark.skipif(not ocr.available(), reason="tesseract not installed")
 def test_tilted_shadowed_photo_is_straightened_and_boxes_map_back(tmp_path):
-    from invoicelens.models import Page
+    from docproof.models import Page
 
     image = Image.new("L", (1240, 1754), 255)
     draw = ImageDraw.Draw(image)
