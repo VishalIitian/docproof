@@ -3,6 +3,8 @@
     docproof export --format xlsx --out invoices.xlsx
     docproof export --format tally-ledgers --out suppliers.xml     # import this into Tally first
     docproof export --format tally --out purchases.xml
+    docproof export --format xlsx-statements --out statements.xlsx  # bank statements and their transactions
+    docproof fields export rent_agreement --out rents.xlsx          # custom fields (see fields.py)
 
 What gets exported:
 - Rejected invoices: never.
@@ -33,7 +35,7 @@ from typing import Any
 from .models import ExtractionResult
 from .store import Store
 
-FORMATS = ("xlsx", "csv", "csv-items", "tally", "tally-ledgers")
+FORMATS = ("xlsx", "csv", "csv-items", "tally", "tally-ledgers", "xlsx-statements", "csv-transactions")
 FORMULA_START = ("=", "+", "-", "@", "\t", "\r")
 ROUND_OFF_LIMIT = 1.0  # a difference bigger than this between total and subtotal + tax isn't a round-off
 
@@ -49,7 +51,20 @@ ITEM_COLUMNS = [
     ("Line", "line"), ("Description", "description"), ("HSN/SAC", "hsn_sac"), ("Quantity", "quantity"),
     ("Unit price", "unit_price"), ("Amount", "amount"),
 ]
-MONEY = {"subtotal", "cgst", "sgst", "igst", "total", "unit_price", "amount"}
+STATEMENT_COLUMNS = [
+    ("Document ID", "document_id"), ("File", "filename"), ("Review status", "review_status"), ("Bank", "bank_name"),
+    ("Account holder", "account_holder"), ("Account number", "account_number"), ("From", "period_start"),
+    ("To", "period_end"), ("Currency", "currency"), ("Opening balance", "opening_balance"),
+    ("Closing balance", "closing_balance"), ("Transactions", "transaction_count"),
+    ("Review reasons", "review_reasons"),
+]
+TRANSACTION_COLUMNS = [
+    ("Document ID", "document_id"), ("Bank", "bank_name"), ("Row", "row"), ("Date", "date"),
+    ("Description", "description"), ("Debit", "debit"), ("Credit", "credit"), ("Balance", "balance"),
+]
+MONEY = {"subtotal", "cgst", "sgst", "igst", "total", "unit_price", "amount", "opening_balance", "closing_balance",
+         "debit", "credit", "balance"}
+DATES = {"invoice_date", "date", "period_start", "period_end"}
 
 
 @dataclass
@@ -97,11 +112,20 @@ def export(store: Store, fmt: str, date_from: str | None = None, date_to: str | 
     tally = fmt.startswith("tally")
     if include_pending is None:
         include_pending = not tally
+    if fmt in ("xlsx-statements", "csv-transactions"):
+        rows = _select(store, date_from, date_to, include_pending, "bank_statement")
+        if fmt == "csv-transactions":
+            return Export(_csv(TRANSACTION_COLUMNS, _transaction_records(rows)), "transactions.csv", "text/csv",
+                          len(rows))
+        return Export(write_xlsx([("Statements", STATEMENT_COLUMNS, _statement_records(rows)),
+                                  ("Transactions", TRANSACTION_COLUMNS, _transaction_records(rows))]),
+                      "statements.xlsx", XLSX, len(rows))
     rows = _select(store, date_from, date_to, include_pending)
     ledgers = ledgers or TallyLedgers()
     if fmt == "xlsx":
-        return Export(_xlsx(rows), "invoices.xlsx",
-                      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", len(rows))
+        return Export(write_xlsx([("Invoices", INVOICE_COLUMNS, _invoice_records(rows)),
+                                  ("Line items", ITEM_COLUMNS, _item_records(rows))]), "invoices.xlsx", XLSX,
+                      len(rows))
     if fmt == "csv":
         return Export(_csv(INVOICE_COLUMNS, _invoice_records(rows)), "invoices.csv", "text/csv", len(rows))
     if fmt == "csv-items":
@@ -113,17 +137,43 @@ def export(store: Store, fmt: str, date_from: str | None = None, date_to: str | 
     return Export(data, "tally-purchases.xml", "application/xml", count, skipped)
 
 
-def _select(store: Store, date_from: str | None, date_to: str | None, include_pending: bool) -> list[_Row]:
+def _select(store: Store, date_from: str | None, date_to: str | None, include_pending: bool,
+            doc_type: str = "invoice") -> list[_Row]:
+    """Documents of one type to export. Invoices are filtered on their date, statements on their period."""
     allowed = {"not_needed", "approved"} | ({"pending"} if include_pending else set())
     rows = []
-    for doc in store.list_documents():
-        day = doc["invoice_date"] or ""
-        if doc["review_status"] not in allowed or (date_from and day < date_from) or (date_to and day > date_to):
+    for doc in store.list_documents(doc_type=doc_type):
+        if doc["review_status"] not in allowed:
             continue
         result = store.get(doc["id"])
-        if result is not None:
-            rows.append(_Row(doc, result))
-    return sorted(rows, key=lambda r: (r.doc["invoice_date"] or "", r.doc["seller_name"] or ""))
+        if result is None:
+            continue
+        if result.statement is not None:
+            first, last = result.statement.period_start or "", result.statement.period_end or ""
+        else:
+            first = last = doc["invoice_date"] or ""
+        if (date_from and last < date_from) or (date_to and first > date_to):
+            continue
+        rows.append(_Row(doc, result))
+    return sorted(rows, key=lambda r: (_day(r), r.doc["seller_name"] or "", r.doc["id"]))
+
+
+def _day(row: _Row) -> str:
+    if row.result.statement is not None:
+        return row.result.statement.period_start or ""
+    return row.doc["invoice_date"] or ""
+
+
+def _statement_records(rows: list[_Row]) -> list[dict[str, Any]]:
+    return [{**r.result.statement.model_dump(exclude={"transactions"}), "document_id": r.doc["id"],
+             "filename": r.doc["filename"], "review_status": r.doc["review_status"],
+             "transaction_count": len(r.result.statement.transactions),
+             "review_reasons": "; ".join(r.result.review_reasons)} for r in rows if r.result.statement]
+
+
+def _transaction_records(rows: list[_Row]) -> list[dict[str, Any]]:
+    return [{**t.model_dump(), "document_id": r.doc["id"], "bank_name": r.result.statement.bank_name, "row": i + 1}
+            for r in rows if r.result.statement for i, t in enumerate(r.result.statement.transactions)]
 
 
 def _invoice_records(rows: list[_Row]) -> list[dict[str, Any]]:
@@ -147,6 +197,10 @@ def safe_text(value: str) -> str:
 
 
 def _csv(columns: list[tuple[str, str]], records: list[dict[str, Any]]) -> bytes:
+    return write_csv(columns, records)
+
+
+def write_csv(columns: list[tuple[str, str]], records: list[dict[str, Any]]) -> bytes:
     buf = io.StringIO()
     writer = csv.writer(buf)
     writer.writerow([title for title, _ in columns])
@@ -156,14 +210,17 @@ def _csv(columns: list[tuple[str, str]], records: list[dict[str, Any]]) -> bytes
     return buf.getvalue().encode("utf-8-sig")  # the BOM tells Excel the file is UTF-8
 
 
-def _xlsx(rows: list[_Row]) -> bytes:
+XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+
+
+def write_xlsx(sheets: list[tuple[str, list[tuple[str, str]], list[dict[str, Any]]]]) -> bytes:
+    """One sheet per (title, columns, records), with bold headers, frozen top row and fitted widths."""
     from openpyxl import Workbook
     from openpyxl.styles import Font
 
     wb = Workbook()
-    sheets = [(wb.active, "Invoices", INVOICE_COLUMNS, _invoice_records(rows)),
-              (wb.create_sheet(), "Line items", ITEM_COLUMNS, _item_records(rows))]
-    for ws, title, columns, records in sheets:
+    for n, (title, columns, records) in enumerate(sheets):
+        ws = wb.active if n == 0 else wb.create_sheet()
         ws.title = title
         ws.append([t for t, _ in columns])
         for cell in ws[1]:
@@ -183,7 +240,7 @@ def _xlsx(rows: list[_Row]) -> bytes:
 def _put(cell: Any, key: str, value: Any) -> None:
     if value is None:
         return
-    if key == "invoice_date":
+    if key in DATES and isinstance(value, str):
         try:
             cell.value, cell.number_format = date.fromisoformat(value), "dd-mm-yyyy"
             return

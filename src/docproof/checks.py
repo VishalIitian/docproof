@@ -1,14 +1,23 @@
-"""Stage 3: arithmetic and GST checks, then a confidence tier for every field.
+"""Stage 3: arithmetic checks, then a confidence tier for every field.
 
 Checks are plain code: "do the line items add up?" has an exact answer, and code never makes things up. A check
 that lacks a field it needs is skipped, not failed.
+
+- Invoices: line items add up to the subtotal, taxes to the total, CGST equals SGST, quantity x price per line,
+  GSTIN check characters.
+- Bank statements: opening balance + credits - debits = closing balance, every row's running balance follows from
+  the row before, and dates run in order inside the statement period. A tampered or misread number breaks the
+  chain at the row where it happened.
 """
 
 from __future__ import annotations
 
 import re
+from datetime import date
 
-from .models import CheckResult, Citation, Confidence, Invoice, flatten
+from pydantic import BaseModel
+
+from .models import BankStatement, CheckResult, Citation, Confidence, Invoice, flatten
 
 TOLERANCE = 1.0  # rupees; printed totals are often rounded
 UNGROUNDED_OK = {"currency"}  # inferred, not printed: found-on-page doesn't apply
@@ -17,10 +26,14 @@ _GSTIN_CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 _STATE_CODES = {f"{i:02d}" for i in range(1, 39)} | {"97", "99"}
 
 
-def run_all(invoice: Invoice) -> list[CheckResult]:
+def run_all(data: BaseModel | None) -> list[CheckResult]:
     results: list[CheckResult] = []
-    for check in (_line_items_sum, _tax_sum, _gst_split, _line_math, _gstins):
-        results += check(invoice)
+    if isinstance(data, Invoice):
+        for check in (_line_items_sum, _tax_sum, _gst_split, _line_math, _gstins):
+            results += check(data)
+    elif isinstance(data, BankStatement):
+        for check in (_balance_equation, _running_balance, _dates_in_order):
+            results += check(data)
     return results
 
 
@@ -103,13 +116,86 @@ def _gstins(inv: Invoice) -> list[CheckResult]:
             for path in ("seller_gstin", "buyer_gstin") if (value := getattr(inv, path))]
 
 
-def score_confidence(invoice: Invoice, citations: dict[str, Citation], checks: list[CheckResult],
+# ---------------------------------------------------------------- bank statements
+
+STATEMENT_TOLERANCE = 0.01  # a bank's balances are exact to the paisa
+
+
+def _balance_equation(st: BankStatement) -> list[CheckResult]:
+    if st.opening_balance is None or st.closing_balance is None or not st.transactions:
+        return []
+    credits = sum(t.credit or 0 for t in st.transactions)
+    debits = sum(t.debit or 0 for t in st.transactions)
+    expected = round(st.opening_balance + credits - debits, 2)
+    ok = abs(expected - st.closing_balance) <= STATEMENT_TOLERANCE
+    paths = ["opening_balance", "closing_balance"] + [
+        f"transactions[{i}].{f}" for i, t in enumerate(st.transactions) for f in ("debit", "credit")
+        if getattr(t, f) is not None]
+    return [CheckResult(name="balance_equation", passed=ok, fields=paths,
+                        detail="" if ok else f"opening {st.opening_balance:,.2f} + credits {credits:,.2f} - debits "
+                        f"{debits:,.2f} = {expected:,.2f}, but the closing balance is {st.closing_balance:,.2f}")]
+
+
+def _running_balance(st: BankStatement) -> list[CheckResult]:
+    """Each row's balance is the previous balance plus its credit minus its debit. The first row follows from the
+    opening balance."""
+    results = []
+    previous = st.opening_balance
+    for i, t in enumerate(st.transactions):
+        if t.balance is None:
+            previous = None
+            continue
+        if previous is not None:
+            expected = round(previous + (t.credit or 0) - (t.debit or 0), 2)
+            ok = abs(expected - t.balance) <= STATEMENT_TOLERANCE
+            fields = [f"transactions[{i}].{f}" for f in ("balance", "debit", "credit") if getattr(t, f) is not None]
+            if i > 0 and st.transactions[i - 1].balance is not None:
+                fields.append(f"transactions[{i - 1}].balance")
+            elif i == 0:
+                fields.append("opening_balance")
+            results.append(CheckResult(
+                name="running_balance", passed=ok, fields=fields,
+                detail="" if ok else f"row {i + 1} ({t.description[:40]}): {previous:,.2f} + {t.credit or 0:,.2f} - "
+                f"{t.debit or 0:,.2f} = {expected:,.2f}, but the balance printed is {t.balance:,.2f}"))
+        previous = t.balance
+    failed = [r for r in results if not r.passed]
+    # One result per row would flood the review queue; keep every failure but only one pass summarising the rest.
+    if not failed and results:
+        return [CheckResult(name="running_balance", passed=True,
+                            fields=sorted({f for r in results for f in r.fields}), detail=f"{len(results)} rows")]
+    return failed
+
+
+def _iso(value: str | None) -> date | None:
+    try:
+        return date.fromisoformat(value) if value else None
+    except ValueError:
+        return None
+
+
+def _dates_in_order(st: BankStatement) -> list[CheckResult]:
+    dated = [(i, d) for i, t in enumerate(st.transactions) if (d := _iso(t.date))]
+    if not dated:
+        return []
+    problems = [f"row {i + 1} ({d}) is before row {j + 1} ({e})"
+                for (j, e), (i, d) in zip(dated, dated[1:], strict=False) if d < e]
+    start, end = _iso(st.period_start), _iso(st.period_end)
+    problems += [f"row {i + 1} ({d}) is outside the statement period" for i, d in dated
+                 if (start and d < start) or (end and d > end)]
+    return [CheckResult(name="dates_in_order", passed=not problems,
+                        fields=[f"transactions[{i}].date" for i, _ in dated], detail="; ".join(problems[:5]))]
+
+
+# ---------------------------------------------------------------- confidence
+
+
+def score_confidence(data: BaseModel | None, citations: dict[str, Citation], checks: list[CheckResult],
                      verified: set[str] | frozenset[str] = frozenset()) -> dict[str, Confidence]:
     """high: found on the page and every check covering it passed. medium: found, but no check covers it.
     low: not found on the page, or a check covering it failed. `verified` paths (a person corrected them) count as
     found even where OCR can't find them on the page."""
     tiers: dict[str, Confidence] = {}
-    for path in flatten(invoice):
+    for path in flatten(data):
         covering = [c for c in checks if path in c.fields]
         found = path in citations or path in verified or path.rsplit(".", 1)[-1] in UNGROUNDED_OK
         if not found or any(not c.passed for c in covering):

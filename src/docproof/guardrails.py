@@ -18,8 +18,9 @@ from datetime import date
 from pathlib import Path
 
 from PIL import Image
+from pydantic import BaseModel
 
-from .models import ExtractionResult, Invoice, Page
+from .models import BankStatement, ExtractionResult, Invoice, Page
 from .textutil import page_text
 
 MAX_FILE_BYTES = int(float(os.environ.get("DOCPROOF_MAX_FILE_MB", 20)) * 1024 * 1024)
@@ -95,22 +96,40 @@ def scan_for_injection(pages: list[Page]) -> list[str]:
 # ---------------------------------------------------------------- 3. output
 
 
-def sanity_warnings(invoice: Invoice) -> list[str]:
-    warnings = []
-    for name in ("subtotal", "cgst", "sgst", "igst", "total"):
-        value = getattr(invoice, name)
-        if value is not None and value < 0:
-            warnings.append(f"{name} is negative ({value})")
-    if invoice.invoice_date:
-        try:
-            d = date.fromisoformat(invoice.invoice_date)
-            if not date(2000, 1, 1) <= d <= date.today().replace(year=date.today().year + 1):
-                warnings.append(f"invoice_date {invoice.invoice_date} is implausible")
-        except ValueError:
-            warnings.append(f"invoice_date {invoice.invoice_date!r} is not a YYYY-MM-DD date")
-    if invoice.total is None:
-        warnings.append("no total found")
+def sanity_warnings(data: BaseModel | None) -> list[str]:
+    """Values that can't be right whatever the page says: negative totals, impossible dates, a missing total."""
+    warnings: list[str] = []
+    if isinstance(data, Invoice):
+        for name in ("subtotal", "cgst", "sgst", "igst", "total"):
+            value = getattr(data, name)
+            if value is not None and value < 0:
+                warnings.append(f"{name} is negative ({value})")
+        warnings += _date_warnings("invoice_date", data.invoice_date)
+        if data.total is None:
+            warnings.append("no total found")
+    elif isinstance(data, BankStatement):
+        warnings += _date_warnings("period_start", data.period_start) + _date_warnings("period_end", data.period_end)
+        for i, t in enumerate(data.transactions):
+            warnings += _date_warnings(f"transactions[{i}].date", t.date)
+            if (t.debit or 0) < 0 or (t.credit or 0) < 0:
+                warnings.append(f"transactions[{i}] has a negative debit or credit")
+        if data.closing_balance is None:
+            warnings.append("no closing balance found")
+        if not data.transactions:
+            warnings.append("no transactions found")
     return warnings
+
+
+def _date_warnings(path: str, value: str | None) -> list[str]:
+    if not value:
+        return []
+    try:
+        d = date.fromisoformat(value)
+    except ValueError:
+        return [f"{path} {value!r} is not a YYYY-MM-DD date"]
+    if not date(2000, 1, 1) <= d <= date.today().replace(year=date.today().year + 1):
+        return [f"{path} {value} is implausible"]
+    return []
 
 
 # ---------------------------------------------------------------- 4. privacy

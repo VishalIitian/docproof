@@ -1,5 +1,5 @@
 import pytest
-from fakes import INVOICE, fake_llm
+from fakes import INVOICE, claims, fake_llm
 
 from docproof import rag, service
 from docproof.store import Store
@@ -48,7 +48,8 @@ def test_item_questions_use_the_line_items(store, tmp_path):
     add_invoice(store, tmp_path, "c", invoice_number="INV-3", line_items=[chair, INVOICE["line_items"][0]])
     plan = {"intent": "list", "seller": None, "buyer": None, "date_from": None, "date_to": None, "group_by": None,
             "item": "office chairs", "search_text": "office chairs"}
-    llm = fake_llm(plan=plan, answer={"answer": "INV-2 [S1] and INV-3 [S2].", "found": True, "cited": ["S1", "S2"]})
+    llm = fake_llm(plan=plan, answer=claims(("One has an office chair.", "S1", "Ergonomic office chair"),
+                                            ("So does another.", "S2", "Ergonomic office chair")))
     answer = rag.ask("Which invoices had office chairs?", store, llm)
     c = answer.computed
     assert (c["invoice_count"], c["matching_line_items"]) == (2, 2)
@@ -66,14 +67,18 @@ def test_aggregate_questions_are_computed_in_code(store, tmp_path):
     add_invoice(store, tmp_path, "d", invoice_date="2026-03-10", total=5000.0, seller_name="Other Co")
     plan = {"intent": "aggregate", "seller": "acme traders", "buyer": None, "date_from": "2026-03-01",
             "date_to": "2026-03-31", "search_text": "acme march"}
-    answer = rag.ask("How much did we pay Acme in March?", store,
-                     fake_llm(plan=plan, answer={"answer": "INR 3,500.50 [S1][S2]", "found": True,
-                                                 "cited": ["S1", "S2", "S9"]}))
+    answer = rag.ask("How much did we pay Acme in March?", store, fake_llm(plan=plan, answer=claims(
+        ("Acme Traders was paid INR 3,500.50 in March.", "COMPUTED", None),
+        ("One invoice was dated 2026-03-01.", "S1", "dated 2026-03-01"),
+        ("The other was dated 2026-03-15.", "S2", "dated 2026-03-15"),
+        ("And a third.", "S9", "a source that was never given"))))
     # their totals don't add up, so both await review
     assert answer.computed == {"invoice_count": 2, "sum_total": 3500.5, "avg_total": 1750.25, "sum_subtotal": 3000.0,
                                "sum_tax": 150.0, "invoices_pending_review": 2}
     assert [s.id for s in answer.sources] == ["S1", "S2"]  # S9 was never given, so it's dropped
-    assert answer.found
+    # the figure is code's own; the dates come from the invoices' checked fields; S9 proves nothing
+    assert [c.status for c in answer.claims] == ["computed", "extracted", "extracted", "unverified"]
+    assert answer.found and not answer.verified
 
 
 def test_search_questions_use_hybrid_retrieval_and_cite(store, invoice_pdf):
@@ -132,9 +137,11 @@ def test_rejected_invoices_are_left_out_and_pending_ones_are_marked(store, tmp_p
     store.set_review(docs[2000.0], "rejected")
     plan = {"intent": "aggregate", "seller": None, "buyer": None, "date_from": None, "date_to": None,
             "search_text": ""}
-    llm = fake_llm(plan=plan, answer={"answer": "INR 5,000.00", "found": True, "cited": []})
+    llm = fake_llm(plan=plan, answer=claims(("The total spend is INR 5,575.00.", "COMPUTED", None),
+                                            ("One of these invoices still needs review.", None, None)))
     answer = rag.ask("total spend?", store, llm)
     assert answer.computed["sum_total"] == 5575.0 and answer.computed["invoices_pending_review"] == 1
+    assert [c.status for c in answer.claims] == ["computed", "note"] and answer.verified
     prompt = "\n".join(p for p in llm.calls[-1][1] if isinstance(p, str))
     assert prompt.count("NEEDS REVIEW") == 1
 
@@ -145,7 +152,7 @@ def test_group_by_seller_is_summed_in_code(store, tmp_path):
     add_invoice(store, tmp_path, "c", total=5000.0, seller_name="Other Co")
     plan = {"intent": "aggregate", "seller": None, "buyer": None, "date_from": None, "date_to": None,
             "group_by": "seller", "search_text": ""}
-    llm = fake_llm(plan=plan, answer={"answer": "Other Co, INR 5,000.00", "found": True, "cited": []})
+    llm = fake_llm(plan=plan, answer=claims(("Other Co, with INR 5,000.00.", "COMPUTED", None)))
     answer = rag.ask("Which supplier did we spend the most with?", store, llm)
     assert answer.computed["by_seller"] == [
         {"seller": "Other Co", "invoice_count": 1, "sum_total": 5000.0, "sum_tax": 75.0},

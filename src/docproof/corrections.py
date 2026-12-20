@@ -7,13 +7,14 @@ A correction:
 - looks for the new value on the page, so it gets a box, and runs every check again (a corrected field counts as
   verified: a person looked at it, even where OCR can't find it)
 - records each change (field, old value, new value, time, note): an audit trail that is only ever appended to
-- sends the invoice back to "pending": a changed invoice needs a person's approval, even one approved before.
-  A rejected invoice stays rejected.
-- rebuilds the invoice's search index, so questions see the new values
+- sends the document back to "pending": a changed document needs a person's approval, even one approved before.
+  A rejected document stays rejected.
+- rebuilds the document's search index, so questions see the new values
 
-Beyond fixing one invoice, every correction is a measured model error. `docproof corrections` counts them per
-field, and `--export-labels` turns invoices a person approved into an eval set (`evals/run_eval.py --set`), so the
-evals can move from synthetic invoices to real ones without labeling anything by hand.
+Invoices and bank statements can be corrected (other documents have no fixed fields). Beyond fixing one document,
+every correction is a measured model error. `docproof corrections` counts them per field, and `--export-labels`
+turns invoices a person approved into an eval set (`evals/run_eval.py --set`), so the evals can move from synthetic
+invoices to real ones without labeling anything by hand.
 """
 
 from __future__ import annotations
@@ -29,13 +30,16 @@ from typing import Any
 from pydantic import ValidationError
 
 from . import checks, duplicates, grounding, guardrails, rag
-from .models import ExtractionResult, Invoice, LineItem, flatten
+from .models import BankStatement, ExtractionResult, Invoice, LineItem, Transaction, flatten
 from .providers import LLM
 from .store import Store
 
-PATH = re.compile(r"^(?:line_items\[(\d+)\]\.)?([a-z_]+)$")
-NUMERIC = {"subtotal", "cgst", "sgst", "igst", "total", "quantity", "unit_price", "amount"}
+PATH = re.compile(r"^(?:(line_items|transactions)\[(\d+)\]\.)?([a-z_]+)$")
+NUMERIC = {"subtotal", "cgst", "sgst", "igst", "total", "quantity", "unit_price", "amount", "opening_balance",
+           "closing_balance", "debit", "credit", "balance"}
 CODES = {"seller_gstin", "buyer_gstin", "currency"}
+DATES = {"invoice_date", "period_start", "period_end", "date"}
+TABLES = {Invoice: ("line_items", LineItem), BankStatement: ("transactions", Transaction)}
 
 
 class CorrectionError(ValueError):
@@ -63,38 +67,41 @@ def _clean(field: str, value: Any) -> Any:
         return re.sub(r"^(?:rs\.?|inr|₹)\s*", "", value, flags=re.I).replace(",", "")  # "Rs. 1,575.00" -> "1575.00"
     if field in CODES:
         return value.upper().replace(" ", "")
-    if field == "invoice_date":
+    if field in DATES:
         try:
             date.fromisoformat(value)
         except ValueError:
-            raise CorrectionError(f"invoice_date must be YYYY-MM-DD, got {value!r}") from None
+            raise CorrectionError(f"{field} must be YYYY-MM-DD, got {value!r}") from None
     return value
 
 
-def apply_changes(invoice: Invoice, changes: dict[str, Any]) -> tuple[Invoice, list[tuple[str, Any, Any]]]:
-    """The corrected invoice, and (path, old, new) for each value that actually changed."""
-    data = invoice.model_dump()
+def apply_changes[D: (Invoice, BankStatement)](original: D,
+                                               changes: dict[str, Any]) -> tuple[D, list[tuple[str, Any, Any]]]:
+    """The corrected invoice or statement, and (path, old, new) for each value that actually changed."""
+    model = type(original)
+    table, row_model = TABLES[model]
+    data = original.model_dump()
     for path, value in changes.items():
         m = PATH.match(path)
-        index, field = m.groups() if m else (None, "")
+        name, index, field = m.groups() if m else (None, None, "")
         if index is None:
-            if field not in Invoice.model_fields or field == "line_items":
+            if field not in model.model_fields or field == table:
                 raise CorrectionError(f"unknown field {path!r}")
             target = data
         else:
-            if field not in LineItem.model_fields or int(index) >= len(data["line_items"]):
+            if name != table or field not in row_model.model_fields or int(index) >= len(data[table]):
                 raise CorrectionError(f"unknown field {path!r}")
-            target = data["line_items"][int(index)]
+            target = data[table][int(index)]
         target[field] = _clean(field, value)
     try:
-        new = Invoice.model_validate(data)
+        new = model.model_validate(data)
     except ValidationError as e:
         problems = []
         for err in e.errors():
             loc = "".join(f"[{p}]" if isinstance(p, int) else f".{p}" for p in err["loc"]).lstrip(".")
             problems.append(f"{loc}: {err['msg']}")
         raise CorrectionError("; ".join(problems)) from e
-    before, after = flatten(invoice), flatten(new)
+    before, after = flatten(original), flatten(new)
     return new, [(p, before.get(p), after.get(p)) for p in changes if before.get(p) != after.get(p)]
 
 
@@ -103,23 +110,29 @@ def correct(store: Store, doc_id: str, changes: dict[str, Any], llm: LLM | None 
     result, info = store.get(doc_id), store.document_info(doc_id)
     if result is None or info is None:
         raise KeyError(doc_id)
-    invoice, diff = apply_changes(result.invoice, changes)
+    original = result.data
+    if original is None:
+        raise CorrectionError("only invoices and bank statements have fields to correct; for other documents, "
+                              "approve or reject them, or extract custom fields")
+    data, diff = apply_changes(original, changes)
     if not diff:
         return result
     changed = {path for path, _, _ in diff}
     corrected = sorted(set(result.corrected) | changed)
     pages = store.load_pages(doc_id)  # None for documents stored before page words were kept
     if pages is not None:
-        citations = grounding.ground(invoice, pages)
+        citations = grounding.ground(data, pages)
     else:
         citations = {p: c for p, c in result.citations.items() if p not in changed}
-    results = checks.run_all(invoice)
-    old_sanity = set(guardrails.sanity_warnings(result.invoice))
+    results = checks.run_all(data)
+    old_sanity = set(guardrails.sanity_warnings(original))
+    is_invoice = isinstance(data, Invoice)
     new = result.model_copy(update={
-        "invoice": invoice, "citations": citations, "checks": results, "corrected": corrected,
-        "confidence": checks.score_confidence(invoice, citations, results, verified=set(corrected)),
-        "warnings": [w for w in result.warnings if w not in old_sanity] + guardrails.sanity_warnings(invoice),
-        "duplicates": duplicates.find(store, invoice, exclude=doc_id, before=info["created_at"]),
+        "invoice" if is_invoice else "statement": data, "citations": citations, "checks": results,
+        "corrected": corrected,
+        "confidence": checks.score_confidence(data, citations, results, verified=set(corrected)),
+        "warnings": [w for w in result.warnings if w not in old_sanity] + guardrails.sanity_warnings(data),
+        "duplicates": duplicates.find(store, data, exclude=doc_id, before=info["created_at"]) if is_invoice else [],
     })
     guardrails.finalize_review(new)
     status = "rejected" if info["review_status"] == "rejected" else "pending"
@@ -139,7 +152,7 @@ def summary(store: Store) -> dict[str, Any]:
         result = store.get(d["id"])
         assert result is not None
         changed += len(result.corrected)
-        fields += len(set(flatten(result.invoice)) | set(result.corrected))
+        fields += len(set(flatten(result.data)) | set(result.corrected))
     return {
         "corrections": len(rows),
         "invoices_corrected": len({r["doc_id"] for r in rows}),
@@ -158,7 +171,7 @@ def export_labels(store: Store, out_dir: str | Path) -> tuple[int, list[str]]:
     (out / "docs").mkdir(parents=True, exist_ok=True)
     (out / "labels").mkdir(parents=True, exist_ok=True)
     written, skipped = 0, []
-    for d in store.list_documents():
+    for d in store.list_documents(doc_type="invoice"):
         if d["review_status"] != "approved":
             continue
         original = store.original_file(d["id"])
@@ -168,6 +181,7 @@ def export_labels(store: Store, out_dir: str | Path) -> tuple[int, list[str]]:
         result = store.get(d["id"])
         assert result is not None
         shutil.copyfile(original, out / "docs" / f"{d['id']}{original.suffix}")
+        assert result.invoice is not None
         label = {**result.invoice.model_dump(),
                  "_meta": {"variant": "real", "special": None, "source": d["filename"], "corrected": result.corrected}}
         (out / "labels" / f"{d['id']}.json").write_text(json.dumps(label, indent=2, ensure_ascii=False))

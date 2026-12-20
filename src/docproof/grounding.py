@@ -1,9 +1,10 @@
 """Stage 2: find each extracted value among the page's words, and return the box it came from.
 
 Numbers and dates are compared by meaning ("₹1,575.00" is 1575.0; "01/03/2026" is 2026-03-01), text by fuzzy
-match. When a value is printed more than once, context decides: a line item's amount must sit on the row of its
-description, and a total should sit next to its label ("Grand Total", not "Sub total"). A value that can't be found
-gets no citation; checks.score_confidence treats that as a warning sign.
+match. When a value is printed more than once, context decides: a value in a table row (an invoice line item, a
+statement transaction) must sit on the row of its description, and a total should sit next to its label ("Grand
+Total", not "Sub total"). It works on any typed data, invoices and bank statements alike. A value that can't be
+found gets no citation; checks.score_confidence treats that as a warning sign.
 """
 
 from __future__ import annotations
@@ -12,9 +13,10 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
+from pydantic import BaseModel
 from rapidfuzz import fuzz
 
-from .models import BBox, Citation, Invoice, Page, Word, flatten
+from .models import BBox, Citation, Page, Word, flatten
 from .textutil import compact, date_candidates, norm_text, parse_number, same_row
 
 LABELS = {
@@ -27,6 +29,11 @@ LABELS = {
     "sgst": ["sgst", "utgst"],
     "igst": ["igst"],
     "total": ["grand total", "total amount", "amount payable", "total payable", "net amount", "balance due", "total"],
+    "opening_balance": ["opening balance", "balance b/f", "brought forward", "opening bal"],
+    "closing_balance": ["closing balance", "balance c/f", "carried forward", "closing bal"],
+    "period_start": ["from", "period", "statement period"],
+    "period_end": ["to", "period", "statement period"],
+    "account_number": ["account no", "account number", "a/c no", "a/c"],
 }
 NOT_LABELS = {"total": ["sub total", "subtotal", "taxable", "total tax"], "invoice_date": ["due date", "due"]}
 UNGROUNDED = {"currency"}  # inferred from symbols such as ₹, so often not printed as such
@@ -52,11 +59,11 @@ class _Candidate:
         return {(self.page, self.start + i) for i in range(len(self.words))}
 
 
-def ground(invoice: Invoice, pages: list[Page]) -> dict[str, Citation]:
-    values = flatten(invoice)
+def ground(data: BaseModel | None, pages: list[Page]) -> dict[str, Citation]:
+    values = flatten(data)
     citations: dict[str, Citation] = {}
     claimed: set[tuple[int, int]] = set()
-    rows: dict[int, BBox] = {}  # line item index -> the box of its description
+    rows: dict[tuple[str, int], BBox] = {}  # (table, row index) -> the box of the row's description
 
     for path in sorted(values, key=_priority):
         if _field(path) in UNGROUNDED:
@@ -67,9 +74,9 @@ def ground(invoice: Invoice, pages: list[Page]) -> dict[str, Citation]:
         best = max(candidates, key=lambda c: _score(c, path, pages, claimed, rows))
         claimed |= best.keys
         citations[path] = Citation(path=path, text=" ".join(w.text for w in best.words), bbox=best.bbox)
-        item = _item_index(path)
-        if item is not None and _field(path) == "description":
-            rows[item] = best.bbox
+        row = _row(path)
+        if row is not None and _field(path) == "description":
+            rows[row] = best.bbox
     return citations
 
 
@@ -89,7 +96,7 @@ def _candidates(path: str, value: Any, pages: list[Page]) -> list[_Candidate]:
         return out
 
     text = str(value)
-    is_date = _field(path) == "invoice_date" and re.fullmatch(r"\d{4}-\d{2}-\d{2}", text)
+    is_date = _is_date_field(path) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", text) is not None
     is_code = " " not in text.strip() and any(ch.isdigit() for ch in text)
     n = len(text.split())
     sizes = range(1, 5) if is_date else range(max(1, n - 1), n + 3)
@@ -117,11 +124,11 @@ def _candidates(path: str, value: Any, pages: list[Page]) -> list[_Candidate]:
 # ---------------------------------------------------------------- choosing between candidates
 
 
-def _score(c: _Candidate, path: str, pages: list[Page], claimed: set, rows: dict[int, BBox]) -> float:
+def _score(c: _Candidate, path: str, pages: list[Page], claimed: set, rows: dict[tuple[str, int], BBox]) -> float:
     score = c.base
     if c.keys & claimed:
         score -= 60  # already the source of another value
-    item = _item_index(path)
+    item = _row(path)
     field = _field(path)
     if item is not None and field != "description" and item in rows:
         score += 50 if same_row(c.bbox, rows[item]) else -30
@@ -134,8 +141,10 @@ def _score(c: _Candidate, path: str, pages: list[Page], claimed: set, rows: dict
             score -= 40
     if field == "total":
         score += 5 * c.bbox.y0  # grand totals sit low on the page
-    if item is not None and field == "amount":
-        score += 2 * c.bbox.x0  # when quantity is 1, price and amount print the same number: amount is the right one
+    if item is not None and field in ("amount", "balance"):
+        # when quantity is 1, price and amount print the same number: amount is the right one (and a statement's
+        # running balance is its rightmost column)
+        score += 2 * c.bbox.x0
     if item is not None and field == "unit_price":
         score -= 2 * c.bbox.x0
     return score - 0.1 * len(c.words)  # prefer the tightest match
@@ -160,9 +169,15 @@ def _field(path: str) -> str:
     return path.rsplit(".", 1)[-1]
 
 
-def _item_index(path: str) -> int | None:
-    m = re.match(r"line_items\[(\d+)\]", path)
-    return int(m.group(1)) if m else None
+def _row(path: str) -> tuple[str, int] | None:
+    """("line_items", 2) for "line_items[2].amount"; None for a value outside a table."""
+    m = re.match(r"(\w+)\[(\d+)\]", path)
+    return (m.group(1), int(m.group(2))) if m else None
+
+
+def _is_date_field(path: str) -> bool:
+    field = _field(path)
+    return field == "date" or field.endswith("_date") or field.startswith("period_")
 
 
 def _priority(path: str) -> tuple[int, str]:
@@ -170,9 +185,9 @@ def _priority(path: str) -> tuple[int, str]:
     field = _field(path)
     if field == "description":
         rank = 0
-    elif path.startswith("line_items"):
+    elif "[" in path:
         rank = 1
-    elif field in ("subtotal", "cgst", "sgst", "igst", "total"):
+    elif field in ("subtotal", "cgst", "sgst", "igst", "total", "opening_balance", "closing_balance"):
         rank = 3
     else:
         rank = 2

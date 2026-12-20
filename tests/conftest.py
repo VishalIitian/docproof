@@ -61,6 +61,46 @@ def injection_pdf(tmp_path: Path) -> Path:
     return path
 
 
+STATEMENT_LINES = [
+    (72, 740, "Kaveri Co-operative Bank"), (72, 720, "Statement of Account"),
+    (72, 700, "Account holder: Meera Joshi"), (72, 685, "Account No: XXXXXX4321"),
+    (72, 670, "Period: 01/03/2026 to 31/03/2026"),
+    (72, 640, "Opening Balance"), (450, 640, "10,000.00"),
+    (72, 620, "Date"), (140, 620, "Description"), (330, 620, "Debit"), (400, 620, "Credit"), (480, 620, "Balance"),
+    (72, 600, "02/03/2026"), (140, 600, "Salary March"), (400, 600, "50,000.00"), (480, 600, "60,000.00"),
+    (72, 585, "05/03/2026"), (140, 585, "Rent transfer"), (330, 585, "25,000.00"), (480, 585, "35,000.00"),
+    (72, 570, "12/03/2026"), (140, 570, "Grocery store"), (330, 570, "2,500.00"), (480, 570, "32,500.00"),
+    (72, 555, "20/03/2026"), (140, 555, "Electricity bill"), (330, 555, "1,500.00"), (480, 555, "31,000.00"),
+    (72, 520, "Closing Balance"), (450, 520, "31,000.00"),
+]
+
+AGREEMENT_LINES = [
+    (72, 740, "RENT AGREEMENT"),
+    (72, 715, "This agreement is made on 1 April 2026 between Ramesh Kulkarni,"),
+    (72, 700, "the Owner, and Priya Nair, the Tenant, for Flat 302, Kothrud, Pune."),
+    (72, 675, "1. The monthly rent is Rs. 25,000 payable on or before"),
+    (72, 660, "the 5th of every month."),
+    (72, 640, "2. The tenant shall pay a security deposit of Rs. 1,50,000,"),
+    (72, 625, "refundable at the end of the term."),
+    (72, 605, "3. The term of this agreement is eleven months from 1 April 2026."),
+    (72, 585, "4. Either party may end this agreement with two months notice."),
+]
+
+
+@pytest.fixture
+def statement_pdf(tmp_path: Path) -> Path:
+    path = tmp_path / "statement.pdf"
+    path.write_bytes(make_pdf(STATEMENT_LINES))
+    return path
+
+
+@pytest.fixture
+def agreement_pdf(tmp_path: Path) -> Path:
+    path = tmp_path / "agreement.pdf"
+    path.write_bytes(make_pdf(AGREEMENT_LINES))
+    return path
+
+
 @pytest.fixture
 def photo(tmp_path: Path) -> Path:
     path = tmp_path / "photo.jpg"

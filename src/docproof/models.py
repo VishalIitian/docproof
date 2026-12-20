@@ -1,5 +1,9 @@
 """Data shared by every stage.
 
+A document is one of three types. Invoices and bank statements have a fixed schema with arithmetic that code can
+check; anything else (a rent agreement, an offer letter, a policy) gets a title, a summary and key facts, each with
+the exact words on the page that state it. Custom fields (fields.py) and questions (rag.py) work on every type.
+
 Boxes are normalized to the page: (0, 0) is the top-left corner and (1, 1) the bottom-right, so they don't depend
 on the DPI a page was rendered at. Fields are referred to by path: "total", "line_items[2].amount".
 """
@@ -70,6 +74,45 @@ class Invoice(BaseModel):
     total: float | None = Field(None, description="Grand total payable")
 
 
+class Transaction(BaseModel):
+    date: str | None = Field(None, description="ISO 8601 date, YYYY-MM-DD")
+    description: str = Field(description="the narration as printed")
+    debit: float | None = Field(None, description="money out (withdrawal), as a positive number")
+    credit: float | None = Field(None, description="money in (deposit), as a positive number")
+    balance: float | None = Field(None, description="the running balance printed on the row")
+
+
+class BankStatement(BaseModel):
+    bank_name: str | None = None
+    account_holder: str | None = None
+    account_number: str | None = Field(None, description="as printed (often partly masked)")
+    period_start: str | None = Field(None, description="ISO 8601 date, YYYY-MM-DD")
+    period_end: str | None = Field(None, description="ISO 8601 date, YYYY-MM-DD")
+    currency: str | None = Field(None, description="ISO 4217 code, for example INR")
+    opening_balance: float | None = None
+    closing_balance: float | None = None
+    transactions: list[Transaction] = Field(default_factory=list)
+
+
+DocType = Literal["invoice", "bank_statement", "other"]
+DOC_TYPES: tuple[DocType, ...] = ("invoice", "bank_statement", "other")
+
+
+class KeyFact(BaseModel):
+    label: str = Field(description="what the fact is, for example 'Monthly rent' or 'Notice period'")
+    value: str = Field(description="the value as printed")
+    quote: str = Field(description="the words on the page that state it, copied exactly, at most about 25 words")
+    page: int = Field(description="1-based page number of the quote")
+
+
+class Overview(BaseModel):
+    """The first read of any document: what it is, and the facts that matter in it."""
+    doc_type: DocType
+    title: str = Field(description="a short title, for example 'Rent agreement, Flat 302, Pune'")
+    summary: str = Field(description="two or three sentences on what the document says")
+    key_facts: list[KeyFact] = Field(description="the facts a reader would look for, at most 12")
+
+
 # ---------------------------------------------------------------- what we return
 
 Confidence = Literal["high", "medium", "low"]
@@ -104,6 +147,21 @@ class Usage(BaseModel):
                      cost_usd=sum(costs) if costs else None, seconds=self.seconds + other.seconds)
 
 
+class QuoteMatch(BaseModel):
+    """Where a quote was found on the page (see quotes.py)."""
+    page: int
+    text: str  # the words on the page that matched
+    score: float  # 0-100, how closely they match the quote
+    boxes: list[BBox]  # one box per printed line the quote spans
+
+    @property
+    def bbox(self) -> BBox:
+        box = self.boxes[0]
+        for b in self.boxes[1:]:
+            box = box.union(b)
+        return box
+
+
 class Duplicate(BaseModel):
     """An earlier stored invoice that this one may repeat."""
     document_id: str
@@ -114,7 +172,12 @@ class Duplicate(BaseModel):
 
 
 class ExtractionResult(BaseModel):
-    invoice: Invoice
+    doc_type: DocType = "invoice"  # results stored before other types existed are invoices
+    title: str | None = None
+    summary: str | None = None
+    key_facts: list[KeyFact] = Field(default_factory=list)  # their citations are "key_facts[i]"
+    invoice: Invoice | None = None
+    statement: BankStatement | None = None
     citations: dict[str, Citation] = Field(default_factory=dict)
     checks: list[CheckResult] = Field(default_factory=list)
     confidence: dict[str, Confidence] = Field(default_factory=dict)
@@ -129,10 +192,21 @@ class ExtractionResult(BaseModel):
     corrected: list[str] = Field(default_factory=list)  # paths a person changed (see corrections.py)
     review_status: str | None = None  # filled in by Store.get: pending, not_needed, approved or rejected
 
+    @property
+    def data(self) -> Invoice | BankStatement | None:
+        """The typed data of an invoice or bank statement; None for other documents."""
+        if self.doc_type == "invoice":
+            return self.invoice
+        if self.doc_type == "bank_statement":
+            return self.statement
+        return None
 
-def flatten(invoice: Invoice) -> dict[str, Any]:
-    """{path: value} for every non-null scalar in the invoice, e.g. {"total": 1575.0, "line_items[0].amount": 500.0}."""
+
+def flatten(data: BaseModel | None) -> dict[str, Any]:
+    """{path: value} for every non-null scalar, e.g. {"total": 1575.0, "line_items[0].amount": 500.0}."""
     out: dict[str, Any] = {}
+    if data is None:
+        return out
 
     def walk(value: Any, path: str) -> None:
         if isinstance(value, BaseModel):
@@ -144,5 +218,5 @@ def flatten(invoice: Invoice) -> dict[str, Any]:
         elif value is not None:
             out[path] = value
 
-    walk(invoice, "")
+    walk(data, "")
     return out

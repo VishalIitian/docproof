@@ -21,8 +21,10 @@ def test_end_to_end_with_citations_checks_and_no_review(invoice_pdf):
     assert result.confidence["total"] == "high"
     assert not result.needs_review, result.review_reasons
     # the model saw the page image and the text layer
-    name, parts = llm.calls[0]
-    assert name == "invoice" and any(isinstance(p, ImagePart) for p in parts)
+    # first the read that decides the type, then the invoice extraction
+    assert [name for name, _ in llm.calls] == ["overview", "invoice"]
+    name, parts = llm.calls[1]
+    assert any(isinstance(p, ImagePart) for p in parts)
     assert any(isinstance(p, str) and "Grand Total" in p for p in parts)
 
 

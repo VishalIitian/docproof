@@ -9,12 +9,13 @@ from __future__ import annotations
 from pathlib import Path
 
 from . import duplicates, guardrails, pipeline, rag
-from .models import ExtractionResult
+from .models import DocType, ExtractionResult
 from .providers import LLM, get_llm
 from .store import Store, file_sha256
 
 
-def process(path: str | Path, store: Store, llm: LLM | None = None, filename: str | None = None) -> ExtractionResult:
+def process(path: str | Path, store: Store, llm: LLM | None = None, filename: str | None = None,
+            doc_type: DocType | None = None) -> ExtractionResult:
     sha = file_sha256(path)
     existing = store.find_by_hash(sha)
     if existing:
@@ -22,8 +23,9 @@ def process(path: str | Path, store: Store, llm: LLM | None = None, filename: st
         assert result is not None
         return result
     llm = llm or get_llm()
-    result, pages = pipeline.run(path, llm=llm)
-    result.duplicates = duplicates.find(store, result.invoice)
+    result, pages = pipeline.run(path, llm=llm, doc_type=doc_type)
+    if result.invoice is not None:
+        result.duplicates = duplicates.find(store, result.invoice)
     guardrails.finalize_review(result)
     doc_id = store.save(result, pages, filename or Path(path).name, sha, source=path)
     result.document_id = doc_id
