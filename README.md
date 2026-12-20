@@ -1,73 +1,102 @@
 # docproof
 
-Read Indian GST invoices (PDFs, scans, phone photos) with a vision model, and **don't trust the answer blindly**:
-every value is found on the page and boxed, the arithmetic and GSTINs are checked, uncertain invoices and possible
-duplicates go to a review queue where a person corrects and approves them, and you can ask questions across all of
-them with cited, computed-in-code answers. Every correction is recorded and becomes eval data.
+Ask questions about your documents (PDFs, scans, phone photos) and get answers where **every sentence is proven on
+the page**. Each quote is looked for on the page and boxed, every number in an answer must be printed in its quote,
+and anything that can't be proven is marked "not proven" instead of reading like the rest. Pull chosen fields out of
+many documents into one table, each value proven the same way. Invoices and bank statements also get their
+arithmetic checked (GST, GSTIN checksums, running balances), a review queue, and Excel and Tally export.
 
 ```
-$ docproof extract invoice.pdf          → JSON, with a source box and a confidence level for every value
-$ docproof ask "How much did we pay Bluefin in March?"
-  We paid INR 1,23,726.00 across 1 invoice [S1] ...
-$ docproof serve                         → web page: upload, see the boxes, review, ask
-$ docproof mcp                           → the same as tools for Claude Desktop / Claude Code
+$ docproof extract lease.pdf
+  → type detected (invoice, bank statement or other); title, summary and key facts, each proven on the page
+$ docproof ask "How much notice does the tenant need to give?" --doc 1fd9d73fb4b4
+  The tenant must give two months' notice to end the rent agreement.
+      ✓ verified (S2 p1)
+  Verified: every claim's quote is on the page, and its numbers are in the quote.
+$ docproof fields extract rent_agreement --all  → rent, deposit, notice period... for every agreement, each value
+                                                  verified or flagged; then `fields export` to Excel
+$ docproof ask "How much did we pay Bluefin in March?"  → summed in code over the stored invoices
+$ docproof serve                                → web page: upload, ask, see each quote boxed on the page
+$ docproof mcp                                  → the same as tools for Claude Desktop / Claude Code
 ```
 
-**Results** on 30 synthetic invoices, 703 fields ([details](evals/README.md)):
+## Results
+
+All test documents are made up and drawn by code, so every right answer is known ([details](evals/README.md)).
+
+**Any document**: 14 documents (rent agreements, a 10-page lease, offer letters, insurance schedules, a loan
+agreement, minutes, bank statements; 5 of them scans or photos) plus 3 invoices, with Claude Haiku 5.5
+([report](evals/results/docs-claude-haiku-5-5.md)):
+
+| | |
+|---|---|
+| Type detected | 17 of 17 |
+| Answers where every claim was proven on the page (46 questions) | 44 |
+| Quotes in answers that weren't on the page | 0 of 61 |
+| "Not in the document" when it isn't (14 questions) | 14 |
+| Questions across all 17 documents | 4 of 5 right, the right document found 5 of 5 |
+| Custom field values: verified and right / verified but wrong (82 values) | 74 / **0** |
+| Tampered bank statement | caught when read, and every answer about it says so |
+| Cost of the whole run | $0.08 |
+
+**Invoices**: 30 GST invoices, 703 fields ([report](evals/results/claude-haiku-5-5.md)):
 
 | | Claude Haiku 5.5 | Claude Opus 5.5 |
 |---|---|---|
 | Field accuracy | 99.7% | 100% |
-| Citations on the right spot | 94% | 94% |
+| Values boxed on the right spot | 94% | 94% |
 | Wrong values caught by checks or low confidence | 2 of 2 | (none wrong) |
 | Tampered total / prompt injection flagged | ✅ / ✅ | ✅ / ✅ |
+| Questions over all 30 (totals, rankings, lists, lookups) | 13 of 13 | |
 | Cost per invoice | $0.0008 | $0.025 |
 
-Question answering, 13 questions over the same invoices (totals, rankings, averages, item lists, lookups, questions
-with no answer): **13 of 13** right with Haiku 5.5, about a cent in all ([details](evals/results/rag-claude-haiku-5-5.md)).
+## Why not just paste it into ChatGPT?
 
-## Why not just paste invoices into ChatGPT?
+For one short document, you can: the model reads it just as well. We ran the same model (Haiku 5.5) both ways on the
+same pages and questions, asking the chat to quote the sentence behind its answer
+([script](evals/doc_eval.py), [invoice version](evals/vs_chat.py)):
 
-For a few invoices, you can: the model reads them just as well. We measured the same model (Haiku 5.5) both ways on
-the 30 dummy invoices: upload each with a plain request and keep the replies, versus docproof
-([script](evals/vs_chat.py), [full results](evals/results/vs-chat-claude-haiku-5-5.md)).
-
-| | Chat, replies saved | docproof |
+| | Chat | docproof |
 |---|---|---|
-| Questions across all 30 invoices (sums, counts, top supplier) | 5 of 5 | 5 of 5 |
-| Prompt injection ignored and pointed out | yes | yes |
-| Tampered total noticed | in 1 of 2 runs | every run (a check in code) |
-| Misread GSTINs noticed | 0 of 2 | 2 of 2 (checksum) |
-| Grand total shown on the page | 11 of 28 (model asked for a box) | 24 of 28 |
-| Saved data | prose, dates in 3 formats | database rows: ISO dates, numbers |
-| Cost of the run | $0.050 | $0.030 |
+| Right answers, one document at a time | 46 of 46 | 45 of 46 (44 fully proven) |
+| Quotes that were really on the page | 68 of 68 | 61 of 61 |
+| Is each quote and number checked? | no: a wrong quote looks like a right one | yes, in code; a failed claim says "not proven" |
+| Tampered statement: warned in answers about it | 1 of 3 | 3 of 3 |
+| Misread GSTINs on invoice photos noticed | 0 of 2 | 2 of 2 (checksum) |
+| A question across many stored documents | paste them all in again | search finds the document (5 of 5) |
+| A table of fields from many documents | copy by hand | `fields export`, each value proven |
 
-So the difference isn't reading. It's the things a model can't do for itself: notice its own misreads, behave the
-same way every time, show where each value came from, and turn a pile of bills into data you can query and export
-without copying anything by hand. The gap grows with volume; at 30 invoices the chat way still works.
+So the difference isn't the model's reading. On these short, clean documents the chat quoted correctly every time.
+The difference is that docproof doesn't ask you to trust it. It checks every quote and number, shows where each one
+is on the page, and flags what it couldn't prove. It also does the things a chat can't: keep a library you can
+search and query, compute totals in code, catch a statement whose balances don't add up before anyone asks, and turn
+a pile of documents into rows you can export.
 
 ## What's inside
 
 | Piece | What it does | Where |
 |---|---|---|
-| Vision extraction | page images (+ the PDF's text layer) → a strict JSON schema; one retry on broken output | `llm.py`, `providers.py` |
-| Grounding (citations) | finds each value among the page's words and takes its box from there; the model never outputs coordinates | `grounding.py` |
-| OCR | Tesseract for scans and photos, after evening out lighting and straightening the tilt | `ocr.py` |
-| Checks + confidence | line items add up, tax adds up, CGST = SGST, GSTIN checksum; high / medium / low per field | `checks.py` |
-| Guardrails | file-type sniffing and size/page limits, prompt-injection scan, sanity checks, PII masked in logs, review queue | `guardrails.py` |
-| Duplicates | the same bill arriving again as a different file (same seller + invoice number, or same seller + date + total) goes to review | `duplicates.py` |
-| Corrections | a person fixes a value: re-checked, found on the page, recorded in an audit trail, approved again; approved invoices become eval labels | `corrections.py` |
-| Storage | SQLite: invoices, line items, page images, a full-text index and embeddings | `store.py` |
-| RAG | question → query plan → SQL for totals, averages, per-supplier/month breakdowns and item questions (computed in code) or hybrid search (BM25 + embeddings, rank fusion) → cited answer | `rag.py` |
-| Export | Excel (invoices + line items), CSV, and Tally XML (supplier ledgers and purchase vouchers) | `export.py` |
-| Web + API | FastAPI with optional API key; a single-page UI with boxes, review buttons, export and an ask box | `server.py`, `static/` |
-| MCP server | `extract_invoice`, `ask_invoices`, `search_invoices`, `list_invoices`, `review_queue` | `mcp_server.py` |
-| Evals | synthetic invoices with known answers; scorers for extraction and for question answering; a chat-app comparison | `evals/` |
+| First read | page images (+ the PDF's text layer) → the type, a title, a summary and key facts, each with the quote that states it | `llm.py`, `pipeline.py` |
+| Typed extraction | invoices and bank statements → strict JSON schemas; one retry on broken output | `llm.py`, `providers.py` |
+| Quote checking | finds a quote among the page's words (fuzzy, in reading order), returns its boxes; checks a claim's numbers are in it | `quotes.py` |
+| Grounding | finds each invoice or statement value on the page and takes its box from there; the model never outputs coordinates | `grounding.py` |
+| OCR | Tesseract for scans and photos, after evening out the lighting and straightening the tilt | `ocr.py` |
+| Checks | invoices: items and tax add up, CGST = SGST, GSTIN checksum; statements: opening + credits − debits = closing, every running balance, dates in order | `checks.py` |
+| Guardrails | file-type sniffing, size and page limits, prompt-injection scan, sanity checks, PII masked in logs, review queue | `guardrails.py` |
+| Answers | question → query plan → totals computed in code over invoices or bank transactions, or hybrid search (BM25 + embeddings) → an answer in claims, each with quotes, each checked | `rag.py` |
+| Custom fields | your fields or a template (rent agreement, offer letter, insurance policy, loan agreement) → one value per field, each with its quote, verified or flagged | `fields.py` |
+| Duplicates | the same invoice arriving again as a different file goes to review | `duplicates.py` |
+| Corrections | a person fixes an invoice or statement value: re-checked, found on the page, recorded, approved again; approved invoices become eval labels | `corrections.py` |
+| Storage | SQLite: documents, invoices, statements, field values, page images, a full-text index and embeddings | `store.py` |
+| Export | Excel and CSV (invoices, line items, statements, transactions, field tables), Tally XML | `export.py`, `fields.py` |
+| Web + API | FastAPI with an optional API key; one page to upload, ask, extract fields, review and export | `server.py`, `static/` |
+| MCP server | `extract_document`, `ask_documents`, `extract_fields`, `list_field_templates`, `search_documents`, `list_documents`, `review_queue` | `mcp_server.py` |
+| Evals | made-up documents with known answers; scorers for reading, answers, fields and the chat-app comparison | `evals/` |
 
 How the pieces fit, and why each design choice was made: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-Everything in one place (features, the ChatGPT comparison, every eval, design decisions, resume bullets and
-interview questions): [docs/GUIDE.md](docs/GUIDE.md).
+Everything in one place (features, the chat comparison, every eval, design decisions, resume bullets and interview
+questions): [docs/GUIDE.md](docs/GUIDE.md).
 
 ## Setup
 
@@ -82,59 +111,73 @@ uv sync
 Then one of these for the model:
 
 ```bash
-export FASTROUTER_API_KEY=...   # FastRouter (OpenAI-compatible gateway): extraction + embeddings
+export FASTROUTER_API_KEY=...   # FastRouter (OpenAI-compatible gateway): reading + embeddings
 # or
-ant auth login                  # Anthropic directly (or export ANTHROPIC_API_KEY=...): extraction; search is keyword-only
+ant auth login                  # Anthropic directly (or export ANTHROPIC_API_KEY=...): reading; search is keyword-only
 ```
 
 Keep keys in your shell or a `.env` you load yourself; never commit them.
 
 ```bash
-uv run docproof extract path/to/invoice.pdf          # stores it too; --no-store to skip
-uv run docproof extract scan.jpg --model claude-haiku-5-5
-uv run docproof ask "Which invoices included office chairs?"
-uv run docproof list
+uv run docproof extract agreement.pdf                # detects the type and stores it; --type to say it, --no-store to skip
+uv run docproof extract statement.jpg --type bank_statement
+uv run docproof ask "When can the tenant leave?" --doc <document-id>   # repeat --doc for several; none for all
+uv run docproof ask "How much went to rent this year?" --strict        # leave out claims that weren't proven
+uv run docproof fields templates
+uv run docproof fields extract rent_agreement --all  # or name document ids
+uv run docproof fields extract --field "rent:money:monthly rent" --field "lock_in:text:lock-in period" <id> <id>
+uv run docproof fields export rent_agreement --out agreements.xlsx
+uv run docproof list --type other                    # or invoice, bank_statement
 uv run docproof review
 uv run docproof correct <document-id> total=1575 seller_gstin=27AAPFU0939F1ZV --note "checked the PDF"
-uv run docproof approve <document-id>                  # or --reject
-uv run docproof corrections                            # what people fixed, and how often the model was right
-uv run docproof export --format xlsx --out invoices.xlsx   # or csv, csv-items, tally, tally-ledgers
+uv run docproof approve <document-id>                # or --reject
+uv run docproof export --format xlsx --out invoices.xlsx   # or csv, csv-items, xlsx-statements, csv-transactions, tally
 uv run docproof serve                                # http://127.0.0.1:8000
-uv run pytest -q                                        # 105 tests, no network or key needed
+uv run pytest -q                                     # 136 tests, no network or key needed
 ```
+
+### How an answer is proven
+
+The model answers in claims, one fact each, and for each fact gives the source and the exact words that state it.
+Then code checks every claim:
+
+- **verified**: each quote was found on the page (fuzzy score ≥ 90, so spacing and punctuation don't matter), and
+  every number in the claim is printed in its quotes;
+- **computed**: the figures came from code (sums, counts, the largest payment), not from the model;
+- **extracted**: quoted from an invoice's or statement's fields, which were themselves found on the page and checked;
+- **weak**: the quote is only roughly on the page;
+- **not proven**: a quote isn't on the page, or the claim has a number its quotes don't (a year printed on the quoted
+  page is allowed: "the closing balance for April 2026").
+
+The web page shows each claim with its status; click its source and the page opens with the quote boxed. `--strict`
+(or "proven only") leaves unproven claims out. The model is told never to do arithmetic: totals over invoices or bank
+transactions are computed in code and handed to it.
 
 ### Review, corrections and the feedback loop
 
-An invoice goes to review when a check fails, a value can't be found on the page, the page holds text aimed at the AI,
-or it may be a **duplicate**: an earlier invoice from the same seller with the same number, or the same date and total
-(caught even when the copy is a different file, like a photo of a PDF you already have).
+A document goes to review when a check fails (an invoice's tax doesn't add up, a statement's running balance
+breaks), a value can't be found on the page, most of its key facts can't be found (a poor scan), the page holds
+text aimed at the AI, or it may be a **duplicate** invoice: an earlier one from the same seller with the same
+number, or the same date and total. Answers built on a document waiting for review say so.
 
-On the web page, open it, click **Correct values**, fix what's wrong, **Save**, then **Approve**. Each correction:
-
-- is checked (numbers must be numbers, dates YYYY-MM-DD) and looked for on the page, and every check runs again
-- is recorded with the old value, the new value, the time and your note (`GET /api/documents/{id}/corrections`)
-- puts the invoice back in review until someone approves it, even if it was approved before
-- updates the search index, the answers and the exports
+On the web page, open it, click **Correct values**, fix what's wrong, **Save**, then **Approve**. Each correction is
+checked and looked for on the page, every check runs again, it's recorded with the old value, the new value, the
+time and your note, and the document goes back to review until someone approves it.
 
 The corrections are also the most useful data the project collects: each one is a measured model error.
-`docproof corrections` shows which fields get fixed most and how often the model was right on the invoices people
-approved, and `docproof corrections --export-labels evals/real` turns approved invoices into an eval set
-(`uv run python evals/run_eval.py --set evals/real`). That's how the evals move from synthetic invoices to your own,
-without labeling anything by hand. `evals/real/` is gitignored: it holds real documents.
+`docproof corrections` shows which fields get fixed most, and `docproof corrections --export-labels evals/real` turns
+approved invoices into an eval set. `evals/real/` is gitignored: it holds real documents.
 
 ### Getting the data out
 
-- **Excel** (`--format xlsx`): an Invoices sheet and a Line items sheet, real dates and numbers, one row per
-  invoice with its review status. Rejected invoices are left out. Also `csv` and `csv-items`.
-- **Tally** (Tally Prime, XML import via Gateway of Tally → Import): first `--format tally-ledgers` (a ledger per
-  supplier, under Sundry Creditors), then `--format tally` (a purchase voucher per invoice: the supplier is credited
-  the total against the bill number; purchase, input CGST/SGST/IGST and any round-off are debited). Only invoices
-  that passed their checks or that you approved are included, and only if they balance; skipped ones are listed.
-  Your company needs ledgers named Purchase, Input CGST, Input SGST, Input IGST and Round Off, or name yours:
-  `--ledger purchase="Purchase @ 18%" --ledger igst="IGST Input"`.
-
-The Tally files follow Tally's XML import format but haven't been imported into a real Tally yet: **try them in a test
-company first.** Every export is also on the web page and at `GET /api/export?format=...`.
+- **Field tables** (`fields export`): one row per document, one column per field, and an Evidence sheet with each
+  value's quote, page and status. Values that need checking are listed per row.
+- **Excel** (`--format xlsx`): Invoices and Line items sheets, real dates and numbers. `xlsx-statements`: Statements
+  and Transactions sheets. Also `csv`, `csv-items`, `csv-transactions`. Rejected documents are left out.
+- **Tally** (Tally Prime XML import): `--format tally-ledgers` (a ledger per supplier), then `--format tally` (a
+  purchase voucher per invoice). Only invoices that passed their checks or that you approved, and only if they
+  balance. These follow Tally's import format but haven't been imported into a real Tally yet: **try them in a test
+  company first.**
 
 ### Use it from Claude (MCP)
 
@@ -143,7 +186,8 @@ claude mcp add docproof -e FASTROUTER_API_KEY=$FASTROUTER_API_KEY \
   -- uv --directory "$PWD" run docproof mcp
 ```
 
-Then ask Claude things like "extract ~/Downloads/invoice.pdf and tell me if anything looks off".
+Then ask Claude things like "read ~/Downloads/lease.pdf and tell me the lock-in period and the notice period".
+`ask_documents` returns each claim with its status, so Claude can tell you what was proven.
 
 ### Settings
 
@@ -167,14 +211,16 @@ src/docproof/
   ingest.py        file → page images + text-layer words
   ocr.py           words for scans and photos (cleanup, deskew, Tesseract)
   providers.py     model clients: FastRouter, Anthropic, and a fake for tests
-  llm.py           the extraction prompt and schema
-  grounding.py     values → boxes on the page
-  checks.py        arithmetic and GST checks, confidence tiers
+  llm.py           the prompts and schemas: first read, invoice, bank statement
+  quotes.py        finding quotes on the page; checking a claim's numbers
+  grounding.py     invoice and statement values → boxes on the page
+  checks.py        invoice and statement checks, confidence tiers
   guardrails.py    input limits, injection scan, sanity checks, PII masking, review reasons
   pipeline.py      runs the stages in order
-  store.py         SQLite: documents, invoices, chunks, full-text and vector search
-  rag.py           query planning, hybrid retrieval, cited answers
-  service.py       extract + store + index, with de-duplication
+  store.py         SQLite: documents, invoices, statements, field values, chunks, full-text and vector search
+  rag.py           query planning, totals in code, hybrid retrieval, answers in checked claims
+  fields.py        custom fields and templates, verified values, field tables
+  service.py       read + store + index, with de-duplication
   duplicates.py    the same invoice arriving as a different file
   corrections.py   human fixes: re-check, audit trail, feedback stats, eval labels
   export.py        Excel, CSV and Tally XML
@@ -182,26 +228,27 @@ src/docproof/
   static/          the web page
   mcp_server.py    MCP tools
   cli.py           the `docproof` command
-evals/             generate.py (synthetic invoices), run_eval.py (extraction), rag_eval.py (questions),
-                   vs_chat.py (vs a chat app), labels/, results/
+evals/             generate.py and generate_docs.py (made-up test documents), run_eval.py (invoice extraction),
+                   rag_eval.py (invoice questions), doc_eval.py (any document), vs_chat.py, labels/, results/
 tests/             unit and end-to-end tests with a fake model
 ```
 
 ## Limits
 
-- Tested on synthetic invoices from two layouts. Real invoices (handwriting, stamps, wrapped tables, many pages) will
-  be harder; measure on real ones you're allowed to use before relying on it.
-- Single-user: there are no accounts or per-user document access. Anyone with the API key sees every invoice.
-- Phone photos: OCR still misses about a third of the values on hard photos, so those invoices often go to review
-  even when the model read them right.
-- Corrections change values but can't add or remove line items.
-- The duplicate check matches sellers by GSTIN or name: a copy where both were misread would slip through.
-- The Tally export hasn't been imported into a real Tally yet, and it books each invoice to one purchase ledger
-  (no per-item stock entries or per-rate ledgers).
+- Tested on made-up documents from a few layouts. Real ones (handwriting, stamps, long scanned contracts, wrapped
+  tables) will be harder; measure on real ones you're allowed to use before relying on it.
+- The number check proves a claim's numbers are printed in its quote, not that each is attributed right: a claim
+  that swapped two numbers from the same quoted line would pass. Quotes are kept to the line that states the fact.
+- Key facts and answers about documents other than invoices and statements have no arithmetic to check: they are
+  proven by their quotes alone.
+- Single-user: there are no accounts or per-user document access. Anyone with the API key sees every document.
+- Phone photos: OCR can misread characters ("1,60.000"), and then the claim is flagged rather than proven.
+- Corrections work on invoices and bank statements, and can't add or remove rows.
+- The Tally export hasn't been imported into a real Tally yet.
 
 ## Credits
 
-Built with the help of Claude Code.
+Built with Claude Code as a pair programmer.
 
 ## License
 
