@@ -27,5 +27,5 @@
 | Batch API for bulk uploads | half the price for jobs that can wait |
 | Import the Tally export into a real Tally Prime test company | the XML follows the format but is untested there |
 | GSTR-2B reconciliation (match invoices against the GST portal's list) | input tax credit is only valid if the supplier filed |
-| Zoomed re-reads where two reads must agree (as ReadAnyDoc does) | fix doubtful values like misread GSTINs instead of only flagging them |
+| Zoomed re-reads where two reads must agree | fix doubtful values like misread GSTINs instead of only flagging them |
 | A stronger model for handwritten pages | small shops' bills are often handwritten |

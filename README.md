@@ -201,9 +201,7 @@ tests/             unit and end-to-end tests with a fake model
 
 ## Credits
 
-The idea of grounding every extracted value to a box on the page is inspired by
-[ReadAnyDoc](https://github.com/arpitpatel25/ReadAnyDoc) (Apache-2.0). No code was copied from it. Built with the
-help of Claude Code.
+Built with the help of Claude Code.
 
 ## License
 

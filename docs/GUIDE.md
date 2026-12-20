@@ -200,26 +200,6 @@ Each risk below has a defence in code and, where possible, a test that proves it
 | Answers that make things up | The answer may only use the sources given; citations to sources that weren’t given are dropped; “nothing found” is a valid answer | `rag.py` |
 | Exposure | The server listens on 127.0.0.1 only unless told otherwise; an optional Bearer API key | `server.py` |
 
-## Compared with ReadAnyDoc
-
-invoicelens took one idea from [ReadAnyDoc](https://github.com/arpitpatel25/ReadAnyDoc) (Apache-2.0): tie every extracted value to its place on the page. No code was copied, and the README credits it. ReadAnyDoc is a general document reader; invoicelens is narrower and goes deeper for one job.
-
-|  | ReadAnyDoc | invoicelens |
-| --- | --- | --- |
-| Scope | Any document: PDFs, Office files, emails, forms | Indian GST invoices |
-| Reading | Layout model, block types, tables, markdown output | Vision model to a strict invoice schema |
-| Hard cases | Zoomed re-reads where two reads must agree; handwriting sent to a stronger model | OCR cleanup for scans and photos |
-| Checks | Table checks, form fields | GST maths, CGST = SGST, GSTIN checksum |
-| After extraction | An API returns the result | Storage, review queue, corrections with audit trail, duplicate check, Excel and Tally export |
-| Questions across documents | No | Yes, with totals computed in code |
-| Scale features | Async jobs, webhooks, Docker, LangChain and LlamaIndex integrations | Single server, SQLite |
-
-Their own measurement agrees with ours: on invoices, a plain model finds about 99.8% of values, the same as their engine. The value is in citations, structure and checks, not in reading better.
-
-**Worth borrowing next:** zoomed re-reads, to fix doubtful values such as a misread GSTIN instead of only flagging them; and a stronger model for handwritten bills.
-
-**How to say it in an interview:** “I took the grounding idea from an open-source parser, credited it, and built a narrower product around it: GST-specific checks, a review workflow and accounting exports.”
-
 ## Limits and what’s next
 
 The project is feature-complete for a resume; its biggest gap is that nothing has been measured on real invoices yet. Knowing these limits and saying them first reads as maturity in an interview.
