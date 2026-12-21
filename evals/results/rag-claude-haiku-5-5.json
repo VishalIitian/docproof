@@ -3,7 +3,7 @@
     "kind": "total",
     "q": "What is the combined total of all invoices from Bluefin Office Supplies?",
     "correct": true,
-    "answer": "Invoice BL-2889 from Bluefin Office Supplies has a total of INR 99968.4. Invoice 266/02/26 from Bluefin Office Supplies has a total of INR 123726.0. Invoice 402/09/26 from Bluefin Office Supplies has a total of INR 54736.66. The combined total of the three Bluefin Office Supplies invoices is INR 278431.06. One of the three invoices comes from a document that failed verification and needs review, so the combined total may change once it is checked.",
+    "answer": "The combined total of the three Bluefin Office Supplies invoices is INR 278431.06. One Bluefin Office Supplies invoice has a total of INR 123726.0. Another Bluefin Office Supplies invoice has a total of INR 99968.4. A third Bluefin Office Supplies invoice has a total of INR 54736.66. One of the three invoices is marked as needing review because it failed a check or could not be verified, so the combined total is pending that review.",
     "found": true,
     "intent": "aggregate",
     "group_by": null,
@@ -17,13 +17,13 @@
     },
     "sources": 3,
     "cites_expected": null,
-    "cost_usd": 0.00098938
+    "cost_usd": 0.0010731999999999998
   },
   {
     "kind": "total",
     "q": "What is the combined total of all the invoices?",
     "correct": true,
-    "answer": "The combined total of the 30 matching invoices is 1652288.8. 23 of these 30 invoices come from documents marked as needing review, so the total should be checked before it is relied on.",
+    "answer": "The combined total of the 30 matching invoices is INR 1652288.8. 23 of the 30 invoices are marked as needing review, so this combined total may change once they are checked.",
     "found": true,
     "intent": "aggregate",
     "group_by": null,
@@ -37,13 +37,13 @@
     },
     "sources": 0,
     "cites_expected": null,
-    "cost_usd": 0.0014817499999999998
+    "cost_usd": 0.0014635999999999998
   },
   {
     "kind": "total",
     "q": "How much GST (CGST + SGST + IGST) was charged in total on invoices dated April to June 2026?",
     "correct": true,
-    "answer": "The total GST (CGST, SGST and IGST) charged on the 8 invoices dated April to June 2026 is INR 36014.28. Six of the eight invoices are marked as needing review, so this total is pending review.",
+    "answer": "The total GST (CGST + SGST + IGST) charged on the eight invoices dated April to June 2026 is INR 36014.28. Six of these eight invoices are marked as needing review, so the total should be checked against the original documents before it is relied on.",
     "found": true,
     "intent": "aggregate",
     "group_by": null,
@@ -57,13 +57,13 @@
     },
     "sources": 0,
     "cites_expected": null,
-    "cost_usd": 0.00089605
+    "cost_usd": 0.0010122199999999999
   },
   {
     "kind": "total",
     "q": "What is the combined total of the invoices billed to Harbor Logistics?",
     "correct": true,
-    "answer": "One invoice billed to Harbor Logistics has a total of INR 99968.4. One invoice billed to Harbor Logistics has a total of INR 123726.0. One invoice billed to Harbor Logistics has a total of INR 140864.0. One invoice billed to Harbor Logistics has a total of INR 44839.2. One invoice billed to Harbor Logistics has a total of INR 7851.76. One invoice billed to Harbor Logistics has a total of INR 45343.0. The combined total of the 6 invoices billed to Harbor Logistics is INR 462592.36. 2 of these invoices come from documents marked as needing review, so the combined total is pending verification.",
+    "answer": "Invoice 266/02/26 from Bluefin Office Supplies to Harbor Logistics has a total of INR 123726.0. Invoice BL-2889 from Bluefin Office Supplies to Harbor Logistics has a total of INR 99968.4. Invoice INV/2026-27/0659 from Indigo Tech Services to Harbor Logistics has a total of INR 140864.0. Invoice INV/2026-27/0123 from Northstar Hardware Mart to Harbor Logistics has a total of INR 44839.2. Invoice 535/01/26 from Acme Traders to Harbor Logistics has a total of INR 7851.76. Invoice 265/04/26 from Saffron Textiles to Harbor Logistics has a total of INR 45343.0. The combined total of the 6 invoices billed to Harbor Logistics is INR 462592.36. Two of the six invoices come from documents marked for review, so the combined total may change once they are checked.",
     "found": true,
     "intent": "aggregate",
     "group_by": null,
@@ -77,13 +77,13 @@
     },
     "sources": 6,
     "cites_expected": null,
-    "cost_usd": 0.00130012
+    "cost_usd": 0.002214
   },
   {
     "kind": "count",
     "q": "How many invoices are from Kaveri Electricals?",
     "correct": true,
-    "answer": "There are 5 invoices from Kaveri Electricals. Four of these five invoices come from documents marked NEEDS REVIEW, so their details could not be fully verified.",
+    "answer": "There are 5 invoices from Kaveri Electricals. Four of these five invoices are marked as needing review, so their figures should be checked before relying on them.",
     "found": true,
     "intent": "aggregate",
     "group_by": null,
@@ -97,13 +97,13 @@
     },
     "sources": 0,
     "cites_expected": null,
-    "cost_usd": 0.0008971399999999999
+    "cost_usd": 0.00072594
   },
   {
     "kind": "average",
     "q": "What is the average invoice total from Lotus Stationers?",
     "correct": true,
-    "answer": "The average invoice total from Lotus Stationers across the matching invoices is 82182.99 INR. This average covers 4 invoices from Lotus Stationers. Three of the four invoices in this average need review because they came from documents that failed a check or could not be verified, so the average may change.",
+    "answer": "The average invoice total from Lotus Stationers is INR 82182.99 across the four matching invoices. One Lotus Stationers invoice has a total of INR 27305.25. One Lotus Stationers invoice has a total of INR 43574.16. One Lotus Stationers invoice has a total of INR 172301.36. One Lotus Stationers invoice has a total of INR 85551.2. The invoice totals sum to INR 328731.97. Several of the invoices behind this average are marked as needing review, so the average may change once they are checked. One of the invoices behind this average is billed to a different customer than the others.",
     "found": true,
     "intent": "aggregate",
     "group_by": null,
@@ -115,15 +115,15 @@
       "sum_tax": 33595.97,
       "invoices_pending_review": 3
     },
-    "sources": 0,
+    "sources": 4,
     "cites_expected": null,
-    "cost_usd": 0.00076315
+    "cost_usd": 0.0011297999999999998
   },
   {
     "kind": "ranking",
     "q": "Which supplier has the highest combined invoice total, and what is that total?",
     "correct": true,
-    "answer": "Lotus Stationers has the highest combined invoice total, INR 328731.97 across 4 invoices. The four Lotus Stationers invoices are 745/03/26, INV/2026-27/0083, INV/2026-27/0898 and 419/08/26. Three of the Lotus Stationers invoices, 745/03/26, INV/2026-27/0898 and 419/08/26, are marked as needing review, and so is the combined total that includes them. Of the 30 matching invoices, 23 are pending review, so the ranking may change once they are verified.",
+    "answer": "Lotus Stationers has the highest combined invoice total, at INR 328731.97. Invoice 745/03/26 from Lotus Stationers has a total of INR 27305.25. Invoice INV/2026-27/0083 from Lotus Stationers has a total of INR 43574.16. Invoice 419/08/26 from Lotus Stationers has a total of INR 172301.36. Invoice INV/2026-27/0898 from Lotus Stationers has a total of INR 85551.2. Several of the Lotus Stationers invoices are marked NEEDS REVIEW, and 23 of the 30 matching invoices are pending review, so these totals should be checked before relying on them.",
     "found": true,
     "intent": "aggregate",
     "group_by": "seller",
@@ -187,13 +187,13 @@
     },
     "sources": 4,
     "cites_expected": null,
-    "cost_usd": 0.0024212
+    "cost_usd": 0.0023404700000000003
   },
   {
     "kind": "ranking",
     "q": "In which month of 2026 did we spend the most on invoices, and how much?",
     "correct": true,
-    "answer": "January 2026 had the highest invoice total, at INR 316760.14 across 6 invoices. That figure is the sum of invoice totals, including tax, for January 2026. 23 of the 30 matching invoices are marked as needing review, so these totals may change once they are checked.",
+    "answer": "The month with the highest invoice spend in 2026 was January, with invoice totals of INR 316760.14 across 6 invoices. One of the January 2026 invoices is dated 2026-01-01 from Ganga Packaging Co, to Sunrise Hospitals LLP. Four of the six January 2026 invoices are flagged as needing review, so the January total may change once they are checked. Most of the invoices in the matching set are flagged as needing review, so the monthly totals may change once they are checked.",
     "found": true,
     "intent": "aggregate",
     "group_by": "month",
@@ -267,15 +267,15 @@
         }
       ]
     },
-    "sources": 0,
+    "sources": 1,
     "cites_expected": null,
-    "cost_usd": 0.00175571
+    "cost_usd": 0.00204919
   },
   {
     "kind": "list",
     "q": "List the invoice numbers of all invoices from Saffron Textiles.",
     "correct": true,
-    "answer": "Invoice SA-8778 is from Saffron Textiles. Invoice INV/2026-27/0476 is from Saffron Textiles. Invoice 265/04/26 is from Saffron Textiles. Invoice INV/2026-27/0044 is from Saffron Textiles. There are 4 matching invoices from Saffron Textiles. Three of the four matching invoices (SA-8778, INV/2026-27/0476 and INV/2026-27/0044) come from documents marked NEEDS REVIEW, so they should be checked before relying on them.",
+    "answer": "Invoice SA-8778 is from Saffron Textiles. Invoice INV/2026-27/0476 is from Saffron Textiles. Invoice 265/04/26 is from Saffron Textiles. Invoice INV/2026-27/0044 is from Saffron Textiles. The 4 matching invoices have a combined total of INR 224257.09. The average invoice total is INR 56064.27. Three of the four invoices are marked as needing review, so their figures are not yet verified.",
     "found": true,
     "intent": "list",
     "group_by": null,
@@ -289,13 +289,13 @@
     },
     "sources": 4,
     "cites_expected": null,
-    "cost_usd": 0.0009968499999999999
+    "cost_usd": 0.0011237999999999999
   },
   {
     "kind": "item",
     "q": "Which invoices included cotton fabric? Give their invoice numbers.",
     "correct": true,
-    "answer": "Invoice INV/2026-27/0083 included cotton fabric. Invoice 266/02/26 included cotton fabric. Invoice INV/2026-27/0386 included cotton fabric. Invoice 535/01/26 included cotton fabric. Invoice INV/2026-27/0385 included cotton fabric. Invoice INV/2026-27/0898 included cotton fabric. Invoice NO-1507 included cotton fabric. Invoice 402/09/26 included cotton fabric. A total of 8 invoices included cotton fabric. Five of these eight invoices are marked as needing review because they came from documents that failed a check or could not be verified, so their cotton fabric entries should be confirmed before relying on them.",
+    "answer": "Eight invoices include cotton fabric. Invoice INV/2026-27/0083 includes cotton fabric. Invoice 266/02/26 includes cotton fabric. Invoice INV/2026-27/0386 includes cotton fabric. Invoice 535/01/26 includes cotton fabric. Invoice INV/2026-27/0385 includes cotton fabric. Invoice INV/2026-27/0898 includes cotton fabric. Invoice 402/09/26 includes cotton fabric. Invoice NO-1507 includes cotton fabric. Five of the matching invoices come from documents marked for review and should be checked before relying on them.",
     "found": true,
     "intent": "list",
     "group_by": null,
@@ -318,13 +318,13 @@
       8,
       8
     ],
-    "cost_usd": 0.00229042
+    "cost_usd": 0.00196955
   },
   {
     "kind": "lookup",
     "q": "What is the seller's GSTIN on invoice 745/03/26?",
     "correct": true,
-    "answer": "The seller on invoice 745/03/26 is Lotus Stationers, with GSTIN 33PBPBF5145S1ZH. The only source for this invoice is a summary of the document that is marked as needing review, so the GSTIN should be checked against the original invoice.",
+    "answer": "The seller on invoice 745/03/26 is Lotus Stationers, with GSTIN 33PBPBF5145S1ZH. This answer relies on a summary of the invoice marked NEEDS REVIEW, and no page text for that invoice was available to check the GSTIN against.",
     "found": true,
     "intent": "search",
     "group_by": null,
@@ -334,7 +334,7 @@
       1,
       1
     ],
-    "cost_usd": 0.0010032
+    "cost_usd": 0.00111284
   },
   {
     "kind": "not found",
@@ -357,7 +357,7 @@
     },
     "sources": 0,
     "cites_expected": null,
-    "cost_usd": 0.00031900000000000006
+    "cost_usd": 0.0003105
   },
   {
     "kind": "not found",
@@ -381,6 +381,6 @@
     },
     "sources": 0,
     "cites_expected": null,
-    "cost_usd": 0.0001938
+    "cost_usd": 0.00020328000000000002
   }
 ]

@@ -11,6 +11,8 @@
   computed in code; Excel and CSV export
 - Invoices: vision extraction to a strict schema; grounding (a box for every value); sums, GST split, GSTIN checksum
 - OCR for scans and phone photos (lighting cleanup, deskew, lines built on the straightened page)
+- Answers on scans and photos read the page images too (up to 4 pages), and a number the OCR text reads differently
+  from the model's quote is flagged for a person, not proven
 - Guardrails: input limits and type sniffing, prompt-injection scan, sanity checks, PII masking in logs, review queue
 - Storage and RAG: SQL for totals over invoices and transactions, hybrid search for everything else
 - Web page, HTTP API with optional key, MCP server, CLI

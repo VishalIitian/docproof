@@ -4,7 +4,7 @@ Last updated 20 December 2026. Everything here is measured on the code in this r
 
 ## What it is
 
-docproof answers questions about any document (PDFs, scans, phone photos) and proves every sentence of the answer on the page. It also pulls chosen fields out of many documents into a table, and it checks the arithmetic of invoices and bank statements. On 14 test documents of different kinds, 44 of 46 answers were fully proven, none of its quotes was off the page, and none of 82 extracted values was marked verified while wrong.
+docproof answers questions about any document (PDFs, scans, phone photos) and proves every sentence of the answer on the page. It also pulls chosen fields out of many documents into a table, and it checks the arithmetic of invoices and bank statements. On 14 test documents of different kinds, all 46 answers were right and 43 fully proven, none of its quotes was off the page, and none of 82 extracted values was marked verified while wrong. On 50 real scanned pages it got 42 right.
 
 **The problem.** People ask chat apps about their documents all the time: when can the tenant leave, what is the deposit, how much did we spend in April. The model usually reads well, but when it is wrong it is wrong silently, in the same confident tone, and checking means reading the document yourself. Asking it to quote helps, but a wrong quote looks exactly like a right one.
 
@@ -79,12 +79,12 @@ For one short document, a chat app does as well. That was measured, and it's the
 
 |  | Chat way | docproof |
 | --- | --- | --- |
-| Right answers (46 questions) | 46 | 45 (44 with every claim proven) |
-| Quotes that were really on the page | 68 of 68 | 61 of 61 |
-| "Not in the document" when it isn't (14) | 13 | 14 |
+| Right answers (46 questions) | 46 | 46 (43 with every claim proven) |
+| Quotes that were really on the page | 71 of 71 | 62 of 62 |
+| "Not in the document" when it isn't (14) | 14 | 14 |
 | Tampered statement: warned in answers about it | 1 of 3 | 3 of 3 |
-| Questions across all 17 stored documents | would need every document pasted in | 4 of 5 right, right document 5 of 5 |
-| Fields from many documents into a table | copy by hand | 74 of 82 verified and right, 0 verified and wrong |
+| Questions across all 17 stored documents | would need every document pasted in | 5 of 5 right, right document 5 of 5 |
+| Fields from many documents into a table | copy by hand | 75 of 82 verified and right, 0 verified and wrong |
 
 **Invoices** (`evals/vs_chat.py`): each invoice uploaded with a plain request, replies kept as notes, then all notes pasted back in for questions.
 
@@ -130,13 +130,13 @@ Why synthetic: no labelled real documents, and real ones carry private data. Gen
 | 14 other documents + 3 invoices, Haiku 5.5 | |
 | --- | --- |
 | Type detected | 17 of 17 |
-| Answers with every claim proven (46 questions) | 44 |
-| Quotes off the page | 0 of 61 |
+| Answers with every claim proven (46 questions) | 43 |
+| Quotes off the page | 0 of 62 |
 | "Not in the document" when it isn't | 14 of 14 |
-| Key facts proven on the page | 103 of 117 |
-| Custom field values (82): verified and right / verified and wrong | 74 / 0 |
+| Key facts proven on the page | 109 of 122 |
+| Custom field values (82): verified and right / verified and wrong | 75 / 0 |
 | Tampered statement | caught on reading; 0 false alarms on the clean ones |
-| Cost of the run | $0.08 |
+| Cost of the run | $0.09 |
 
 Haiku is the one to ship: 30 times cheaper than Opus, and its errors were caught anyway.
 
@@ -148,16 +148,17 @@ Each of these was found by a measurement, then fixed (with a test) and measured 
 | --- | --- | --- |
 | OCR found almost nothing on invoice photos | Even out lighting, boost contrast, straighten the tilt, upscale | Photos 0 to 86 of 126 values findable |
 | On a tilted photo, OCR read the words right but in the wrong order ("Depost Term: 11 Rs months 1,60.000 from...") | Keep each word's height on the straightened page and build lines from that | The model stopped calling the page garbled; quotes on it match at 94–98 |
-| Right answers marked "not proven" because the model added the year ("for April 2026") | Prompt: answer only what was asked; a year printed on the quoted page may be named | First run 31 of 41 answers fully proven; after all these fixes 44 of 46 |
+| Right answers marked "not proven" because the model added the year ("for April 2026") | Prompt: answer only what was asked; a year printed on the quoted page may be named | First run 31 of 41 answers fully proven; after all these fixes 44 of 46 (43 in the latest run) |
 | One unproven key fact sent the whole document to review: 8 of 10 flagged, every answer carried a warning | Review only when most key facts can't be found (a poor scan) | Only the tampered statement and real problems are flagged |
 | "How much was spent in April?" about one chosen statement skipped planning, so nothing was computed | Chosen statements and invoices get a plan and totals in code | Computed exactly |
-| Search found only a document's summary, which isn't proof, so there was nothing to quote | A short document's pages come along with its summary | Questions across all documents: 4 of 5 right, the right document 5 of 5 |
+| Search found only a document's summary, which isn't proof, so there was nothing to quote | A short document's pages come along with its summary | Questions across all documents: 4 of 5 right (5 of 5 in the latest run), the right document 5 of 5 |
 | No way to answer "top supplier"; item questions found 6 of 8 | Breakdowns by seller, buyer, month; item questions go to the line-items table | 11 of 13 to 13 of 13 |
+| On 50 real old scans (DocVQA), answers came from OCR text only: docproof missed answers and "proved" OCR misreadings ("1044" for 1944) | Send up to 4 scanned pages to the answer step as images; a number the OCR text reads differently from the quote makes the claim "check the scan" | 34 to 42 of 50 right; answers marked proven that weren't the answer, 6 to 1 |
 | The eval itself checked the chat's quotes on scans against pages with no OCR words | Check both sides against the same stored pages | The chat's "37% fabricated quotes" became 0%: the headline was wrong, and the fix made docproof look worse |
 
-**Real pages (DocVQA).** On 50 random questions about real old scans, docproof got 34 right (29 fully proven) and the same model looking at the image the chat way got 49. docproof answers from OCR text, which is poor on these pages, so it missed answers and even "proved" OCR misreadings against the OCR text ("1044" for 1944). Its quotes were off the page less often (5 of 62 vs 15 of 63). The fix: give the answer step the page image on scans, and flag a claim when the OCR reads its number differently.
+**Real pages (DocVQA).** On 50 random questions about real old scans, docproof first got 34 right (29 fully proven) against 49 for the same model looking at the image the chat way. It answered from OCR text, which is poor on these pages, so it missed answers and even "proved" OCR misreadings against the OCR text ("1044" for 1944). The fix: the answer step now gets the scanned page images too, and a claim whose number the OCR text reads differently is flagged "check the scan". After it: 42 right, 32 fully proven, and answers marked proven that weren't the answer went from 6 to 1 (that one is the scoring: the answer left out words the question already gave). The chat way still gets more right, but 14 of its 65 quotes weren't on the page, and nothing told the reader which.
 
-**The limit to own in an interview:** the synthetic documents are too easy, and the real-page test shows answers from OCR text lose to the model reading the image. The corrections loop exists to fix that: approved invoices become a real test set (`docproof corrections --export-labels`).
+**The limit to own in an interview:** the synthetic documents are too easy, and on real old scans docproof still gets fewer right than the plain model (42 against 49 of 50): when the OCR text doesn't contain what the image shows, a right answer can't be proven, and some answers are cautious. The corrections loop exists to fix that: approved invoices become a real test set (`docproof corrections --export-labels`).
 
 ## Design decisions
 
@@ -197,7 +198,7 @@ One idea runs through all of them: the model reads, code verifies, and a person 
 
 **Limits today**
 
-- On real old scans (DocVQA), answers built from OCR text got 34 of 50 right versus 49 for the model reading the image.
+- On real old scans (DocVQA) it gets 42 of 50 right against 49 for the plain model, and 10 of its 42 can't be proven, mostly because the OCR text lacks what the image shows.
 - The number check proves a claim's numbers are printed in its quote, not that each is attributed right: a claim that swapped a row's amount and balance from the same quoted line would pass.
 - Agreements and letters have no arithmetic to check: their claims are proven by quotes alone.
 - Phone photos: OCR can misread a character ("1,60.000"); the claim is then flagged rather than proven.
@@ -220,12 +221,12 @@ Pick three. Keep the word “synthetic”: if an interviewer finds out the numbe
 
 **docproof**: document Q&A where every answer is verified against the page (Python, FastAPI, SQLite, Claude, RAG, MCP)
 
-- Built a document question-answering system (PDFs, scans, photos) whose answers come as claims with quotes; code locates every quote on the page with fuzzy alignment, boxes it, and verifies every number against it, marking anything unproven. On a 14-document synthetic eval, 44 of 46 answers were fully proven with 0 quotes off the page.
+- Built a document question-answering system (PDFs, scans, photos) whose answers come as claims with quotes; code locates every quote on the page with fuzzy alignment, boxes it, and verifies every number against it, marking anything unproven. On a 14-document synthetic eval, 46 of 46 answers were right and 43 fully proven, with 0 quotes off the page; on 50 real scanned pages (DocVQA), sending the page image to the answer step raised right answers from 34 to 42 and cut answers wrongly marked proven from 6 to 1.
 - Built hybrid RAG over stored documents: an LLM query planner, parameterized SQL with totals over invoices and bank transactions computed in code, BM25 plus embedding search merged by reciprocal rank fusion, whole-document reading for short documents; exposed as an MCP server.
 - Added structured extraction with checks in code: invoices (GST arithmetic, GSTIN checksum; 99.7% field accuracy on 703 synthetic fields at $0.0008 per invoice with Claude Haiku 5.5), bank statements (running balances; a tampered statement caught on upload), and custom fields from many documents into Excel with 0 of 82 values verified while wrong.
 - Measured against the same model used the chat way, found and fixed five over-strict or missing behaviours through the eval, and caught a bug in my own eval that had overstated the advantage.
 
-**A one-line version:** “docproof: document Q&A where every claim is verified against the page (quotes found and boxed, numbers checked, totals computed in code), with invoice and bank-statement checks and an MCP server; 44 of 46 answers fully proven on a synthetic eval.”
+**A one-line version:** “docproof: document Q&A where every claim is verified against the page (quotes found and boxed, numbers checked, totals computed in code), with invoice and bank-statement checks and an MCP server; 46 of 46 right and 43 fully proven on a synthetic eval, 42 of 50 right on real scans.”
 
 ## Interview questions with answers
 
@@ -241,7 +242,7 @@ Short answers with real numbers. Practise saying them out loud; an interviewer w
 
 ### How answers are proven
 
-**What does "verified" mean exactly?** Every quote of the claim was found on its page with a fuzzy score of 90 or more (so spacing and punctuation don't matter), and every number in the claim is printed in its quotes. A year printed on the quoted page may also be named. Anything else is weak, not proven, or a note.
+**What does "verified" mean exactly?** Every quote of the claim was found on its page with a fuzzy score of 90 or more (so spacing and punctuation don't matter), and every number in the claim is printed in its quotes. A year printed on the quoted page may also be named. Anything else is weak, not proven, or a note. On a scan, a quote that matches the OCR text but has a number the OCR reads differently is weak ("check the scan"): the model read the image, OCR read it otherwise, and a person decides.
 
 **How do you find a quote on the page?** The page's words are put in reading order and normalized (lowercase, letters and digits); rapidfuzz's partial alignment finds the best matching stretch; the matched characters map back to words, and the words give one box per printed line.
 
@@ -305,9 +306,9 @@ Short answers with real numbers. Practise saying them out loud; an interviewer w
 
 **Who would use this?** Anyone checking documents for decisions: tenants and landlords, HR reviewing offer letters, accountants with bills and bank statements, small finance teams.
 
-**Tell me something the real-document test showed.** On 50 real DocVQA scans docproof got 34 right and the plain model 49, because docproof answered from OCR text. The checks were working, but checking against bad OCR can prove a misreading. That's why the next step is reading the image while answering and flagging claims where OCR and model disagree.
+**Tell me something the real-document test showed.** On 50 real DocVQA scans docproof first got 34 right and the plain model 49, because docproof answered from OCR text. The checks were working, but checking against bad OCR can prove a misreading: it "proved" 1044 where the page says 1944. So I sent the scanned page images to the answer step too, and made a number the OCR reads differently from the model's quote a "check the scan" flag instead of proof. Right answers went to 42, and answers marked proven that weren't the answer fell from 6 to 1. The lesson: a checker is only as good as what it checks against.
 
-**What would you build next?** Answers that read the page image on scans, attribution checks for numbers, and document comparison.
+**What would you build next?** Attribution checks for numbers, zoomed re-reads of scan regions the OCR missed (so more right answers can be proven), and document comparison.
 
 ## How to run it
 

@@ -31,19 +31,22 @@ agreement, minutes, bank statements; 5 of them scans or photos) plus 3 invoices,
 | | |
 |---|---|
 | Type detected | 17 of 17 |
-| Answers where every claim was proven on the page (46 questions) | 44 |
-| Quotes in answers that weren't on the page | 0 of 61 |
+| Right answers (46 questions) | 46 |
+| ...with every claim also proven on the page | 43 |
+| Quotes in answers that weren't on the page | 0 of 62 |
 | "Not in the document" when it isn't (14 questions) | 14 |
-| Questions across all 17 documents | 4 of 5 right, the right document found 5 of 5 |
-| Custom field values: verified and right / verified but wrong (82 values) | 74 / **0** |
+| Questions across all 17 documents | 5 of 5 right, the right document found 5 of 5 |
+| Custom field values: verified and right / verified but wrong (82 values) | 75 / **0** |
 | Tampered bank statement | caught when read, and every answer about it says so |
-| Cost of the whole run | $0.08 |
+| Cost of the whole run | $0.09 |
 
 **Real scanned pages**: 50 random questions from DocVQA (old typewritten and faxed company documents, answers
-written by people; [report](evals/results/docvqa-claude-haiku-5-5.md)). docproof got 34 right, 29 of them fully
-proven; the same model looking at the page image the chat way got 49. docproof answers from the OCR text, and OCR on
-these pages is poor: reading the page image while answering is the next fix. Its quotes were off the page 5 times in
-62, the chat way's 15 in 63.
+written by people; [report](evals/results/docvqa-claude-haiku-5-5.md)). docproof got 42 right, 32 of them fully
+proven; the same model looking at the page image the chat way got 49. Answering from OCR text alone, docproof got 34
+right and marked 6 answers proven that weren't the answer, 2 of them OCR misreadings. Now the answer step sees the
+scanned page too, and a number the OCR reads differently is sent to a person: 1 answer is marked proven without
+being the answer, and that one leaves out words the question already gives. Its quotes were off the page 8 times in
+59 (each one flagged), the chat way's 14 in 65.
 
 **Invoices**: 30 GST invoices, 703 fields ([report](evals/results/claude-haiku-5-5.md)):
 
@@ -64,8 +67,8 @@ same pages and questions, asking the chat to quote the sentence behind its answe
 
 | | Chat | docproof |
 |---|---|---|
-| Right answers, one document at a time | 46 of 46 | 45 of 46 (44 fully proven) |
-| Quotes that were really on the page | 68 of 68 | 61 of 61 |
+| Right answers, one document at a time | 46 of 46 | 46 of 46 (43 fully proven) |
+| Quotes that were really on the page | 71 of 71 | 62 of 62 |
 | Is each quote and number checked? | no: a wrong quote looks like a right one | yes, in code; a failed claim says "not proven" |
 | Tampered statement: warned in answers about it | 1 of 3 | 3 of 3 |
 | Misread GSTINs on invoice photos noticed | 0 of 2 | 2 of 2 (checksum) |
@@ -151,9 +154,13 @@ Then code checks every claim:
   every number in the claim is printed in its quotes;
 - **computed**: the figures came from code (sums, counts, the largest payment), not from the model;
 - **extracted**: quoted from an invoice's or statement's fields, which were themselves found on the page and checked;
-- **weak**: the quote is only roughly on the page;
+- **weak**: the quote is only roughly on the page, or it was read off a scan and the OCR text reads one of its
+  numbers differently ("the page text (OCR) reads 1044 here, not 1944: check the scan");
 - **not proven**: a quote isn't on the page, or the claim has a number its quotes don't (a year printed on the quoted
   page is allowed: "the closing balance for April 2026").
+
+Scans and photos go to the answer step as images too (up to 4 pages), because OCR misreads old pages and the model
+reads the image better. The quotes are still checked against the OCR words.
 
 The web page shows each claim with its status; click its source and the page opens with the quote boxed. `--strict`
 (or "proven only") leaves unproven claims out. The model is told never to do arithmetic: totals over invoices or bank
@@ -241,8 +248,9 @@ tests/             unit and end-to-end tests with a fake model
 
 ## Limits
 
-- On real old scans (DocVQA) it answers worse than the model looking at the image (34 vs 49 of 50), because answers
-  are built from OCR text. Measure on your own documents before relying on it.
+- On real old scans (DocVQA) it gets fewer right than the model looking at the image (42 vs 49 of 50), and 10 of its
+  42 aren't proven, mostly because the OCR text doesn't contain what the image shows, so the quote can't be found.
+  Measure on your own documents before relying on it.
 - The number check proves a claim's numbers are printed in its quote, not that each is attributed right: a claim
   that swapped two numbers from the same quoted line would pass. Quotes are kept to the line that states the fact.
 - Key facts and answers about documents other than invoices and statements have no arithmetic to check: they are

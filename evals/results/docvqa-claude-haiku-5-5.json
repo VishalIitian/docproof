@@ -6,13 +6,15 @@
       "file": "15334.jpg",
       "doc_type": "other",
       "title": "ITC Limited Report and Accounts 2013, brand logos page",
-      "needs_review": false,
-      "review_reasons": [],
+      "needs_review": true,
+      "review_reasons": [
+        "5 of 5 key facts couldn't be found on the page (a poor scan?)"
+      ],
       "words": 24,
       "key_facts": {
-        "low": 2
+        "low": 5
       },
-      "cost_usd": 0.0009314
+      "cost_usd": 0.0013303400000000002
     },
     {
       "file": "1888.jpg",
@@ -20,28 +22,26 @@
       "title": "Prioritization Process Steps, Attachment C",
       "needs_review": true,
       "review_reasons": [
-        "7 of 10 key facts couldn't be found on the page (a poor scan?)"
+        "6 of 9 key facts couldn't be found on the page (a poor scan?)"
       ],
       "words": 29,
       "key_facts": {
-        "high": 2,
-        "low": 7,
-        "medium": 1
+        "high": 3,
+        "low": 6
       },
-      "cost_usd": 0.0015134900000000001
+      "cost_usd": 0.00153549
     },
     {
       "file": "21211.jpg",
       "doc_type": "other",
-      "title": "Swanson Center for Nutrition, Inc., 1982 income budget",
+      "title": "Swanson Center for Nutrition, Inc. 1982 Budget, Income",
       "needs_review": false,
       "review_reasons": [],
       "words": 119,
       "key_facts": {
-        "high": 10,
-        "low": 1
+        "high": 12
       },
-      "cost_usd": 0.0013584
+      "cost_usd": 0.0014608999999999998
     },
     {
       "file": "25680.jpg",
@@ -51,77 +51,77 @@
       "review_reasons": [],
       "words": 127,
       "key_facts": {
-        "high": 6
+        "high": 3,
+        "low": 1
       },
-      "cost_usd": 0.00128084
+      "cost_usd": 0.0011103999999999999
     },
     {
       "file": "319.jpg",
       "doc_type": "other",
-      "title": "KOOL KS monitor results slide, B&W",
+      "title": "KOOL KS monitor results, B&W slide",
       "needs_review": false,
       "review_reasons": [],
       "words": 87,
       "key_facts": {
-        "high": 5,
-        "low": 1
+        "high": 4
       },
-      "cost_usd": 0.00139755
+      "cost_usd": 0.001219
     },
     {
       "file": "32900.jpg",
       "doc_type": "other",
-      "title": "Memorandum, Steering Committee Meeting, Volunteers Against Hunger, June 1970",
+      "title": "Memorandum on Steering Committee Meeting, Volunteers Against Hunger, June 1970",
       "needs_review": false,
       "review_reasons": [],
       "words": 145,
       "key_facts": {
-        "high": 7,
+        "high": 5,
         "medium": 1,
-        "low": 1
+        "low": 2
       },
-      "cost_usd": 0.0013693900000000003
+      "cost_usd": 0.0013424400000000003
     },
     {
       "file": "36588.jpg",
       "doc_type": "other",
-      "title": "Admission Prenatal Status, Teenagers, U.T.M.B. '64-'66: Food Intake Patterns",
+      "title": "Admission Prenatal Status, Teenagers, U.T.M.B. '64-'66: Pattern of Food Intake",
       "needs_review": true,
       "review_reasons": [
-        "11 of 11 key facts couldn't be found on the page (a poor scan?)"
+        "10 of 10 key facts couldn't be found on the page (a poor scan?)"
       ],
       "words": 139,
       "key_facts": {
-        "low": 11
+        "low": 10
       },
-      "cost_usd": 0.00161744
+      "cost_usd": 0.0013273999999999998
     },
     {
       "file": "37001.jpg",
       "doc_type": "other",
-      "title": "Washington University departmental requisition, American Men and Women of Science, Vol. V",
+      "title": "Washington University departmental requisition, Form 558874",
       "needs_review": false,
       "review_reasons": [],
       "words": 110,
       "key_facts": {
-        "high": 7,
-        "low": 5
+        "high": 8,
+        "low": 4
       },
-      "cost_usd": 0.00185273
+      "cost_usd": 0.0017515299999999998
     },
     {
       "file": "37666.jpg",
       "doc_type": "other",
-      "title": "National Board of Medical Examiners, Vital Statistics item 79",
+      "title": "National Board of Medical Examiners item 79, Vital Statistics",
       "needs_review": true,
       "review_reasons": [
-        "7 of 7 key facts couldn't be found on the page (a poor scan?)"
+        "12 of 12 key facts couldn't be found on the page (a poor scan?)"
       ],
       "words": 16,
       "key_facts": {
-        "low": 7
+        "low": 12
       },
-      "cost_usd": 0.0011854
+      "cost_usd": 0.0013384
     },
     {
       "file": "42027.jpg",
@@ -129,14 +129,14 @@
       "title": "Consolidated Balance Sheets, Johnson & Johnson and Subsidiaries",
       "needs_review": true,
       "review_reasons": [
-        "9 of 10 key facts couldn't be found on the page (a poor scan?)"
+        "10 of 12 key facts couldn't be found on the page (a poor scan?)"
       ],
       "words": 237,
       "key_facts": {
-        "low": 9,
-        "high": 1
+        "low": 10,
+        "high": 2
       },
-      "cost_usd": 0.0014374
+      "cost_usd": 0.0014947900000000002
     },
     {
       "file": "45070.jpg",
@@ -149,26 +149,26 @@
         "high": 3,
         "low": 1
       },
-      "cost_usd": 0.0005883
+      "cost_usd": 0.0006768
     },
     {
       "file": "45124.jpg",
       "doc_type": "other",
-      "title": "Operating statement to the end of the second fiscal year, FY ending June 30, 1945",
+      "title": "Operating statement to the end of the second fiscal year (year ending June 30, 1945)",
       "needs_review": false,
       "review_reasons": [],
       "words": 226,
       "key_facts": {
-        "high": 8,
+        "high": 7,
         "medium": 1,
-        "low": 3
+        "low": 4
       },
-      "cost_usd": 0.0014571700000000003
+      "cost_usd": 0.0012812
     },
     {
       "file": "4522.jpg",
       "doc_type": "other",
-      "title": "RJR job assignment, Brand Switching Retest for Retail Multibrand Intercept",
+      "title": "Job assignment, Brand Switching Retest for Retail Multibrand Intercept, Target Research Group",
       "needs_review": false,
       "review_reasons": [],
       "words": 180,
@@ -176,34 +176,37 @@
         "high": 10,
         "low": 2
       },
-      "cost_usd": 0.0017754
+      "cost_usd": 0.0017131400000000001
     },
     {
       "file": "46233.jpg",
       "doc_type": "other",
-      "title": "Reference list with numbered citations (1995–2001)",
-      "needs_review": false,
-      "review_reasons": [],
+      "title": "References list, DWRITE 067871",
+      "needs_review": true,
+      "review_reasons": [
+        "6 of 11 key facts couldn't be found on the page (a poor scan?)"
+      ],
       "words": 92,
       "key_facts": {
         "high": 4,
-        "low": 4
+        "low": 6,
+        "medium": 1
       },
-      "cost_usd": 0.0011499400000000001
+      "cost_usd": 0.0014496900000000002
     },
     {
       "file": "46749.jpg",
       "doc_type": "other",
-      "title": "Premarin Study Management Plan, journal list (page 13)",
+      "title": "Premarin Study Management Plan, key journal list (page 13)",
       "needs_review": false,
       "review_reasons": [],
       "words": 124,
       "key_facts": {
         "low": 4,
-        "medium": 2,
-        "high": 2
+        "medium": 3,
+        "high": 3
       },
-      "cost_usd": 0.0013858900000000003
+      "cost_usd": 0.00166089
     },
     {
       "file": "47430.jpg",
@@ -211,72 +214,71 @@
       "title": "Visiting Committees, Department of Aeronautics and Astronautics and School of Architecture and Planning",
       "needs_review": true,
       "review_reasons": [
-        "5 of 5 key facts couldn't be found on the page (a poor scan?)"
+        "7 of 7 key facts couldn't be found on the page (a poor scan?)"
       ],
       "words": 4,
       "key_facts": {
-        "low": 5
+        "low": 7
       },
-      "cost_usd": 0.0011998800000000002
+      "cost_usd": 0.0009933
     },
     {
       "file": "47474.jpg",
       "doc_type": "other",
-      "title": "Deposit slip, Dr. or Mrs. William J. Darby, First American National Bank, Nashville, December 14, 1976",
+      "title": "Credit deposit slip, Form 164, William J. Darby, First American National Bank, December 1976",
       "needs_review": true,
       "review_reasons": [
-        "6 of 10 key facts couldn't be found on the page (a poor scan?)"
+        "7 of 10 key facts couldn't be found on the page (a poor scan?)"
       ],
       "words": 82,
       "key_facts": {
-        "high": 3,
+        "high": 2,
         "medium": 1,
-        "low": 6
+        "low": 7
       },
-      "cost_usd": 0.0013522299999999998
+      "cost_usd": 0.0012018
     },
     {
       "file": "47535.jpg",
       "doc_type": "other",
-      "title": "Travel log for Dr. W. J. Darby, August 1980",
+      "title": "Travel log, Dr. W. J. Darby, August 1980",
       "needs_review": true,
       "review_reasons": [
-        "8 of 10 key facts couldn't be found on the page (a poor scan?)"
+        "5 of 7 key facts couldn't be found on the page (a poor scan?)"
       ],
       "words": 38,
       "key_facts": {
         "high": 2,
-        "low": 8
+        "low": 5
       },
-      "cost_usd": 0.0012969
+      "cost_usd": 0.0013913999999999999
     },
     {
       "file": "47559.jpg",
       "doc_type": "other",
-      "title": "Agenda, Semi-Annual Meeting of the Board of Members, ILSI, March 22, 1982",
+      "title": "ILSI Semi-Annual Board of Members Meeting agenda, March 22, 1982",
       "needs_review": false,
       "review_reasons": [],
       "words": 151,
       "key_facts": {
-        "high": 10,
-        "low": 2
+        "high": 12
       },
-      "cost_usd": 0.0017692400000000005
+      "cost_usd": 0.0014093999999999999
     },
     {
       "file": "47758.jpg",
       "doc_type": "other",
-      "title": "Travel expense voucher, New York to Washington DC, June 1976",
+      "title": "Schedule of expenses and amounts claimed, travel voucher, 1976",
       "needs_review": true,
       "review_reasons": [
-        "9 of 10 key facts couldn't be found on the page (a poor scan?)"
+        "11 of 12 key facts couldn't be found on the page (a poor scan?)"
       ],
       "words": 209,
       "key_facts": {
-        "high": 1,
-        "low": 9
+        "low": 11,
+        "high": 1
       },
-      "cost_usd": 0.0015223999999999997
+      "cost_usd": 0.0019494
     },
     {
       "file": "50503.jpg",
@@ -286,127 +288,127 @@
       "review_reasons": [],
       "words": 477,
       "key_facts": {
-        "high": 6,
-        "low": 5,
+        "high": 5,
+        "low": 4,
         "medium": 1
       },
-      "cost_usd": 0.0016147000000000002
+      "cost_usd": 0.0015262000000000001
     },
     {
       "file": "50724.jpg",
       "doc_type": "other",
-      "title": "Inter-office correspondence, NMR characterization of ART stem extracts, Philip Morris, 1990",
+      "title": "Inter-office memo: NMR characterization of ART stem extracts, Philip Morris U.S.A., 1990",
       "needs_review": false,
       "review_reasons": [],
       "words": 482,
       "key_facts": {
-        "high": 11,
-        "low": 1
+        "high": 9,
+        "low": 2
       },
-      "cost_usd": 0.0017084000000000001
+      "cost_usd": 0.0020849400000000004
     },
     {
       "file": "51742.jpg",
       "doc_type": "other",
-      "title": "While You Were Out message for Dr. Dailey, 12:50",
+      "title": "While You Were Out phone message for Dr. Dailey",
       "needs_review": true,
       "review_reasons": [
-        "5 of 5 key facts couldn't be found on the page (a poor scan?)"
+        "4 of 4 key facts couldn't be found on the page (a poor scan?)"
       ],
       "words": 34,
       "key_facts": {
-        "low": 5
+        "low": 4
       },
-      "cost_usd": 0.0009132
+      "cost_usd": 0.0008902
     },
     {
       "file": "52305.jpg",
       "doc_type": "other",
-      "title": "RJR and JT License Negotiation attendee list, July 17 and 18, 1996",
+      "title": "Attendees list, RJR and JT License Negotiation, July 17-18, 1996",
       "needs_review": false,
       "review_reasons": [],
       "words": 131,
       "key_facts": {
-        "high": 3,
-        "low": 3
+        "high": 12
       },
-      "cost_usd": 0.00124795
+      "cost_usd": 0.0018205
     },
     {
       "file": "55021.jpg",
       "doc_type": "other",
       "title": "Agenda for Introduction to Alpha Program, No. 249",
-      "needs_review": false,
-      "review_reasons": [],
+      "needs_review": true,
+      "review_reasons": [
+        "12 of 12 key facts couldn't be found on the page (a poor scan?)"
+      ],
       "words": 106,
       "key_facts": {
-        "medium": 5,
-        "high": 1,
-        "low": 5
+        "low": 12
       },
-      "cost_usd": 0.0017303000000000002
+      "cost_usd": 0.00200805
     },
     {
       "file": "55099.jpg",
       "doc_type": "other",
-      "title": "Smokers' rights meeting flyer, Huntsville Chapter, Alabama",
+      "title": "Alabama Smokers' Rights, Inc., Huntsville Chapter meeting flyer",
       "needs_review": false,
       "review_reasons": [],
       "words": 83,
       "key_facts": {
-        "low": 3,
-        "high": 3
+        "low": 4,
+        "high": 5
       },
-      "cost_usd": 0.00120615
+      "cost_usd": 0.0013414999999999998
     },
     {
       "file": "55468.jpg",
       "doc_type": "other",
-      "title": "Reynolds Tobacco Co. 'Smooth Moves' advertisement for Camel cigarettes",
+      "title": "Reynolds Tobacco Co. Camel ad, \"Smooth Character\" dating and beach advice",
       "needs_review": true,
       "review_reasons": [
-        "6 of 9 key facts couldn't be found on the page (a poor scan?)"
+        "5 of 8 key facts couldn't be found on the page (a poor scan?)"
       ],
       "words": 117,
       "key_facts": {
         "high": 3,
-        "low": 6
+        "low": 5
       },
-      "cost_usd": 0.0015220999999999998
+      "cost_usd": 0.00144716
     },
     {
       "file": "5557.jpg",
       "doc_type": "other",
-      "title": "7-Eleven SALEM B1G1F shipper loading instructions, August 2001",
+      "title": "7-Eleven SALEM B1G1F promotion shipper loading steps, August 2001",
       "needs_review": true,
       "review_reasons": [
-        "8 of 11 key facts couldn't be found on the page (a poor scan?)"
+        "9 of 12 key facts couldn't be found on the page (a poor scan?)"
       ],
       "words": 110,
       "key_facts": {
         "high": 3,
-        "low": 8
+        "low": 9
       },
-      "cost_usd": 0.0016219
+      "cost_usd": 0.0017139
     },
     {
       "file": "56087.jpg",
       "doc_type": "other",
-      "title": "Anti-smoking flyer with list of 'OK' vices and Hillary quote",
+      "title": "Flyer: 'Smoking Is Evil and Taxable' with a line attributed to Hillary",
       "needs_review": true,
       "review_reasons": [
-        "4 of 4 key facts couldn't be found on the page (a poor scan?)"
+        "5 of 6 key facts couldn't be found on the page (a poor scan?)"
       ],
       "words": 43,
       "key_facts": {
-        "low": 4
+        "low": 5,
+        "high": 1
       },
-      "cost_usd": 0.0013363900000000002
+      "cost_usd": 0.0013004
     },
     {
       "file": "56578.jpg",
       "doc_type": "invoice",
-      "title": "H.Stern sales slip to Dr. William J. Darby, 30 Aug 1978",
+      "title": "H.Stern sales slip, Dr. William J. Darby, 30/8/1978",
       "needs_review": true,
       "review_reasons": [
         "low confidence: invoice_date, seller_name, buyer_name, line_items[0].description, line_items[0].amount, line_items[1].description, line_items[1].amount, subtotal ...",
@@ -414,40 +416,39 @@
       ],
       "words": 70,
       "key_facts": {},
-      "cost_usd": 0.0018802200000000002
+      "cost_usd": 0.0021157700000000003
     },
     {
       "file": "56780.jpg",
       "doc_type": "other",
-      "title": "Quality Assurance - Tobacco Processing, week ending 04-07-91",
-      "needs_review": true,
-      "review_reasons": [
-        "6 of 10 key facts couldn't be found on the page (a poor scan?)"
-      ],
+      "title": "Quality assurance report, Tobacco Processing, week ending 04-07-91",
+      "needs_review": false,
+      "review_reasons": [],
       "words": 193,
       "key_facts": {
         "high": 3,
-        "low": 6,
-        "medium": 1
+        "low": 5,
+        "medium": 4
       },
-      "cost_usd": 0.0014430900000000002
+      "cost_usd": 0.0018803400000000003
     },
     {
       "file": "57258.jpg",
       "doc_type": "other",
-      "title": "McDonald's slide: Factors leading to price reduction",
+      "title": "McDonald's slide: factors leading to price reduction",
       "needs_review": false,
       "review_reasons": [],
       "words": 57,
       "key_facts": {
-        "high": 6
+        "high": 7,
+        "low": 1
       },
-      "cost_usd": 0.0013083400000000003
+      "cost_usd": 0.00125609
     },
     {
       "file": "57287.jpg",
       "doc_type": "other",
-      "title": "ITC Limited, Board of Directors and Committees, Report and Accounts 2009",
+      "title": "ITC Limited board of directors and committees, Report and Accounts 2009",
       "needs_review": false,
       "review_reasons": [],
       "words": 279,
@@ -456,7 +457,7 @@
         "low": 1,
         "medium": 1
       },
-      "cost_usd": 0.00171886
+      "cost_usd": 0.0015291100000000002
     },
     {
       "file": "57374.jpg",
@@ -464,14 +465,14 @@
       "title": "Schedules to Balance Sheet, Cigfil Limited, Chennai, as at 31.03.2004",
       "needs_review": true,
       "review_reasons": [
-        "8 of 10 key facts couldn't be found on the page (a poor scan?)"
+        "8 of 9 key facts couldn't be found on the page (a poor scan?)"
       ],
       "words": 189,
       "key_facts": {
-        "high": 2,
+        "high": 1,
         "low": 8
       },
-      "cost_usd": 0.0013991
+      "cost_usd": 0.0015391
     },
     {
       "file": "58536.jpg",
@@ -481,78 +482,79 @@
       "review_reasons": [],
       "words": 170,
       "key_facts": {
-        "high": 6,
+        "high": 7,
+        "medium": 1,
         "low": 4
       },
-      "cost_usd": 0.00156805
+      "cost_usd": 0.0016675
     },
     {
       "file": "59540.jpg",
       "doc_type": "other",
-      "title": "Judges and entry procedure, 1971 Golden Carnation Award",
-      "needs_review": true,
-      "review_reasons": [
-        "6 of 11 key facts couldn't be found on the page (a poor scan?)"
-      ],
+      "title": "Judges and entry procedure, Golden Carnation Award, 1971",
+      "needs_review": false,
+      "review_reasons": [],
       "words": 260,
       "key_facts": {
-        "low": 6,
-        "high": 4,
+        "low": 4,
+        "high": 6,
         "medium": 1
       },
-      "cost_usd": 0.0017851
+      "cost_usd": 0.00171721
     },
     {
       "file": "60393.jpg",
       "doc_type": "other",
-      "title": "'While You Were Out' phone message slip, University of California, San Diego",
+      "title": "While You Were Out phone message, University of California, San Diego",
       "needs_review": true,
       "review_reasons": [
-        "4 of 4 key facts couldn't be found on the page (a poor scan?)"
+        "6 of 6 key facts couldn't be found on the page (a poor scan?)"
       ],
       "words": 1,
       "key_facts": {
-        "low": 4
+        "low": 6
       },
-      "cost_usd": 0.00114257
+      "cost_usd": 0.0008932
     },
     {
       "file": "61168.jpg",
       "doc_type": "other",
-      "title": "Rice protein assay protocol, lysine and threonine levels (page 6)",
-      "needs_review": false,
-      "review_reasons": [],
+      "title": "Rice amino acid assay protocol, lysine and threonine levels (page 6)",
+      "needs_review": true,
+      "review_reasons": [
+        "6 of 9 key facts couldn't be found on the page (a poor scan?)"
+      ],
       "words": 179,
       "key_facts": {
-        "high": 5,
-        "low": 4
+        "low": 6,
+        "high": 3
       },
-      "cost_usd": 0.0015609
+      "cost_usd": 0.0015314
     },
     {
       "file": "61226.jpg",
       "doc_type": "other",
-      "title": "Birth Defects Clinical Study Center descriptive statement, continued",
+      "title": "Descriptive statement, Birth Defects Clinical Study Center, Philadelphia",
       "needs_review": false,
       "review_reasons": [],
       "words": 73,
       "key_facts": {
-        "high": 6
+        "high": 7
       },
-      "cost_usd": 0.0011914
+      "cost_usd": 0.0014045900000000003
     },
     {
       "file": "62093.jpg",
       "doc_type": "other",
-      "title": "Table III: mean areas for H2 sample bags over 24 hours",
+      "title": "Table III: Mean areas for H2 sample bags over 24 hours",
       "needs_review": false,
       "review_reasons": [],
       "words": 63,
       "key_facts": {
-        "low": 2,
-        "high": 7
+        "low": 3,
+        "high": 6
       },
-      "cost_usd": 0.00139491
+      "cost_usd": 0.0015302100000000002
     },
     {
       "file": "62319.jpg",
@@ -562,38 +564,39 @@
       "review_reasons": [],
       "words": 72,
       "key_facts": {
-        "high": 7,
-        "low": 1
+        "high": 6,
+        "low": 3,
+        "medium": 1
       },
-      "cost_usd": 0.0013539900000000002
+      "cost_usd": 0.0015008999999999999
     },
     {
       "file": "63664.jpg",
       "doc_type": "other",
-      "title": "Table 1': Analysis of variance, hourly milk ingestion of five breastfed infants",
+      "title": "Analysis of variance, hourly milk ingestion of five breastfed infants (Table 1)",
       "needs_review": false,
       "review_reasons": [],
       "words": 108,
       "key_facts": {
-        "high": 7,
-        "low": 3
+        "low": 3,
+        "high": 5
       },
-      "cost_usd": 0.0014713999999999999
+      "cost_usd": 0.00148049
     },
     {
       "file": "64472.jpg",
       "doc_type": "other",
-      "title": "Table 10, statistical analyses of trial 6 (sugar levels and bagasse levels)",
+      "title": "Table 10: Statistical analyses of data from trial 6",
       "needs_review": true,
       "review_reasons": [
-        "5 of 6 key facts couldn't be found on the page (a poor scan?)"
+        "4 of 5 key facts couldn't be found on the page (a poor scan?)"
       ],
       "words": 163,
       "key_facts": {
         "medium": 1,
-        "low": 5
+        "low": 4
       },
-      "cost_usd": 0.00127699
+      "cost_usd": 0.0010355400000000002
     },
     {
       "file": "64638.jpg",
@@ -601,20 +604,19 @@
       "title": "The WU Speakers Bureau and How It Operates",
       "needs_review": true,
       "review_reasons": [
-        "6 of 11 key facts couldn't be found on the page (a poor scan?)"
+        "8 of 11 key facts couldn't be found on the page (a poor scan?)"
       ],
       "words": 482,
       "key_facts": {
-        "low": 6,
-        "high": 3,
-        "medium": 2
+        "low": 8,
+        "high": 3
       },
-      "cost_usd": 0.0018544
+      "cost_usd": 0.0019705400000000002
     },
     {
       "file": "64688.jpg",
       "doc_type": "other",
-      "title": "Table I: Elderly subjects in Edinburgh below DHSS nutrient intake (1969)",
+      "title": "Table I: Elderly subjects in Edinburgh, Scotland, with nutrient intake below DHSS (1969) recommendations",
       "needs_review": true,
       "review_reasons": [
         "10 of 11 key facts couldn't be found on the page (a poor scan?)"
@@ -624,7 +626,7 @@
         "low": 10,
         "high": 1
       },
-      "cost_usd": 0.00158499
+      "cost_usd": 0.0015634
     },
     {
       "file": "65115.jpg",
@@ -634,11 +636,11 @@
       "review_reasons": [],
       "words": 136,
       "key_facts": {
-        "high": 3,
-        "low": 1,
-        "medium": 1
+        "high": 4,
+        "medium": 1,
+        "low": 1
       },
-      "cost_usd": 0.0013202200000000002
+      "cost_usd": 0.00142032
     },
     {
       "file": "65199.jpg",
@@ -646,19 +648,19 @@
       "title": "U.R.C. Special Project Abstract Sheet, Page 2",
       "needs_review": true,
       "review_reasons": [
-        "6 of 7 key facts couldn't be found on the page (a poor scan?)"
+        "4 of 6 key facts couldn't be found on the page (a poor scan?)"
       ],
       "words": 95,
       "key_facts": {
-        "low": 6,
-        "high": 1
+        "high": 2,
+        "low": 4
       },
-      "cost_usd": 0.0011473999999999998
+      "cost_usd": 0.0014045900000000003
     },
     {
       "file": "6800.jpg",
       "doc_type": "invoice",
-      "title": "Invoice to R.J. Reynolds Tobacco Co., golf outing sponsorship, August 1997",
+      "title": "Invoice for Golf Outing sponsorship, R.J. Reynolds Tobacco Co.",
       "needs_review": true,
       "review_reasons": [
         "check failed: line_items_sum (line items add up to 4950.00; subtotal is 3150.00)",
@@ -667,26 +669,27 @@
       ],
       "words": 192,
       "key_facts": {},
-      "cost_usd": 0.00174655
+      "cost_usd": 0.0017653999999999999
     },
     {
       "file": "7014.jpg",
       "doc_type": "other",
-      "title": "Returned goods manufacturer's affidavit and credit memorandum, McLane/Suneast, Inc., Account 3807340",
+      "title": "Returned goods manufacturers affidavit and credit memorandum, McLane/Suneast, Inc.",
       "needs_review": true,
       "review_reasons": [
-        "12 of 12 key facts couldn't be found on the page (a poor scan?)"
+        "10 of 12 key facts couldn't be found on the page (a poor scan?)"
       ],
       "words": 241,
       "key_facts": {
-        "low": 12
+        "low": 10,
+        "high": 2
       },
-      "cost_usd": 0.00220715
+      "cost_usd": 0.0020251
     },
     {
       "file": "8046.jpg",
       "doc_type": "other",
-      "title": "RJ Reynolds promotion execution sheet, S. California Beach 2-Pack Lighter",
+      "title": "RJ Reynolds promotion sheet, S. California Beach 2-Pack Lighter",
       "needs_review": false,
       "review_reasons": [],
       "words": 118,
@@ -694,7 +697,7 @@
         "high": 11,
         "medium": 1
       },
-      "cost_usd": 0.0015334000000000003
+      "cost_usd": 0.00173085
     }
   ],
   "ours": [
@@ -708,14 +711,14 @@
       "types": [
         "layout"
       ],
-      "answer": "The company is named Cigfil Limited, Chennai. The source documents are marked as needing review, so this company name should be checked against the original document before it is relied on.",
+      "answer": "The company is Cigfil Limited, Chennai. This answer comes from a document marked as needing review, so the company name should be checked against the original.",
       "found": true,
       "verified": true,
       "outcome": "proven, right",
       "right": true,
       "claims": [
         {
-          "text": "The company is named Cigfil Limited, Chennai.",
+          "text": "The company is Cigfil Limited, Chennai.",
           "status": "verified",
           "problems": [],
           "quotes": [
@@ -727,7 +730,7 @@
           ]
         },
         {
-          "text": "The source documents are marked as needing review, so this company name should be checked against the original document before it is relied on.",
+          "text": "This answer comes from a document marked as needing review, so the company name should be checked against the original.",
           "status": "note",
           "problems": [],
           "quotes": []
@@ -736,7 +739,7 @@
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00049049
+      "cost_usd": 0.00088638
     },
     {
       "id": "32900",
@@ -749,14 +752,14 @@
       "types": [
         "free_text"
       ],
-      "answer": "The steering committee meeting is planned at the Holiday Inn Downtown. The page text gives the city only as \"City, Missouri\" after the venue name, while the document summary gives Jefferson City, so the original document should be checked for the city name.",
+      "answer": "The steering committee meeting is planned at the Holiday Inn Downtown in Jefferson City, Missouri. The word \"Jefferson\" in the venue's city name is missing from the OCR text and was read from the page image.",
       "found": true,
       "verified": true,
       "outcome": "proven, right",
       "right": true,
       "claims": [
         {
-          "text": "The steering committee meeting is planned at the Holiday Inn Downtown.",
+          "text": "The steering committee meeting is planned at the Holiday Inn Downtown in Jefferson City, Missouri.",
           "status": "verified",
           "problems": [],
           "quotes": [
@@ -764,20 +767,25 @@
               "quote": "at the Holiday Inn Downtown,",
               "status": "verified",
               "score": 100.0
+            },
+            {
+              "quote": "City, Missouri.",
+              "status": "verified",
+              "score": 100.0
             }
           ]
         },
         {
-          "text": "The page text gives the city only as \"City, Missouri\" after the venue name, while the document summary gives Jefferson City, so the original document should be checked for the city name.",
+          "text": "The word \"Jefferson\" in the venue's city name is missing from the OCR text and was read from the page image.",
           "status": "note",
           "problems": [],
           "quotes": []
         }
       ],
-      "quotes": 1,
+      "quotes": 2,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.0006925
+      "cost_usd": 0.0010348
     },
     {
       "id": "319",
@@ -816,7 +824,7 @@
       "quotes": 2,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00068706
+      "cost_usd": 0.0010012999999999999
     },
     {
       "id": "42027",
@@ -827,34 +835,37 @@
       "types": [
         "table/list"
       ],
-      "answer": "The sources do not give a 2008 amount for cash and cash equivalents (Notes 1 and 14); the balance sheet excerpts show only the line label, with no figures, and cover 2006 and 2007. The balance sheet sources are marked NEEDS REVIEW, so any figure taken from them should be verified against the original filing before use.",
-      "found": false,
+      "answer": "Cash and cash equivalents (Notes 1 and 14) for 2008 were $10,768 million. The figure was read from a scanned page, and the document is marked as needing review, so it should be checked against the original.",
+      "found": true,
       "verified": false,
-      "outcome": "wrong or not found, flagged",
-      "right": false,
+      "outcome": "right, not proven",
+      "right": true,
       "claims": [
         {
-          "text": "The sources do not give a 2008 amount for cash and cash equivalents (Notes 1 and 14); the balance sheet excerpts show only the line label, with no figures, and cover 2006 and 2007.",
-          "status": "unverified",
+          "text": "Cash and cash equivalents (Notes 1 and 14) for 2008 were $10,768 million.",
+          "status": "weak",
           "problems": [
-            "1 is not in its quotes",
-            "14 is not in its quotes",
-            "2006 is not in its quotes",
-            "2007 is not in its quotes"
+            "S2: $10,768 is not in the page text (OCR) here: check the scan"
           ],
-          "quotes": []
+          "quotes": [
+            {
+              "quote": "Cash and cash equivalents (Notes 1 and 14) $10,768",
+              "status": "weak",
+              "score": 89.1
+            }
+          ]
         },
         {
-          "text": "The balance sheet sources are marked NEEDS REVIEW, so any figure taken from them should be verified against the original filing before use.",
+          "text": "The figure was read from a scanned page, and the document is marked as needing review, so it should be checked against the original.",
           "status": "note",
           "problems": [],
           "quotes": []
         }
       ],
-      "quotes": 0,
+      "quotes": 1,
       "quotes_not_on_page": 0,
-      "quotes_weak": 0,
-      "cost_usd": 0.00056364
+      "quotes_weak": 1,
+      "cost_usd": 0.00114004
     },
     {
       "id": "25680",
@@ -868,14 +879,14 @@
         "layout",
         "others"
       ],
-      "answer": "The document mentions Friday as the day of the week.",
+      "answer": "The document mentions Friday.",
       "found": true,
       "verified": true,
       "outcome": "proven, right",
       "right": true,
       "claims": [
         {
-          "text": "The document mentions Friday as the day of the week.",
+          "text": "The document mentions Friday.",
           "status": "verified",
           "problems": [],
           "quotes": [
@@ -890,7 +901,7 @@
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00037469999999999995
+      "cost_usd": 0.00089463
     },
     {
       "id": "58536",
@@ -901,19 +912,19 @@
       "types": [
         "layout"
       ],
-      "answer": "The Progress Report number given is 37.",
+      "answer": "The Progress Report Number is 37.",
       "found": true,
       "verified": true,
       "outcome": "proven, right",
       "right": true,
       "claims": [
         {
-          "text": "The Progress Report number given is 37.",
+          "text": "The Progress Report Number is 37.",
           "status": "verified",
           "problems": [],
           "quotes": [
             {
-              "quote": "PROGRESS REPORT 37 Totelle 2mg",
+              "quote": "PROGRESS REPORT 37",
               "status": "verified",
               "score": 100.0
             }
@@ -923,7 +934,7 @@
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00039214999999999996
+      "cost_usd": 0.0007773
     },
     {
       "id": "47474",
@@ -934,47 +945,35 @@
       "types": [
         "layout"
       ],
-      "answer": "The top line of the slip reads \"FORM 164\". The line \"DEPOSITED BY PLEASE SEE THAT ALL CHECKS ARE ENDORSED\" appears in the page text just above the DOLLARS CENTS column headings. These sources are marked NEEDS REVIEW and the page text is partly garbled, so the exact placement of this text above the table could not be fully confirmed.",
+      "answer": "The text printed above the table is \"PLEASE SEE THAT ALL CHECKS ARE ENDORSED.\" This document is marked as needing review, so the wording above should be checked against the original slip.",
       "found": true,
       "verified": true,
       "outcome": "proven, right",
       "right": true,
       "claims": [
         {
-          "text": "The top line of the slip reads \"FORM 164\".",
+          "text": "The text printed above the table is \"PLEASE SEE THAT ALL CHECKS ARE ENDORSED.\"",
           "status": "verified",
           "problems": [],
           "quotes": [
             {
-              "quote": "FORM 164",
+              "quote": "PLEASE SEE THAT ALL CHECKS ARE ENDORSED",
               "status": "verified",
               "score": 100.0
             }
           ]
         },
         {
-          "text": "The line \"DEPOSITED BY PLEASE SEE THAT ALL CHECKS ARE ENDORSED\" appears in the page text just above the DOLLARS CENTS column headings.",
-          "status": "verified",
-          "problems": [],
-          "quotes": [
-            {
-              "quote": "DEPOSITED BY PLEASE SEE THAT ALL CHECKS ARE ENDORSED",
-              "status": "verified",
-              "score": 100.0
-            }
-          ]
-        },
-        {
-          "text": "These sources are marked NEEDS REVIEW and the page text is partly garbled, so the exact placement of this text above the table could not be fully confirmed.",
+          "text": "This document is marked as needing review, so the wording above should be checked against the original slip.",
           "status": "note",
           "problems": [],
           "quotes": []
         }
       ],
-      "quotes": 2,
+      "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.0008473300000000001
+      "cost_usd": 0.0005658
     },
     {
       "id": "50503",
@@ -986,14 +985,29 @@
       "types": [
         "table/list"
       ],
-      "answer": "The largest priority value listed is 17.0. The project name for that priority 17.0 entry is not legible in the sources, so the project cannot be named from them. The sources do not state whether a higher number means higher priority, so this answer assumes the largest value is the highest priority.",
+      "answer": "The project with the highest priority value is 55. Sand/Inorganics in Tobacco. Its priority value is 17.0. This reads the highest priority as the highest number in the Priority column; if a lower number means higher priority, the answer would differ.",
       "found": true,
       "verified": false,
-      "outcome": "proven, but not the answer",
-      "right": false,
+      "outcome": "right, not proven",
+      "right": true,
       "claims": [
         {
-          "text": "The largest priority value listed is 17.0.",
+          "text": "The project with the highest priority value is 55. Sand/Inorganics in Tobacco.",
+          "status": "unverified",
+          "problems": [
+            "55 is not in its quotes",
+            "quote not found in S6: \"55. Sand/Inorganics in Tobacco\""
+          ],
+          "quotes": [
+            {
+              "quote": "55. Sand/Inorganics in Tobacco",
+              "status": "not_found",
+              "score": null
+            }
+          ]
+        },
+        {
+          "text": "Its priority value is 17.0.",
           "status": "verified",
           "problems": [],
           "quotes": [
@@ -1005,24 +1019,16 @@
           ]
         },
         {
-          "text": "The project name for that priority 17.0 entry is not legible in the sources, so the project cannot be named from them.",
-          "status": "unverified",
-          "problems": [
-            "17.0 is not in its quotes"
-          ],
-          "quotes": []
-        },
-        {
-          "text": "The sources do not state whether a higher number means higher priority, so this answer assumes the largest value is the highest priority.",
+          "text": "This reads the highest priority as the highest number in the Priority column; if a lower number means higher priority, the answer would differ.",
           "status": "note",
           "problems": [],
           "quotes": []
         }
       ],
-      "quotes": 1,
-      "quotes_not_on_page": 0,
+      "quotes": 2,
+      "quotes_not_on_page": 1,
       "quotes_weak": 0,
-      "cost_usd": 0.0010520400000000002
+      "cost_usd": 0.00150095
     },
     {
       "id": "6800",
@@ -1033,37 +1039,33 @@
       "types": [
         "layout"
       ],
-      "answer": "William J. Paserell is the Executive Director of the Tobacco & Candy Distributors Association of New Jersey. The invoice text is partly garbled by scanning, so the name and title should be checked against the original document. The document this answer relies on is marked as needing review.",
+      "answer": "William J. Paserell, III is the Executive Director. This answer comes from a document marked as needing review, so the name and title should be checked against the original.",
       "found": true,
-      "verified": true,
-      "outcome": "proven, but not the answer",
+      "verified": false,
+      "outcome": "wrong or not found, flagged",
       "right": false,
       "claims": [
         {
-          "text": "William J. Paserell is the Executive Director of the Tobacco & Candy Distributors Association of New Jersey.",
-          "status": "verified",
-          "problems": [],
+          "text": "William J. Paserell, III is the Executive Director.",
+          "status": "weak",
+          "problems": [
+            "quote in S2 only roughly matches the page (86/100)"
+          ],
           "quotes": [
             {
-              "quote": "William J. Paserell, 1",
-              "status": "verified",
-              "score": 100.0
+              "quote": "William J. Paserell, III",
+              "status": "weak",
+              "score": 86.4
             },
             {
-              "quote": "President Fxecutive Director",
+              "quote": "Executive Director",
               "status": "verified",
-              "score": 100.0
+              "score": 94.4
             }
           ]
         },
         {
-          "text": "The invoice text is partly garbled by scanning, so the name and title should be checked against the original document.",
-          "status": "note",
-          "problems": [],
-          "quotes": []
-        },
-        {
-          "text": "The document this answer relies on is marked as needing review.",
+          "text": "This answer comes from a document marked as needing review, so the name and title should be checked against the original.",
           "status": "note",
           "problems": [],
           "quotes": []
@@ -1071,8 +1073,8 @@
       ],
       "quotes": 2,
       "quotes_not_on_page": 0,
-      "quotes_weak": 0,
-      "cost_usd": 0.0008114700000000001
+      "quotes_weak": 1,
+      "cost_usd": 0.0011898800000000001
     },
     {
       "id": "50724",
@@ -1106,7 +1108,7 @@
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.0004915
+      "cost_usd": 0.0009695399999999999
     },
     {
       "id": "1888",
@@ -1118,32 +1120,28 @@
       "types": [
         "figure/diagram"
       ],
-      "answer": "The flowchart lists Propose Designation as the step that follows Initiate Priority Designation. The flowchart text is garbled by OCR, so the order of steps is read from the layout and should be checked against the original document. The source document is marked as needing review, so this answer relies on unverified material.",
+      "answer": "The step that follows Initiate Priority Designation is Propose Priority Designation. This flowchart page is marked NEEDS REVIEW, so the step order should be checked against the original document.",
       "found": true,
-      "verified": true,
-      "outcome": "proven, but not the answer",
-      "right": false,
+      "verified": false,
+      "outcome": "right, not proven",
+      "right": true,
       "claims": [
         {
-          "text": "The flowchart lists Propose Designation as the step that follows Initiate Priority Designation.",
-          "status": "verified",
-          "problems": [],
+          "text": "The step that follows Initiate Priority Designation is Propose Priority Designation.",
+          "status": "weak",
+          "problems": [
+            "quote in S2 only roughly matches the page (79/100)"
+          ],
           "quotes": [
             {
-              "quote": "Propose ignation",
-              "status": "verified",
-              "score": 100.0
+              "quote": "Propose Priority Designation",
+              "status": "weak",
+              "score": 78.6
             }
           ]
         },
         {
-          "text": "The flowchart text is garbled by OCR, so the order of steps is read from the layout and should be checked against the original document.",
-          "status": "note",
-          "problems": [],
-          "quotes": []
-        },
-        {
-          "text": "The source document is marked as needing review, so this answer relies on unverified material.",
+          "text": "This flowchart page is marked NEEDS REVIEW, so the step order should be checked against the original document.",
           "status": "note",
           "problems": [],
           "quotes": []
@@ -1151,8 +1149,8 @@
       ],
       "quotes": 1,
       "quotes_not_on_page": 0,
-      "quotes_weak": 0,
-      "cost_usd": 0.0005529700000000001
+      "quotes_weak": 1,
+      "cost_usd": 0.0010546800000000001
     },
     {
       "id": "51742",
@@ -1165,40 +1163,23 @@
         "handwritten",
         "form"
       ],
-      "answer": "The phone number on the slip is 312-431-3680. The document is marked for review, and its page text is too garbled to confirm the number, so the number should be checked against the original slip.",
-      "found": true,
+      "answer": "The phone number in the Phone field is hard to read reliably from the text, the area code is unclear, and the slip needs review by a person to confirm it.",
+      "found": false,
       "verified": false,
-      "outcome": "right, not proven",
-      "right": true,
+      "outcome": "wrong or not found, flagged",
+      "right": false,
       "claims": [
         {
-          "text": "The phone number on the slip is 312-431-3680.",
-          "status": "unverified",
-          "problems": [
-            "312 is not in its quotes",
-            "431 is not in its quotes",
-            "3680 is not in its quotes",
-            "quote not found in S1: \"the phone number as 312-431-3680\""
-          ],
-          "quotes": [
-            {
-              "quote": "the phone number as 312-431-3680",
-              "status": "not_found",
-              "score": null
-            }
-          ]
-        },
-        {
-          "text": "The document is marked for review, and its page text is too garbled to confirm the number, so the number should be checked against the original slip.",
+          "text": "The phone number in the Phone field is hard to read reliably from the text, the area code is unclear, and the slip needs review by a person to confirm it.",
           "status": "note",
           "problems": [],
           "quotes": []
         }
       ],
-      "quotes": 1,
-      "quotes_not_on_page": 1,
+      "quotes": 0,
+      "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00042980000000000004
+      "cost_usd": 0.00084161
     },
     {
       "id": "47758",
@@ -1210,14 +1191,14 @@
       "types": [
         "layout"
       ],
-      "answer": "The heading at the top of the page is \"SCHEDULE OF EXPENSES AND AMOUNTS. CLAIMED\". This answer comes from a document marked NEEDS REVIEW, so the heading text may need checking against the original.",
+      "answer": "The heading at the top of the page is \"Schedule of Expenses and Amounts Claimed.\" This document is marked as needing review, so the heading should be checked against the original.",
       "found": true,
       "verified": true,
       "outcome": "proven, right",
       "right": true,
       "claims": [
         {
-          "text": "The heading at the top of the page is \"SCHEDULE OF EXPENSES AND AMOUNTS. CLAIMED\".",
+          "text": "The heading at the top of the page is \"Schedule of Expenses and Amounts Claimed.\"",
           "status": "verified",
           "problems": [],
           "quotes": [
@@ -1229,7 +1210,7 @@
           ]
         },
         {
-          "text": "This answer comes from a document marked NEEDS REVIEW, so the heading text may need checking against the original.",
+          "text": "This document is marked as needing review, so the heading should be checked against the original.",
           "status": "note",
           "problems": [],
           "quotes": []
@@ -1238,7 +1219,7 @@
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.0004929
+      "cost_usd": 0.00092521
     },
     {
       "id": "60393",
@@ -1250,20 +1231,20 @@
         "handwritten",
         "form"
       ],
-      "answer": "The sources do not state the date of the message, and the handwriting on the slip is hard to read. The documents behind this answer are marked as needing review, so the message should be checked against the original slip before the date is relied on.",
+      "answer": "The message slip has a handwritten date in the Date field, but the OCR text does not give a readable date, so the date could not be confirmed from the sources. The document is marked NEEDS REVIEW, so the handwritten date should be checked against the original slip before it is relied on.",
       "found": false,
       "verified": false,
       "outcome": "wrong or not found, flagged",
       "right": false,
       "claims": [
         {
-          "text": "The sources do not state the date of the message, and the handwriting on the slip is hard to read.",
+          "text": "The message slip has a handwritten date in the Date field, but the OCR text does not give a readable date, so the date could not be confirmed from the sources.",
           "status": "note",
           "problems": [],
           "quotes": []
         },
         {
-          "text": "The documents behind this answer are marked as needing review, so the message should be checked against the original slip before the date is relied on.",
+          "text": "The document is marked NEEDS REVIEW, so the handwritten date should be checked against the original slip before it is relied on.",
           "status": "note",
           "problems": [],
           "quotes": []
@@ -1272,7 +1253,7 @@
       "quotes": 0,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00030536
+      "cost_usd": 0.00062095
     },
     {
       "id": "52305",
@@ -1283,14 +1264,14 @@
       "types": [
         "table/list"
       ],
-      "answer": "Kay Carter is the Manager, Public Relations of R.J. Reynolds Tobacco Co.",
+      "answer": "Ms. Kay Carter is the Manager, Public Relations at R.J. Reynolds Tobacco Co.",
       "found": true,
       "verified": true,
-      "outcome": "proven, but not the answer",
-      "right": false,
+      "outcome": "proven, right",
+      "right": true,
       "claims": [
         {
-          "text": "Kay Carter is the Manager, Public Relations of R.J. Reynolds Tobacco Co.",
+          "text": "Ms. Kay Carter is the Manager, Public Relations at R.J. Reynolds Tobacco Co.",
           "status": "verified",
           "problems": [],
           "quotes": [
@@ -1310,7 +1291,7 @@
       "quotes": 2,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.0005266
+      "cost_usd": 0.0009987
     },
     {
       "id": "61168",
@@ -1322,14 +1303,14 @@
       "types": [
         "table/list"
       ],
-      "answer": "The table lists 9 animals in the cell for 0.30% lysine at the 0.15% threonine level. The sources say each group is split into subgroups that receive different threonine levels, so the number of animals receiving a given level may be smaller than the cell figure, and the table text is a rough scan.",
+      "answer": "The table lists 9 animals at 0.30% lysine and 0.15% threonine. The source is marked NEEDS REVIEW, so this figure should be checked against the original document.",
       "found": true,
       "verified": false,
       "outcome": "right, not proven",
       "right": true,
       "claims": [
         {
-          "text": "The table lists 9 animals in the cell for 0.30% lysine at the 0.15% threonine level.",
+          "text": "The table lists 9 animals at 0.30% lysine and 0.15% threonine.",
           "status": "unverified",
           "problems": [
             "0.15 is not in its quotes"
@@ -1343,7 +1324,7 @@
           ]
         },
         {
-          "text": "The sources say each group is split into subgroups that receive different threonine levels, so the number of animals receiving a given level may be smaller than the cell figure, and the table text is a rough scan.",
+          "text": "The source is marked NEEDS REVIEW, so this figure should be checked against the original document.",
           "status": "note",
           "problems": [],
           "quotes": []
@@ -1352,7 +1333,7 @@
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.0009666800000000001
+      "cost_usd": 0.00102212
     },
     {
       "id": "36588",
@@ -1364,29 +1345,35 @@
       "types": [
         "table/list"
       ],
-      "answer": "The sources do not clearly give the percent not eating for potato chips, because the scanned table text is garbled and the numbers cannot be matched to the item with confidence. The documents that contain this table are marked as needing review, so the figures should be checked against the original study before use.",
-      "found": false,
-      "verified": false,
-      "outcome": "wrong or not found, flagged",
-      "right": false,
+      "answer": "Potato chips: 30% of teenagers are not eating them. This answer comes from a document marked NEEDS REVIEW, so the figure should be checked against the original.",
+      "found": true,
+      "verified": true,
+      "outcome": "proven, right",
+      "right": true,
       "claims": [
         {
-          "text": "The sources do not clearly give the percent not eating for potato chips, because the scanned table text is garbled and the numbers cannot be matched to the item with confidence.",
-          "status": "note",
+          "text": "Potato chips: 30% of teenagers are not eating them.",
+          "status": "verified",
           "problems": [],
-          "quotes": []
+          "quotes": [
+            {
+              "quote": "30 Potato chips",
+              "status": "verified",
+              "score": 100.0
+            }
+          ]
         },
         {
-          "text": "The documents that contain this table are marked as needing review, so the figures should be checked against the original study before use.",
+          "text": "This answer comes from a document marked NEEDS REVIEW, so the figure should be checked against the original.",
           "status": "note",
           "problems": [],
           "quotes": []
         }
       ],
-      "quotes": 0,
+      "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.0005038
+      "cost_usd": 0.0008368
     },
     {
       "id": "61226",
@@ -1398,7 +1385,7 @@
         "table/list",
         "layout"
       ],
-      "answer": "The Birth Defects Clinical Study Center is located in Philadelphia, Pennsylvania.",
+      "answer": "The Birth Defects Clinical Study Center is located in Philadelphia, Pennsylvania. The sources give only the city and state for the center, not a street address.",
       "found": true,
       "verified": true,
       "outcome": "proven, right",
@@ -1410,17 +1397,23 @@
           "problems": [],
           "quotes": [
             {
-              "quote": "Birth Defects Clinical Study Center Philadelphia, PENNSYLVANIA @",
+              "quote": "Philadelphia, PENNSYLVANIA",
               "status": "verified",
               "score": 100.0
             }
           ]
+        },
+        {
+          "text": "The sources give only the city and state for the center, not a street address.",
+          "status": "note",
+          "problems": [],
+          "quotes": []
         }
       ],
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.0003641
+      "cost_usd": 0.0009241100000000001
     },
     {
       "id": "45070",
@@ -1431,35 +1424,31 @@
       "types": [
         "layout"
       ],
-      "answer": "The date at the bottom of the page is January 18th, 1044. The year in the page text may be an OCR misreading, and the document summary gives a different year, so check the original scan before relying on the year.",
+      "answer": "The date at the bottom of the page is January 18th, 1944.",
       "found": true,
-      "verified": true,
-      "outcome": "proven, but not the answer",
-      "right": false,
+      "verified": false,
+      "outcome": "right, not proven",
+      "right": true,
       "claims": [
         {
-          "text": "The date at the bottom of the page is January 18th, 1044.",
-          "status": "verified",
-          "problems": [],
+          "text": "The date at the bottom of the page is January 18th, 1944.",
+          "status": "weak",
+          "problems": [
+            "S2: the page text (OCR) reads 1044 here, not 1944: check the scan"
+          ],
           "quotes": [
             {
-              "quote": "January 18th, 1044",
-              "status": "verified",
-              "score": 100.0
+              "quote": "January 18th, 1944",
+              "status": "weak",
+              "score": 94.1
             }
           ]
-        },
-        {
-          "text": "The year in the page text may be an OCR misreading, and the document summary gives a different year, so check the original scan before relying on the year.",
-          "status": "note",
-          "problems": [],
-          "quotes": []
         }
       ],
       "quotes": 1,
       "quotes_not_on_page": 0,
-      "quotes_weak": 0,
-      "cost_usd": 0.0004896100000000001
+      "quotes_weak": 1,
+      "cost_usd": 0.00046024
     },
     {
       "id": "45124",
@@ -1471,14 +1460,14 @@
         "table/list",
         "layout"
       ],
-      "answer": "The total research expenses for the second fiscal year were $140,167.30. The label for the first research expense line is illegible in the source, so the breakdown of the research expenses could not be fully confirmed.",
+      "answer": "The total research expenses for the second fiscal year were 140,167.30.",
       "found": true,
       "verified": true,
       "outcome": "proven, right",
       "right": true,
       "claims": [
         {
-          "text": "The total research expenses for the second fiscal year were $140,167.30.",
+          "text": "The total research expenses for the second fiscal year were 140,167.30.",
           "status": "verified",
           "problems": [],
           "quotes": [
@@ -1488,18 +1477,12 @@
               "score": 100.0
             }
           ]
-        },
-        {
-          "text": "The label for the first research expense line is illegible in the source, so the breakdown of the research expenses could not be fully confirmed.",
-          "status": "note",
-          "problems": [],
-          "quotes": []
         }
       ],
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.0007139
+      "cost_usd": 0.00084205
     },
     {
       "id": "37001",
@@ -1511,14 +1494,14 @@
       "types": [
         "form"
       ],
-      "answer": "The suggested source mentioned in the form is The Jaques Cattell Press.",
+      "answer": "The suggested source on the form is The Jaques Cattell Press.",
       "found": true,
       "verified": true,
       "outcome": "proven, right",
       "right": true,
       "claims": [
         {
-          "text": "The suggested source mentioned in the form is The Jaques Cattell Press.",
+          "text": "The suggested source on the form is The Jaques Cattell Press.",
           "status": "verified",
           "problems": [],
           "quotes": [
@@ -1533,7 +1516,7 @@
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.000461
+      "cost_usd": 0.0008137800000000001
     },
     {
       "id": "4522",
@@ -1544,14 +1527,14 @@
       "types": [
         "free_text"
       ],
-      "answer": "The B1G4F multibrand intercept program includes 500 competitive smokers. This 500-smoker figure is the test objective stated in the job assignment, so it is the planned sample rather than a confirmed enrollment count.",
+      "answer": "The test objective covers 500 competitive smokers taking part in the B1G4F multibrand intercept program.",
       "found": true,
       "verified": false,
       "outcome": "right, not proven",
       "right": true,
       "claims": [
         {
-          "text": "The B1G4F multibrand intercept program includes 500 competitive smokers.",
+          "text": "The test objective covers 500 competitive smokers taking part in the B1G4F multibrand intercept program.",
           "status": "unverified",
           "problems": [
             "1 is not in its quotes",
@@ -1559,25 +1542,17 @@
           ],
           "quotes": [
             {
-              "quote": "among 500 competitive smokers",
+              "quote": "among 500 competitive smokers taking part",
               "status": "verified",
               "score": 100.0
             }
           ]
-        },
-        {
-          "text": "This 500-smoker figure is the test objective stated in the job assignment, so it is the planned sample rather than a confirmed enrollment count.",
-          "status": "unverified",
-          "problems": [
-            "500 is not in its quotes"
-          ],
-          "quotes": []
         }
       ],
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00070444
+      "cost_usd": 0.00103653
     },
     {
       "id": "59540",
@@ -1589,7 +1564,7 @@
       "types": [
         "layout"
       ],
-      "answer": "The title on the left of the document is \"Judges for the 1971 Golden Carnation Award.\" The document's sources are marked as needing review, so this title should be checked against the original document.",
+      "answer": "The title on the left of the document is \"Judges for the 1971 Golden Carnation Award.\"",
       "found": true,
       "verified": true,
       "outcome": "proven, right",
@@ -1601,7 +1576,7 @@
           "problems": [],
           "quotes": [
             {
-              "quote": "JUDGES FOR THE 1971]",
+              "quote": "JUDGES FOR THE 1971",
               "status": "verified",
               "score": 100.0
             },
@@ -1611,18 +1586,12 @@
               "score": 100.0
             }
           ]
-        },
-        {
-          "text": "The document's sources are marked as needing review, so this title should be checked against the original document.",
-          "status": "note",
-          "problems": [],
-          "quotes": []
         }
       ],
       "quotes": 2,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.0006889300000000001
+      "cost_usd": 0.0009614000000000001
     },
     {
       "id": "62093",
@@ -1633,43 +1602,29 @@
       "types": [
         "table/list"
       ],
-      "answer": "The average of all samples at 24:00 is 128.8 (arbitrary units). The source table is partly garbled in places, so the 24:00 figures should be checked against the original document.",
+      "answer": "The average of all samples at 24:00 is 128.8 arbitrary units.",
       "found": true,
-      "verified": false,
-      "outcome": "right, not proven",
+      "verified": true,
+      "outcome": "proven, right",
       "right": true,
       "claims": [
         {
-          "text": "The average of all samples at 24:00 is 128.8 (arbitrary units).",
-          "status": "unverified",
-          "problems": [
-            "24 is not in its quotes",
-            "00 is not in its quotes",
-            "128.8 is not in its quotes",
-            "quote not found in S1: \"The overall average is 128.8 at 24:00\""
-          ],
+          "text": "The average of all samples at 24:00 is 128.8 arbitrary units.",
+          "status": "verified",
+          "problems": [],
           "quotes": [
             {
-              "quote": "The overall average is 128.8 at 24:00",
-              "status": "not_found",
-              "score": null
+              "quote": "24:00 127.5 (129.0 130.0 | 128.8",
+              "status": "verified",
+              "score": 100.0
             }
           ]
-        },
-        {
-          "text": "The source table is partly garbled in places, so the 24:00 figures should be checked against the original document.",
-          "status": "unverified",
-          "problems": [
-            "24 is not in its quotes",
-            "00 is not in its quotes"
-          ],
-          "quotes": []
         }
       ],
       "quotes": 1,
-      "quotes_not_on_page": 1,
+      "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00063657
+      "cost_usd": 0.00099979
     },
     {
       "id": "21211",
@@ -1680,19 +1635,19 @@
       "types": [
         "layout"
       ],
-      "answer": "The document is dated 11/19/81.",
+      "answer": "The date of the document is 11/19/81.",
       "found": true,
       "verified": true,
       "outcome": "proven, right",
       "right": true,
       "claims": [
         {
-          "text": "The document is dated 11/19/81.",
+          "text": "The date of the document is 11/19/81.",
           "status": "verified",
           "problems": [],
           "quotes": [
             {
-              "quote": "11/19/81 Page 2",
+              "quote": "11/19/81",
               "status": "verified",
               "score": 100.0
             }
@@ -1702,7 +1657,7 @@
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00045342
+      "cost_usd": 0.000728
     },
     {
       "id": "37666",
@@ -1713,28 +1668,28 @@
       "types": [
         "form"
       ],
-      "answer": "The National Board of Medical Examiners form on Vital Statistics has one item. This count comes from a document marked as needing review, and the page text is too garbled to confirm it.",
+      "answer": "The total number of items is one. This document is marked as needing review, so the count should be checked against the original.",
       "found": true,
       "verified": false,
       "outcome": "wrong or not found, flagged",
       "right": false,
       "claims": [
         {
-          "text": "The National Board of Medical Examiners form on Vital Statistics has one item.",
+          "text": "The total number of items is one.",
           "status": "unverified",
           "problems": [
-            "quote not found in S1: \"A confidential National Board of Medical Examiners form on the subject of Vital \""
+            "quote not found in S1: \"lists one Vital Statistics item, number 79\""
           ],
           "quotes": [
             {
-              "quote": "A confidential National Board of Medical Examiners form on the subject of Vital Statistics, with one item.",
+              "quote": "lists one Vital Statistics item, number 79",
               "status": "not_found",
               "score": null
             }
           ]
         },
         {
-          "text": "This count comes from a document marked as needing review, and the page text is too garbled to confirm it.",
+          "text": "This document is marked as needing review, so the count should be checked against the original.",
           "status": "note",
           "problems": [],
           "quotes": []
@@ -1743,7 +1698,7 @@
       "quotes": 1,
       "quotes_not_on_page": 1,
       "quotes_weak": 0,
-      "cost_usd": 0.0004762999999999999
+      "cost_usd": 0.0009354400000000001
     },
     {
       "id": "62319",
@@ -1755,14 +1710,14 @@
       "types": [
         "layout"
       ],
-      "answer": "The magazine, Social Service Outlook, is dated October 1969.",
+      "answer": "The magazine is dated October 1969.",
       "found": true,
       "verified": true,
       "outcome": "proven, right",
       "right": true,
       "claims": [
         {
-          "text": "The magazine, Social Service Outlook, is dated October 1969.",
+          "text": "The magazine is dated October 1969.",
           "status": "verified",
           "problems": [],
           "quotes": [
@@ -1777,7 +1732,7 @@
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00038643
+      "cost_usd": 0.0007640999999999999
     },
     {
       "id": "46233",
@@ -1789,14 +1744,14 @@
         "table/list",
         "layout"
       ],
-      "answer": "The line for serial number 1 reads \"Mendelsohn, 1999\". The scan is garbled and the columns are hard to separate, so it is unclear whether this entry is the one in the second column, and no other legible value appears on that line.",
+      "answer": "Against serial number 1 in the second column is Mendelsohn, 1999. This reference list is marked NEEDS REVIEW, so this answer should be checked against the original document.",
       "found": true,
       "verified": true,
       "outcome": "proven, right",
       "right": true,
       "claims": [
         {
-          "text": "The line for serial number 1 reads \"Mendelsohn, 1999\".",
+          "text": "Against serial number 1 in the second column is Mendelsohn, 1999.",
           "status": "verified",
           "problems": [],
           "quotes": [
@@ -1808,7 +1763,7 @@
           ]
         },
         {
-          "text": "The scan is garbled and the columns are hard to separate, so it is unclear whether this entry is the one in the second column, and no other legible value appears on that line.",
+          "text": "This reference list is marked NEEDS REVIEW, so this answer should be checked against the original document.",
           "status": "note",
           "problems": [],
           "quotes": []
@@ -1817,7 +1772,7 @@
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00068475
+      "cost_usd": 0.00101519
     },
     {
       "id": "5557",
@@ -1828,26 +1783,26 @@
       "types": [
         "table/list"
       ],
-      "answer": "The promotion is Buy 1 Pack Get 1 Free, so buying 1 pack gets 1 pack free. The sources come from a document marked for review, so this answer should be checked before it is relied on.",
+      "answer": "The promotion is Buy 1 Pack Get 1 Free, so one pack is free when you buy one pack. The source document for this promotion needs review, so this answer should be checked before it is relied on.",
       "found": true,
       "verified": true,
       "outcome": "proven, right",
       "right": true,
       "claims": [
         {
-          "text": "The promotion is Buy 1 Pack Get 1 Free, so buying 1 pack gets 1 pack free.",
+          "text": "The promotion is Buy 1 Pack Get 1 Free, so one pack is free when you buy one pack.",
           "status": "verified",
           "problems": [],
           "quotes": [
             {
-              "quote": "Buy 1 Pack Get 1 Free",
+              "quote": "(Buy 1 Pack Get 1 Free)",
               "status": "verified",
               "score": 100.0
             }
           ]
         },
         {
-          "text": "The sources come from a document marked for review, so this answer should be checked before it is relied on.",
+          "text": "The source document for this promotion needs review, so this answer should be checked before it is relied on.",
           "status": "note",
           "problems": [],
           "quotes": []
@@ -1856,7 +1811,7 @@
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00046310000000000004
+      "cost_usd": 0.0009847200000000001
     },
     {
       "id": "46749",
@@ -1868,14 +1823,14 @@
       "types": [
         "table/list"
       ],
-      "answer": "The Comments entry for the Journal of the American College of Cardiology is \"14 issues/yr, peer-\". The Comments entry is cut off in the scanned page, and the rest of the text is garbled, so the original document should be checked to confirm the full wording.",
+      "answer": "The comment for the Journal of the American College of Cardiology is \"14 issues/yr, peer-rev.\"",
       "found": true,
       "verified": true,
-      "outcome": "proven, but not the answer",
-      "right": false,
+      "outcome": "proven, right",
+      "right": true,
       "claims": [
         {
-          "text": "The Comments entry for the Journal of the American College of Cardiology is \"14 issues/yr, peer-\".",
+          "text": "The comment for the Journal of the American College of Cardiology is \"14 issues/yr, peer-rev.\"",
           "status": "verified",
           "problems": [],
           "quotes": [
@@ -1885,18 +1840,12 @@
               "score": 100.0
             }
           ]
-        },
-        {
-          "text": "The Comments entry is cut off in the scanned page, and the rest of the text is garbled, so the original document should be checked to confirm the full wording.",
-          "status": "note",
-          "problems": [],
-          "quotes": []
         }
       ],
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.0007832000000000001
+      "cost_usd": 0.0010489600000000003
     },
     {
       "id": "55021",
@@ -1908,43 +1857,35 @@
       "types": [
         "layout"
       ],
-      "answer": "The agenda is for the Introduction to Alpha Program, No. 249. It groups its sessions under Product, Tox Plan, Components and Aerosol.",
+      "answer": "The agenda is for the Introduction to Alpha Program. The source document is marked as needing review, so this answer should be checked.",
       "found": true,
-      "verified": false,
+      "verified": true,
       "outcome": "proven, right",
       "right": true,
       "claims": [
         {
-          "text": "The agenda is for the Introduction to Alpha Program, No. 249.",
+          "text": "The agenda is for the Introduction to Alpha Program.",
           "status": "verified",
           "problems": [],
           "quotes": [
             {
-              "quote": "INTRODUCTION TO ALPHA PRoGRAM 249",
+              "quote": "INTRODUCTION TO ALPHA PRoGRAM",
               "status": "verified",
               "score": 100.0
             }
           ]
         },
         {
-          "text": "It groups its sessions under Product, Tox Plan, Components and Aerosol.",
-          "status": "unverified",
-          "problems": [
-            "quote not found in S1: \"with sessions grouped under Product, Tox Plan, Components and Aerosol\""
-          ],
-          "quotes": [
-            {
-              "quote": "with sessions grouped under Product, Tox Plan, Components and Aerosol",
-              "status": "not_found",
-              "score": null
-            }
-          ]
+          "text": "The source document is marked as needing review, so this answer should be checked.",
+          "status": "note",
+          "problems": [],
+          "quotes": []
         }
       ],
-      "quotes": 2,
-      "quotes_not_on_page": 1,
+      "quotes": 1,
+      "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00067683
+      "cost_usd": 0.0010654599999999998
     },
     {
       "id": "55099",
@@ -1956,14 +1897,14 @@
         "table/list",
         "layout"
       ],
-      "answer": "The meeting time given is 7 p.m.",
+      "answer": "The time given for the meeting is 7 p.m.",
       "found": true,
       "verified": true,
       "outcome": "proven, right",
       "right": true,
       "claims": [
         {
-          "text": "The meeting time given is 7 p.m.",
+          "text": "The time given for the meeting is 7 p.m.",
           "status": "verified",
           "problems": [],
           "quotes": [
@@ -1978,7 +1919,7 @@
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00031800999999999997
+      "cost_usd": 0.0007905700000000001
     },
     {
       "id": "55468",
@@ -1990,45 +1931,35 @@
       "types": [
         "free_text"
       ],
-      "answer": "The smooth move is to always have plenty of Camel's ready when the beach party begins. The source documents are marked as needing review, and the page text is garbled by OCR, so the wording of this tip should be checked against the original advertisement.",
+      "answer": "The smooth move when the beach party begins is to always have plenty of Camels ready. This advice comes from an advertisement that is marked as needing review.",
       "found": true,
       "verified": true,
-      "outcome": "proven, right",
-      "right": true,
+      "outcome": "proven, but not the answer",
+      "right": false,
       "claims": [
         {
-          "text": "The smooth move is to always have plenty of Camel's ready when the beach party begins.",
+          "text": "The smooth move when the beach party begins is to always have plenty of Camels ready.",
           "status": "verified",
           "problems": [],
           "quotes": [
             {
-              "quote": "Always have plenty of Came's",
+              "quote": "Always have plenty of Camel's ready when the beach party begins.",
               "status": "verified",
-              "score": 100.0
-            },
-            {
-              "quote": "ready when the beach",
-              "status": "verified",
-              "score": 100.0
-            },
-            {
-              "quote": "party begins.",
-              "status": "verified",
-              "score": 100.0
+              "score": 98.4
             }
           ]
         },
         {
-          "text": "The source documents are marked as needing review, and the page text is garbled by OCR, so the wording of this tip should be checked against the original advertisement.",
+          "text": "This advice comes from an advertisement that is marked as needing review.",
           "status": "note",
           "problems": [],
           "quotes": []
         }
       ],
-      "quotes": 3,
+      "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.0007569100000000001
+      "cost_usd": 0.001013
     },
     {
       "id": "63664",
@@ -2040,51 +1971,41 @@
       "types": [
         "table/list"
       ],
-      "answer": "The total degrees of freedom in the analysis of variance is 112. The 112 figure is marked with an asterisk because 7 degrees of freedom are missing from the table. The total of 112 may therefore be incomplete, and the source document should be checked before relying on it.",
+      "answer": "The total degrees of freedom is 112. The total is marked with an asterisk, which means some degrees of freedom are missing from the table, so the total may be incomplete.",
       "found": true,
-      "verified": false,
+      "verified": true,
       "outcome": "proven, right",
       "right": true,
       "claims": [
         {
-          "text": "The total degrees of freedom in the analysis of variance is 112.",
+          "text": "The total degrees of freedom is 112.",
           "status": "verified",
           "problems": [],
           "quotes": [
             {
-              "quote": "Total 112*",
+              "quote": "Total 112* 13,939.9",
               "status": "verified",
               "score": 100.0
             }
           ]
         },
         {
-          "text": "The 112 figure is marked with an asterisk because 7 degrees of freedom are missing from the table.",
-          "status": "unverified",
-          "problems": [
-            "112 is not in its quotes"
-          ],
+          "text": "The total is marked with an asterisk, which means some degrees of freedom are missing from the table, so the total may be incomplete.",
+          "status": "note",
+          "problems": [],
           "quotes": [
             {
-              "quote": "* 7 degrees of freedom missing",
+              "quote": "7 degrees of freedom missing",
               "status": "verified",
               "score": 100.0
             }
           ]
-        },
-        {
-          "text": "The total of 112 may therefore be incomplete, and the source document should be checked before relying on it.",
-          "status": "unverified",
-          "problems": [
-            "112 is not in its quotes"
-          ],
-          "quotes": []
         }
       ],
-      "quotes": 2,
+      "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.0006281
+      "cost_usd": 0.0009706999999999999
     },
     {
       "id": "47430",
@@ -2095,34 +2016,28 @@
       "types": [
         "layout"
       ],
-      "answer": "The document's summary describes a list titled \"Visiting Committees\" as its main content. The page text available for this document is garbled and does not clearly show the first line printed at the top of the page, so the title above is not confirmed as that line. This document is marked NEEDS REVIEW, so the answer relies on an unverified summary.",
+      "answer": "The first line of text printed at the top of the page is \"VISITING COMMITTEES\". This document is marked NEEDS REVIEW, and the heading was read from the page image because the OCR text did not capture it.",
       "found": true,
       "verified": false,
       "outcome": "right, not proven",
       "right": true,
       "claims": [
         {
-          "text": "The document's summary describes a list titled \"Visiting Committees\" as its main content.",
+          "text": "The first line of text printed at the top of the page is \"VISITING COMMITTEES\".",
           "status": "unverified",
           "problems": [
-            "quote not found in S1: \"A list titled \"Visiting Committees\" names the members of two committees\""
+            "quote not found in S2: \"VISITING COMMITTEES\""
           ],
           "quotes": [
             {
-              "quote": "A list titled \"Visiting Committees\" names the members of two committees",
+              "quote": "VISITING COMMITTEES",
               "status": "not_found",
               "score": null
             }
           ]
         },
         {
-          "text": "The page text available for this document is garbled and does not clearly show the first line printed at the top of the page, so the title above is not confirmed as that line.",
-          "status": "note",
-          "problems": [],
-          "quotes": []
-        },
-        {
-          "text": "This document is marked NEEDS REVIEW, so the answer relies on an unverified summary.",
+          "text": "This document is marked NEEDS REVIEW, and the heading was read from the page image because the OCR text did not capture it.",
           "status": "note",
           "problems": [],
           "quotes": []
@@ -2131,7 +2046,7 @@
       "quotes": 1,
       "quotes_not_on_page": 1,
       "quotes_weak": 0,
-      "cost_usd": 0.00062359
+      "cost_usd": 0.0006977999999999999
     },
     {
       "id": "47535",
@@ -2142,27 +2057,17 @@
       "types": [
         "table/list"
       ],
-      "answer": "The vacation days, 25 to 29 August, were spent in Nashville. The travel log that states this is marked as needing review, so this answer is unverified.",
+      "answer": "The vacation days were spent in Nashville. This travel log is marked as needing review, so the location should be checked against the original document.",
       "found": true,
       "verified": true,
       "outcome": "proven, right",
       "right": true,
       "claims": [
         {
-          "text": "The vacation days, 25 to 29 August, were spent in Nashville.",
+          "text": "The vacation days were spent in Nashville.",
           "status": "verified",
           "problems": [],
           "quotes": [
-            {
-              "quote": "AUGUST",
-              "status": "verified",
-              "score": 100.0
-            },
-            {
-              "quote": "25,26,27,28,29",
-              "status": "verified",
-              "score": 100.0
-            },
             {
               "quote": "Nashville vacation",
               "status": "verified",
@@ -2171,16 +2076,16 @@
           ]
         },
         {
-          "text": "The travel log that states this is marked as needing review, so this answer is unverified.",
+          "text": "This travel log is marked as needing review, so the location should be checked against the original document.",
           "status": "note",
           "problems": [],
           "quotes": []
         }
       ],
-      "quotes": 3,
+      "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.0007891999999999999
+      "cost_usd": 0.0008988
     },
     {
       "id": "47559",
@@ -2191,14 +2096,14 @@
       "types": [
         "layout"
       ],
-      "answer": "The document is an agenda. It is the agenda for a Semi-Annual Meeting of the Board of Members. The meeting was held on March 22, 1982. The sources do not say who issued the agenda or who received it.",
+      "answer": "This communication is an agenda. The agenda is for a Semi-Annual Meeting of the Board of Members.",
       "found": true,
       "verified": true,
       "outcome": "proven, right",
       "right": true,
       "claims": [
         {
-          "text": "The document is an agenda.",
+          "text": "This communication is an agenda.",
           "status": "verified",
           "problems": [],
           "quotes": [
@@ -2210,7 +2115,7 @@
           ]
         },
         {
-          "text": "It is the agenda for a Semi-Annual Meeting of the Board of Members.",
+          "text": "The agenda is for a Semi-Annual Meeting of the Board of Members.",
           "status": "verified",
           "problems": [],
           "quotes": [
@@ -2225,30 +2130,12 @@
               "score": 100.0
             }
           ]
-        },
-        {
-          "text": "The meeting was held on March 22, 1982.",
-          "status": "verified",
-          "problems": [],
-          "quotes": [
-            {
-              "quote": "March 22, 1982",
-              "status": "verified",
-              "score": 100.0
-            }
-          ]
-        },
-        {
-          "text": "The sources do not say who issued the agenda or who received it.",
-          "status": "note",
-          "problems": [],
-          "quotes": []
         }
       ],
-      "quotes": 4,
+      "quotes": 3,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.0007413
+      "cost_usd": 0.0011148500000000001
     },
     {
       "id": "56087",
@@ -2261,20 +2148,14 @@
         "layout",
         "Image/Photo"
       ],
-      "answer": "The sources do not say what the image of the gun represents; they mention it only as one of the cartoon images on the flyer. The flyer's documents are marked NEEDS REVIEW because they failed a check or could not be verified, so their content should be checked against the original before it is relied on.",
+      "answer": "The sources do not say what the gun image represents; they describe the flyer's cartoon images but do not link the gun to any item.",
       "found": false,
       "verified": false,
       "outcome": "wrong or not found, flagged",
       "right": false,
       "claims": [
         {
-          "text": "The sources do not say what the image of the gun represents; they mention it only as one of the cartoon images on the flyer.",
-          "status": "note",
-          "problems": [],
-          "quotes": []
-        },
-        {
-          "text": "The flyer's documents are marked NEEDS REVIEW because they failed a check or could not be verified, so their content should be checked against the original before it is relied on.",
+          "text": "The sources do not say what the gun image represents; they describe the flyer's cartoon images but do not link the gun to any item.",
           "status": "note",
           "problems": [],
           "quotes": []
@@ -2283,7 +2164,7 @@
       "quotes": 0,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00054483
+      "cost_usd": 0.0008690999999999999
     },
     {
       "id": "7014",
@@ -2294,26 +2175,26 @@
       "types": [
         "layout"
       ],
-      "answer": "The date at the top of the document is 04/04/2000, shown in the fax header line. The document is marked as needing review, and its text is partly garbled, so the top-left date is read from a fax header and should be checked against the original.",
+      "answer": "The date at the top left of the document is 04/04/2000. This document is marked as needing review, so the date should be checked against the original.",
       "found": true,
       "verified": true,
       "outcome": "proven, right",
       "right": true,
       "claims": [
         {
-          "text": "The date at the top of the document is 04/04/2000, shown in the fax header line.",
+          "text": "The date at the top left of the document is 04/04/2000.",
           "status": "verified",
           "problems": [],
           "quotes": [
             {
-              "quote": "04/04/2000 TUE 14:26 FAX 336 741 4189 RJRT 009/008 lg",
+              "quote": "04/04/2000 TUE 14:26",
               "status": "verified",
               "score": 100.0
             }
           ]
         },
         {
-          "text": "The document is marked as needing review, and its text is partly garbled, so the top-left date is read from a fax header and should be checked against the original.",
+          "text": "This document is marked as needing review, so the date should be checked against the original.",
           "status": "note",
           "problems": [],
           "quotes": []
@@ -2322,7 +2203,7 @@
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00063734
+      "cost_usd": 0.00106601
     },
     {
       "id": "64472",
@@ -2334,14 +2215,14 @@
       "types": [
         "table/list"
       ],
-      "answer": "The heading of the first column of the table is \"CHARACTERISTIC\". This answer comes from a document marked as needing review, so the table text should be checked against the original scan before relying on it.",
+      "answer": "The heading of the first column of the table is \"CHARACTERISTIC.\" This table comes from a document marked as needing review, so the heading should be checked against the original scan.",
       "found": true,
       "verified": true,
       "outcome": "proven, right",
       "right": true,
       "claims": [
         {
-          "text": "The heading of the first column of the table is \"CHARACTERISTIC\".",
+          "text": "The heading of the first column of the table is \"CHARACTERISTIC.\"",
           "status": "verified",
           "problems": [],
           "quotes": [
@@ -2353,7 +2234,7 @@
           ]
         },
         {
-          "text": "This answer comes from a document marked as needing review, so the table text should be checked against the original scan before relying on it.",
+          "text": "This table comes from a document marked as needing review, so the heading should be checked against the original scan.",
           "status": "note",
           "problems": [],
           "quotes": []
@@ -2362,7 +2243,7 @@
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00045549999999999996
+      "cost_usd": 0.00050182
     },
     {
       "id": "15334",
@@ -2374,23 +2255,37 @@
       "types": [
         "figure/diagram"
       ],
-      "answer": "The sources do not state a tagline for Essenza di Wills; they show only a partly legible brand logo label and no wording that identifies a tagline.",
-      "found": false,
+      "answer": "The tagline of Essenza di Wills is \"Your Essence. Your Soul.\" The tagline was read from the page image because the OCR text of this page does not include it, and the document needs review.",
+      "found": true,
       "verified": false,
-      "outcome": "wrong or not found, flagged",
-      "right": false,
+      "outcome": "right, not proven",
+      "right": true,
       "claims": [
         {
-          "text": "The sources do not state a tagline for Essenza di Wills; they show only a partly legible brand logo label and no wording that identifies a tagline.",
+          "text": "The tagline of Essenza di Wills is \"Your Essence. Your Soul.\"",
+          "status": "unverified",
+          "problems": [
+            "quote not found in S2: \"YOUR ESSENCE. YOUR SOUL.\""
+          ],
+          "quotes": [
+            {
+              "quote": "YOUR ESSENCE. YOUR SOUL.",
+              "status": "not_found",
+              "score": null
+            }
+          ]
+        },
+        {
+          "text": "The tagline was read from the page image because the OCR text of this page does not include it, and the document needs review.",
           "status": "note",
           "problems": [],
           "quotes": []
         }
       ],
-      "quotes": 0,
-      "quotes_not_on_page": 0,
+      "quotes": 1,
+      "quotes_not_on_page": 1,
       "quotes_weak": 0,
-      "cost_usd": 0.00030261000000000003
+      "cost_usd": 0.0009097
     },
     {
       "id": "64638",
@@ -2403,46 +2298,35 @@
       "types": [
         "Image/Photo"
       ],
-      "answer": "The caption at the bottom of the page identifies the person in the photograph as Miss Jaquelin Ambler, an alumna and Fulbright scholar in art history, who is shown examining a model of the new Music Department unit. The source text does not explicitly say which part of the page the photograph occupies, so placing this caption at the bottom is an inference from the sources' ordering. The sources come from documents marked NEEDS REVIEW, so this answer should be checked against the original document before it is relied on.",
+      "answer": "The photograph at the bottom is of Miss Jaquelin Ambler, an alumna and Fulbright scholar in art history. The source document needs review, so this answer should be checked against the original.",
       "found": true,
       "verified": true,
       "outcome": "proven, right",
       "right": true,
       "claims": [
         {
-          "text": "The caption at the bottom of the page identifies the person in the photograph as Miss Jaquelin Ambler, an alumna and Fulbright scholar in art history, who is shown examining a model of the new Music Department unit.",
+          "text": "The photograph at the bottom is of Miss Jaquelin Ambler, an alumna and Fulbright scholar in art history.",
           "status": "verified",
           "problems": [],
           "quotes": [
             {
-              "quote": "MISS JAQUELIN AMBLER,",
-              "status": "verified",
-              "score": 100.0
-            },
-            {
-              "quote": "examines model of new",
+              "quote": "MISS JAQUELIN AMBLER, alum-",
               "status": "verified",
               "score": 100.0
             }
           ]
         },
         {
-          "text": "The source text does not explicitly say which part of the page the photograph occupies, so placing this caption at the bottom is an inference from the sources' ordering.",
-          "status": "note",
-          "problems": [],
-          "quotes": []
-        },
-        {
-          "text": "The sources come from documents marked NEEDS REVIEW, so this answer should be checked against the original document before it is relied on.",
+          "text": "The source document needs review, so this answer should be checked against the original.",
           "status": "note",
           "problems": [],
           "quotes": []
         }
       ],
-      "quotes": 2,
+      "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.0008448
+      "cost_usd": 0.0010041999999999998
     },
     {
       "id": "64688",
@@ -2454,14 +2338,14 @@
       "types": [
         "table/list"
       ],
-      "answer": "The recommended daily energy intake for women in the DHSS (1969) guideline is 1900 kcal. This figure comes from a source marked as needing review, so it should be checked against the original DHSS (1969) document before it is relied on.",
+      "answer": "The recommended daily intake of energy for women is 1900 kcal. The source table is marked as needing review, so this figure should be checked against the original document.",
       "found": true,
-      "verified": false,
+      "verified": true,
       "outcome": "proven, right",
       "right": true,
       "claims": [
         {
-          "text": "The recommended daily energy intake for women in the DHSS (1969) guideline is 1900 kcal.",
+          "text": "The recommended daily intake of energy for women is 1900 kcal.",
           "status": "verified",
           "problems": [],
           "quotes": [
@@ -2473,18 +2357,16 @@
           ]
         },
         {
-          "text": "This figure comes from a source marked as needing review, so it should be checked against the original DHSS (1969) document before it is relied on.",
-          "status": "unverified",
-          "problems": [
-            "1969 is not in its quotes"
-          ],
+          "text": "The source table is marked as needing review, so this figure should be checked against the original document.",
+          "status": "note",
+          "problems": [],
           "quotes": []
         }
       ],
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00056837
+      "cost_usd": 0.0009585400000000001
     },
     {
       "id": "56578",
@@ -2496,29 +2378,51 @@
         "handwritten",
         "form"
       ],
-      "answer": "The sources do not show whether \"CA\" or \"CN\" is marked; the sales slip text does not mention either option. The available sales slip documents are flagged for review and their text is partly garbled, so a check of the original slip is needed to confirm any marking.",
-      "found": false,
+      "answer": "The option marked is CN. The CA box is empty and not marked. This answer is read from the scanned page image, not the OCR text, and the document is marked as needing review, so a person should confirm the checkbox.",
+      "found": true,
       "verified": false,
-      "outcome": "wrong or not found, flagged",
-      "right": false,
+      "outcome": "right, not proven",
+      "right": true,
       "claims": [
         {
-          "text": "The sources do not show whether \"CA\" or \"CN\" is marked; the sales slip text does not mention either option.",
-          "status": "note",
-          "problems": [],
-          "quotes": []
+          "text": "The option marked is CN.",
+          "status": "unverified",
+          "problems": [
+            "quote not found in S2: \"CN\""
+          ],
+          "quotes": [
+            {
+              "quote": "CN",
+              "status": "not_found",
+              "score": null
+            }
+          ]
         },
         {
-          "text": "The available sales slip documents are flagged for review and their text is partly garbled, so a check of the original slip is needed to confirm any marking.",
+          "text": "The CA box is empty and not marked.",
+          "status": "unverified",
+          "problems": [
+            "quote not found in S2: \"CA\""
+          ],
+          "quotes": [
+            {
+              "quote": "CA",
+              "status": "not_found",
+              "score": null
+            }
+          ]
+        },
+        {
+          "text": "This answer is read from the scanned page image, not the OCR text, and the document is marked as needing review, so a person should confirm the checkbox.",
           "status": "note",
           "problems": [],
           "quotes": []
         }
       ],
-      "quotes": 0,
-      "quotes_not_on_page": 0,
+      "quotes": 2,
+      "quotes_not_on_page": 2,
       "quotes_weak": 0,
-      "cost_usd": 0.0005865099999999999
+      "cost_usd": 0.001004
     },
     {
       "id": "56780",
@@ -2529,36 +2433,43 @@
       "types": [
         "table/list"
       ],
-      "answer": "The sources do not give a conformance to specifications figure for G-7-1; that product code does not appear in the report. The available quality assurance report for the week ending 04-07-91 is marked as needing review, so its figures should be checked before use.",
-      "found": false,
+      "answer": "The conformance to specifications for G-7-1 is 99.00%. The G-7-1 figure was read from the scanned page image, and its row is not in the OCR text, so it should be checked by a person.",
+      "found": true,
       "verified": false,
-      "outcome": "wrong or not found, flagged",
-      "right": false,
+      "outcome": "right, not proven",
+      "right": true,
       "claims": [
         {
-          "text": "The sources do not give a conformance to specifications figure for G-7-1; that product code does not appear in the report.",
+          "text": "The conformance to specifications for G-7-1 is 99.00%.",
+          "status": "unverified",
+          "problems": [
+            "7 is not in its quotes",
+            "1 is not in its quotes",
+            "99.00 is not in its quotes",
+            "quote not found in S2: \"G-7-1 99.00%\""
+          ],
+          "quotes": [
+            {
+              "quote": "G-7-1 99.00%",
+              "status": "not_found",
+              "score": null
+            }
+          ]
+        },
+        {
+          "text": "The G-7-1 figure was read from the scanned page image, and its row is not in the OCR text, so it should be checked by a person.",
           "status": "unverified",
           "problems": [
             "7 is not in its quotes",
             "1 is not in its quotes"
           ],
           "quotes": []
-        },
-        {
-          "text": "The available quality assurance report for the week ending 04-07-91 is marked as needing review, so its figures should be checked before use.",
-          "status": "unverified",
-          "problems": [
-            "04 is not in its quotes",
-            "07 is not in its quotes",
-            "91 is not in its quotes"
-          ],
-          "quotes": []
         }
       ],
-      "quotes": 0,
-      "quotes_not_on_page": 0,
+      "quotes": 1,
+      "quotes_not_on_page": 1,
       "quotes_weak": 0,
-      "cost_usd": 0.00037699999999999995
+      "cost_usd": 0.0012023000000000001
     },
     {
       "id": "65115",
@@ -2570,14 +2481,14 @@
         "table/list",
         "layout"
       ],
-      "answer": "The Snack Bar is listed under building 3, Pool/Patio Deck, on the resort map. The map text in the source is garbled, so the grouping of Snack Bar under building 3 is inferred from its position in the list, which runs before item 4.",
+      "answer": "The Snack Bar is listed under building number 3, Pool/Patio Deck.",
       "found": true,
-      "verified": false,
+      "verified": true,
       "outcome": "proven, right",
       "right": true,
       "claims": [
         {
-          "text": "The Snack Bar is listed under building 3, Pool/Patio Deck, on the resort map.",
+          "text": "The Snack Bar is listed under building number 3, Pool/Patio Deck.",
           "status": "verified",
           "problems": [],
           "quotes": [
@@ -2592,21 +2503,12 @@
               "score": 100.0
             }
           ]
-        },
-        {
-          "text": "The map text in the source is garbled, so the grouping of Snack Bar under building 3 is inferred from its position in the list, which runs before item 4.",
-          "status": "unverified",
-          "problems": [
-            "3 is not in its quotes",
-            "4 is not in its quotes"
-          ],
-          "quotes": []
         }
       ],
       "quotes": 2,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00052426
+      "cost_usd": 0.0009342300000000001
     },
     {
       "id": "65199",
@@ -2617,29 +2519,37 @@
       "types": [
         "form"
       ],
-      "answer": "The sources list the rating scale labels from Unacceptable to Comprehensive but do not show a code number next to Unacceptable. The page text is badly garbled in the scan, so the code for Unacceptable cannot be confirmed; the document needs review.",
-      "found": false,
+      "answer": "The rating scale runs from Unacceptable to Comprehensive. The code number for Unacceptable is printed beneath that word on the page image, but the OCR text does not include that number, so a person should confirm it against the original page.",
+      "found": true,
       "verified": false,
       "outcome": "wrong or not found, flagged",
       "right": false,
       "claims": [
         {
-          "text": "The sources list the rating scale labels from Unacceptable to Comprehensive but do not show a code number next to Unacceptable.",
-          "status": "note",
-          "problems": [],
-          "quotes": []
+          "text": "The rating scale runs from Unacceptable to Comprehensive.",
+          "status": "unverified",
+          "problems": [
+            "quote not found in S1: \"a 1 to 5 rating scale from Unacceptable to Comprehensive\""
+          ],
+          "quotes": [
+            {
+              "quote": "a 1 to 5 rating scale from Unacceptable to Comprehensive",
+              "status": "not_found",
+              "score": null
+            }
+          ]
         },
         {
-          "text": "The page text is badly garbled in the scan, so the code for Unacceptable cannot be confirmed; the document needs review.",
+          "text": "The code number for Unacceptable is printed beneath that word on the page image, but the OCR text does not include that number, so a person should confirm it against the original page.",
           "status": "note",
           "problems": [],
           "quotes": []
         }
       ],
-      "quotes": 0,
-      "quotes_not_on_page": 0,
+      "quotes": 1,
+      "quotes_not_on_page": 1,
       "quotes_weak": 0,
-      "cost_usd": 0.00046849999999999995
+      "cost_usd": 0.00135366
     },
     {
       "id": "8046",
@@ -2651,14 +2561,14 @@
       "types": [
         "form"
       ],
-      "answer": "The promotion is called S. California Beach 2-Pack Lighter. The promotion offers a free CAMEL Lighter with a 2-pack purchase. The lighter is packed in a sleeve, with 20 per SKU. The promotion is to be worked in beach locations. The VAP payment for the promotion is $14.00 per 6M case.",
+      "answer": "The promotion is the S. California Beach 2-Pack Lighter. The promotion offers a free CAMEL Lighter with a 2-pack purchase. The promotion is to be worked in beach locations.",
       "found": true,
       "verified": true,
       "outcome": "proven, right",
       "right": true,
       "claims": [
         {
-          "text": "The promotion is called S. California Beach 2-Pack Lighter.",
+          "text": "The promotion is the S. California Beach 2-Pack Lighter.",
           "status": "verified",
           "problems": [],
           "quotes": [
@@ -2675,19 +2585,7 @@
           "problems": [],
           "quotes": [
             {
-              "quote": "Free CAMEL Lighter with 2-pack purchase",
-              "status": "verified",
-              "score": 100.0
-            }
-          ]
-        },
-        {
-          "text": "The lighter is packed in a sleeve, with 20 per SKU.",
-          "status": "verified",
-          "problems": [],
-          "quotes": [
-            {
-              "quote": "Sleeve with lighter packed 20 per SKU",
+              "quote": "1) Promotion Description: Free CAMEL Lighter with 2-pack purchase",
               "status": "verified",
               "score": 100.0
             }
@@ -2699,29 +2597,17 @@
           "problems": [],
           "quotes": [
             {
-              "quote": "Promotion to be worked in beach locations",
-              "status": "verified",
-              "score": 100.0
-            }
-          ]
-        },
-        {
-          "text": "The VAP payment for the promotion is $14.00 per 6M case.",
-          "status": "verified",
-          "problems": [],
-          "quotes": [
-            {
-              "quote": "VAP Payment per — $14.00/6M Case*",
+              "quote": "4) Special Instructions: Promotion to be worked in beach locations",
               "status": "verified",
               "score": 100.0
             }
           ]
         }
       ],
-      "quotes": 5,
+      "quotes": 3,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00091179
+      "cost_usd": 0.0012102200000000001
     },
     {
       "id": "57258",
@@ -2733,14 +2619,14 @@
       "types": [
         "free_text"
       ],
-      "answer": "The document gives a birth dearth in the 1980s as the reason for fewer teenagers. The sources do not explain what caused the birth dearth.",
+      "answer": "The slide gives a birth dearth in the 1980s as the reason for fewer teenagers.",
       "found": true,
       "verified": false,
       "outcome": "wrong or not found, flagged",
       "right": false,
       "claims": [
         {
-          "text": "The document gives a birth dearth in the 1980s as the reason for fewer teenagers.",
+          "text": "The slide gives a birth dearth in the 1980s as the reason for fewer teenagers.",
           "status": "unverified",
           "problems": [
             "1980 is not in its quotes"
@@ -2752,18 +2638,12 @@
               "score": 100.0
             }
           ]
-        },
-        {
-          "text": "The sources do not explain what caused the birth dearth.",
-          "status": "note",
-          "problems": [],
-          "quotes": []
         }
       ],
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00052459
+      "cost_usd": 0.0009006800000000001
     },
     {
       "id": "57287",
@@ -2796,7 +2676,7 @@
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.000465
+      "cost_usd": 0.0009573300000000002
     }
   ],
   "chat": [
@@ -2809,18 +2689,18 @@
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00047410000000000003
+      "cost_usd": 0.00044055000000000006
     },
     {
       "id": "32900",
       "q": "Where is the meeting of the steering committee planned at ?",
-      "reply": "The steering committee meeting is planned for the Holiday Inn Downtown in Jefferson City, Missouri.\n\n\"at the Holiday Inn Downtown, Jefferson City, Missouri.\"",
+      "reply": "Holiday Inn Downtown, Jefferson City, Missouri\n\n\"at the Holiday Inn Downtown, Jefferson City, Missouri.\"",
       "right": true,
       "short_right": true,
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 1,
-      "cost_usd": 0.0004673
+      "cost_usd": 0.0004808
     },
     {
       "id": "319",
@@ -2836,18 +2716,18 @@
     {
       "id": "42027",
       "q": "What are the cash and cash equivalents (Notes 1 and 14) for 2008?",
-      "reply": "**$10,768 million**\n\n\"Cash and cash equivalents (Notes 1 and 14)\" ... \"$10,768\"",
+      "reply": "**$10,768 (in millions)**\n\n\"Cash and cash equivalents (Notes 1 and 14)\" ... \"$10,768\"",
       "right": true,
       "short_right": true,
       "quotes": 2,
       "quotes_not_on_page": 1,
       "quotes_weak": 0,
-      "cost_usd": 0.0004957999999999999
+      "cost_usd": 0.0004988
     },
     {
       "id": "25680",
       "q": "what day of the week is mentioned in the document?",
-      "reply": "Friday\n\n\"FRIDAY, NOVEMBER 21, 1975\"",
+      "reply": "Friday\n\"FRIDAY, NOVEMBER 21, 1975\"",
       "right": true,
       "short_right": true,
       "quotes": 1,
@@ -2858,35 +2738,35 @@
     {
       "id": "58536",
       "q": "What is the Progress Report Number given?",
-      "reply": "37\n\"PROGRESS REPORT 37\"",
+      "reply": "37\n\n\"PROGRESS REPORT 37\"",
       "right": true,
       "short_right": true,
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.0004073
+      "cost_usd": 0.00042429999999999996
     },
     {
       "id": "47474",
       "q": "What is the text printed above the table?",
-      "reply": "PLEASE SEE THAT ALL CHECKS ARE ENDORSED\n\nThe document reads: \"PLEASE SEE THAT ALL CHECKS ARE ENDORSED\"",
+      "reply": "PLEASE SEE THAT ALL CHECKS ARE ENDORSED\n\nThe document shows: \"PLEASE SEE THAT ALL CHECKS ARE ENDORSED\"",
       "right": true,
       "short_right": true,
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00019989999999999998
+      "cost_usd": 0.0002009
     },
     {
       "id": "50503",
       "q": "Which is the project with the highest(highest value) priority?",
-      "reply": "Sand/Inorganics in Tobacco (priority 17.0)\n\n\"55. Sand/Inorganics in Tobacco\"",
+      "reply": "Sand/Inorganics in Tobacco\n\n\"55. Sand/Inorganics in Tobacco\"",
       "right": true,
       "short_right": true,
       "quotes": 1,
       "quotes_not_on_page": 1,
       "quotes_weak": 0,
-      "cost_usd": 0.0005219999999999999
+      "cost_usd": 0.000528
     },
     {
       "id": "6800",
@@ -2897,7 +2777,7 @@
       "quotes": 2,
       "quotes_not_on_page": 0,
       "quotes_weak": 1,
-      "cost_usd": 0.0004142
+      "cost_usd": 0.00045561999999999995
     },
     {
       "id": "50724",
@@ -2908,7 +2788,7 @@
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00048389
+      "cost_usd": 0.00049654
     },
     {
       "id": "1888",
@@ -2919,40 +2799,40 @@
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 1,
-      "cost_usd": 0.00045939999999999995
+      "cost_usd": 0.0004589
     },
     {
       "id": "51742",
       "q": "What is the phone number written in the ‘slip’?",
-      "reply": "**312-431-3680**\n\nThe document shows the handwritten entry \"3/2 - 431 - 3680\" in the Phone field, with the printed labels \"Area Code,\" \"Number,\" and \"Extension\" beneath it. The first digit of the area code is written in a way that looks like a slash, so I read it as 312.",
+      "reply": "312-431-3680\n\nThe handwritten entry on the Phone line reads \"3/2 - 431 - 3680,\" with the labels \"Area Code,\" \"Number,\" and \"Extension\" beneath it. The first group is written as \"3/2,\" which I read as the area code 312. The extension field is blank.",
       "right": true,
       "short_right": true,
       "quotes": 4,
       "quotes_not_on_page": 4,
       "quotes_weak": 0,
-      "cost_usd": 0.0002889
+      "cost_usd": 0.00033099000000000003
     },
     {
       "id": "47758",
       "q": "What is the heading at the top of the page?",
-      "reply": "SCHEDULE OF EXPENSES AND AMOUNTS. CLAIMED\n\n\"SCHEDULE OF EXPENSES AND AMOUNTS. CLAIMED\"",
+      "reply": "SCHEDULE OF EXPENSES AND AMOUNTS CLAIMED\n\n\"SCHEDULE OF EXPENSES AND AMOUNTS. CLAIMED\"",
       "right": true,
       "short_right": true,
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.0005172200000000001
+      "cost_usd": 0.00049027
     },
     {
       "id": "60393",
       "q": "What is the date of the message?",
-      "reply": "2/25/8 (the final digit is hard to read; it may be 88)\n\nThe handwritten date on the form reads \"Date 2 / 25 / 8\" next to the printed label \"Date\".",
+      "reply": "**2/25/82** (as best I can read the handwriting)\n\nThe date is handwritten on the line after the printed \"Date\" label. The last digit is hard to make out, so the year could also be read differently. The only printed words near the entry are \"Date\" and \"Time.\"",
       "right": false,
       "short_right": false,
       "quotes": 1,
       "quotes_not_on_page": 1,
       "quotes_weak": 0,
-      "cost_usd": 0.00034936
+      "cost_usd": 0.0003051
     },
     {
       "id": "52305",
@@ -2968,24 +2848,24 @@
     {
       "id": "61168",
       "q": "How many animals receive 0.30% of Lysine and 0.15% Threonine?",
-      "reply": "**9 animals**\n\nThe table row for \"0.30%\" under Lysine Levels and the column for \"0.15%\" under Threonine Levels both lead to the entry \"9 animals.\"",
-      "right": true,
-      "short_right": true,
-      "quotes": 2,
-      "quotes_not_on_page": 2,
-      "quotes_weak": 0,
-      "cost_usd": 0.00055517
-    },
-    {
-      "id": "36588",
-      "q": "what is the % not eating for Potato chips ?",
-      "reply": "30\n\n\"30\" and \"1. Potato chips\" (from the Miscellaneous Food Items table, Table 3)",
+      "reply": "9\n\n\"9 animals\"",
       "right": true,
       "short_right": true,
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00046599999999999994
+      "cost_usd": 0.0005012700000000001
+    },
+    {
+      "id": "36588",
+      "q": "what is the % not eating for Potato chips ?",
+      "reply": "30\n\n\"Potato chips\" is listed with \"30\" in the \"% Not Eating\" column of the Miscellaneous Food Items table (Table 3).",
+      "right": true,
+      "short_right": true,
+      "quotes": 2,
+      "quotes_not_on_page": 1,
+      "quotes_weak": 0,
+      "cost_usd": 0.0005131500000000001
     },
     {
       "id": "61226",
@@ -2996,7 +2876,7 @@
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.0004683
+      "cost_usd": 0.00051183
     },
     {
       "id": "45070",
@@ -3007,7 +2887,7 @@
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00010240999999999999
+      "cost_usd": 9.309999999999999e-05
     },
     {
       "id": "45124",
@@ -3018,18 +2898,18 @@
       "quotes": 2,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.000214
+      "cost_usd": 0.000204
     },
     {
       "id": "37001",
       "q": "Which is suggested source mentioned in the form?",
-      "reply": "The Jaques Cattell Press\n\n\"The Jaques Cattell Press\"",
+      "reply": "The Jaques Cattell Press\n\n\"SUGGESTED SOURCE The Jaques Cattell Press\"",
       "right": true,
       "short_right": true,
       "quotes": 1,
       "quotes_not_on_page": 0,
-      "quotes_weak": 0,
-      "cost_usd": 0.00044539
+      "quotes_weak": 1,
+      "cost_usd": 0.00037489999999999995
     },
     {
       "id": "4522",
@@ -3040,29 +2920,29 @@
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00046579999999999994
+      "cost_usd": 0.0004537999999999999
     },
     {
       "id": "59540",
       "q": "What is the title provided in the left of the document",
-      "reply": "Judges for the 1971 Golden Carnation Award\n\n\"JUDGES FOR THE 1971\" \"GOLDEN CARNATION AWARD\"",
+      "reply": "Judges for the 1971 Golden Carnation Award\n\n\"JUDGES FOR THE 1971\" and \"GOLDEN CARNATION AWARD\"",
       "right": true,
       "short_right": true,
       "quotes": 2,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00048609
+      "cost_usd": 0.00046489999999999997
     },
     {
       "id": "62093",
       "q": "What is the average of all samples at 24:00?",
-      "reply": "128.8\n\n\"24:00\" and \"128.8\"",
+      "reply": "128.8\n\n\"24:00 | 127.5 | 129.0 | 130.0 | 128.8\"",
       "right": true,
       "short_right": true,
-      "quotes": 0,
+      "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.0004996
+      "cost_usd": 0.00055066
     },
     {
       "id": "21211",
@@ -3073,7 +2953,7 @@
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00048521
+      "cost_usd": 0.00046156
     },
     {
       "id": "37666",
@@ -3095,7 +2975,7 @@
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.000484
+      "cost_usd": 0.00048510000000000003
     },
     {
       "id": "46233",
@@ -3106,40 +2986,40 @@
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.0005379
+      "cost_usd": 0.0005434000000000001
     },
     {
       "id": "5557",
       "q": "How many packs are free if you buy 1 pack?",
-      "reply": "1\n\n\"Buy 1 Pack Get 1 Free\"",
+      "reply": "1\n\n\"(Buy 1 Pack Get 1 Free)\"",
       "right": true,
       "short_right": true,
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.0005143600000000001
+      "cost_usd": 0.00045809999999999997
     },
     {
       "id": "46749",
       "q": "What is the 'Comments' against 'Journal of American College of Cardiology'?",
-      "reply": "14 issues/yr, peer-rev.\n\n\"14 issues/yr, peer-\" and \"rev.\"",
+      "reply": "14 issues/yr, peer-rev.\n\n\"14 issues/yr, peer-rev.\"",
       "right": true,
       "short_right": true,
       "quotes": 1,
       "quotes_not_on_page": 0,
-      "quotes_weak": 0,
-      "cost_usd": 0.00053251
+      "quotes_weak": 1,
+      "cost_usd": 0.0004751
     },
     {
       "id": "55021",
       "q": "What is the Agenda for?",
-      "reply": "Introduction to the Alpha Program\n\n\"INTRODUCTION TO ALPHA PROGRAM\"",
+      "reply": "Introduction to the Alpha Program\n\n\"AGENDA FOR INTRODUCTION TO ALPHA PROGRAM\"",
       "right": true,
       "short_right": false,
       "quotes": 1,
       "quotes_not_on_page": 0,
-      "quotes_weak": 0,
-      "cost_usd": 0.0004664999999999999
+      "quotes_weak": 1,
+      "cost_usd": 0.000495
     },
     {
       "id": "55099",
@@ -3155,24 +3035,24 @@
     {
       "id": "55468",
       "q": "What is the smooth move when the beach party begins?",
-      "reply": "Always have plenty of Camel's ready.\n\n\"Always have plenty of Camel's ready when the beach party begins.\"",
+      "reply": "Always have plenty of Camels ready.\n\n\"Always have plenty of Camel's ready when the beach party begins.\"",
       "right": true,
       "short_right": false,
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00058487
+      "cost_usd": 0.0005417
     },
     {
       "id": "63664",
       "q": "What is the total degrees of freedom?",
-      "reply": "112\n\n\"112*\"",
+      "reply": "112*\n\n\"Total | 112* | 13,939.9\"\n\nThe asterisk indicates that 7 degrees of freedom are missing, as noted in the document: \"* 7 degrees of freedom missing (see Table 1')\"",
       "right": true,
       "short_right": true,
-      "quotes": 0,
+      "quotes": 2,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.0004642
+      "cost_usd": 0.00049412
     },
     {
       "id": "47430",
@@ -3183,51 +3063,51 @@
       "quotes": 1,
       "quotes_not_on_page": 1,
       "quotes_weak": 0,
-      "cost_usd": 0.00032615
+      "cost_usd": 0.00034484999999999995
     },
     {
       "id": "47535",
       "q": "Where were the vacation days spend?",
-      "reply": "Nashville\n\n\"Nashville\" and \"vacation\"",
+      "reply": "Nashville\n\n\"Nashville\" appears in the \"LOCATION OUTSIDE NYC\" column on the row for 25, 26, 27, 28, 29, which is marked \"vacation\" under \"PURPOSE OF TRIP.\"",
       "right": true,
       "short_right": true,
-      "quotes": 2,
+      "quotes": 4,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00050886
+      "cost_usd": 0.00054076
     },
     {
       "id": "47559",
       "q": "What type of communication is this?",
-      "reply": "An agenda for a meeting.\n\n\"Semi-Annual Meeting of the Board of Members\" and \"Agenda\"",
+      "reply": "An agenda for a meeting\n\n\"Semi-Annual Meeting of the Board of Members\" and \"Agenda\"",
       "right": true,
       "short_right": true,
       "quotes": 2,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00053988
+      "cost_usd": 0.00048179999999999995
     },
     {
       "id": "56087",
       "q": "What does the image of the gun represent?",
-      "reply": "The document doesn't explicitly say what the gun represents. It appears beside the word \"Criminals,\" which suggests the gun stands for criminals, but that is an inference from placement.\n\n\"Criminals\"",
-      "right": true,
-      "short_right": true,
-      "quotes": 2,
-      "quotes_not_on_page": 0,
-      "quotes_weak": 0,
-      "cost_usd": 0.00058751
-    },
-    {
-      "id": "7014",
-      "q": "What date mentioned in the top left of the document ?",
-      "reply": "04/04/2000\n\nSupporting text from the top left of the document: \"04/04/2000 TUE 14:26 FAX 336 741 4189 RJRT\"",
+      "reply": "The document doesn't explicitly say what the gun represents, but it appears to stand for criminals.\n\n\"Criminals\"",
       "right": true,
       "short_right": true,
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.0004861
+      "cost_usd": 0.0005405999999999999
+    },
+    {
+      "id": "7014",
+      "q": "What date mentioned in the top left of the document ?",
+      "reply": "04/04/2000\n\nThe top-left line reads: \"04/04/2000 TUE 14:26 FAX 336 741 4189 RJRT\"",
+      "right": true,
+      "short_right": true,
+      "quotes": 1,
+      "quotes_not_on_page": 0,
+      "quotes_weak": 0,
+      "cost_usd": 0.0004856
     },
     {
       "id": "64472",
@@ -3238,78 +3118,78 @@
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00011429999999999999
+      "cost_usd": 0.00012958000000000002
     },
     {
       "id": "15334",
       "q": "What is the tagline of ESSENZA DI WILLLS?",
-      "reply": "YOUR ESSENCE. YOUR SOUL.\n\n\"YOUR ESSENCE. YOUR SOUL.\"",
+      "reply": "YOUR ESSENCE. YOUR SOUL.\n\nSupporting text from the document: \"YOUR ESSENCE. YOUR SOUL.\"",
       "right": true,
       "short_right": true,
       "quotes": 1,
       "quotes_not_on_page": 1,
       "quotes_weak": 0,
-      "cost_usd": 0.00049071
+      "cost_usd": 0.00043059999999999995
     },
     {
       "id": "64638",
       "q": "Whose photograph is given at the bottom?",
-      "reply": "Miss Jaquelin Ambler\n\n\"MISS JAQUELIN AMBLER, alumna and Fulbright scholar in art history, examines model of new Music Department unit.\"",
+      "reply": "Miss Jaquelin Ambler's photograph is at the bottom.\n\nThe caption reads: \"MISS JAQUELIN AMBLER, alumna and Fulbright scholar in art history, examines model of new Music Department unit.\"",
       "right": true,
       "short_right": true,
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00048639999999999995
+      "cost_usd": 0.00053669
     },
     {
       "id": "64688",
       "q": "What is the recommended intake of Energy in women?",
-      "reply": "1900 kcal\n\n\"Energy | 53.7 | 2100 kcal | 74.0 | 1900 kcal\"",
+      "reply": "1900 kcal\n\nThe table's Energy row lists \"1900 kcal\" under the women's Recommended Intake column.",
       "right": true,
       "short_right": true,
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.000434
+      "cost_usd": 0.00047599999999999997
     },
     {
       "id": "56578",
       "q": "Which option is marked, \"CA\" or \"CN\"?",
-      "reply": "**CN**\n\nThe document shows \"CN\" with a handwritten X in its box, while the box beside \"CA\" is empty. The supporting words are \"CN\" and \"CA.\"",
+      "reply": "**CN**\n\nThe document shows \"CA\" with an empty box and \"CN\" with a handwritten X in its box. The supporting text is \"CN\" and \"CA\".",
       "right": true,
       "short_right": true,
       "quotes": 2,
       "quotes_not_on_page": 2,
       "quotes_weak": 0,
-      "cost_usd": 0.00052525
+      "cost_usd": 0.0005070999999999999
     },
     {
       "id": "56780",
       "q": "What is the 'conformance to specifications' for G-7-1?",
-      "reply": "99.00%\n\n\"G-7-1\" is listed with a conformance to specifications of \"99.00%\" in the 90, 92, and 603 Processing table.",
+      "reply": "99.00%\n\n\"G-7-1 99.00%\"",
       "right": true,
       "short_right": true,
       "quotes": 1,
       "quotes_not_on_page": 1,
       "quotes_weak": 0,
-      "cost_usd": 0.00053405
+      "cost_usd": 0.0005049000000000001
     },
     {
       "id": "65115",
       "q": "In which building # is Snack bar?",
-      "reply": "3\n\n\"Pool/Patio Deck\" \"Snack Bar\"",
+      "reply": "3\n\n\"3. Pool/Patio Deck\nSnack Bar\"",
       "right": true,
       "short_right": true,
-      "quotes": 2,
+      "quotes": 0,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00052239
+      "cost_usd": 0.00050919
     },
     {
       "id": "65199",
       "q": "What is the code for Unacceptable?",
-      "reply": "1\n\n\"Unacceptable\" appears above \"1\" in the rating scale at the bottom of the page.",
+      "reply": "1\n\nThe rating scale lists \"Unacceptable\" above the number \"1\".",
       "right": true,
       "short_right": true,
       "quotes": 1,
@@ -3326,29 +3206,29 @@
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00046068
+      "cost_usd": 0.0004188
     },
     {
       "id": "57258",
       "q": "What is the reason for fewer teenagers?",
-      "reply": "Birth dearth of the '80s.\n\n\"Birth Dearth of the '80's; fewer teenagers\"",
+      "reply": "The document attributes fewer teenagers to a birth dearth in the '80s.\n\n\"Birth Dearth of the '80's; fewer teenagers\"",
       "right": true,
-      "short_right": true,
+      "short_right": false,
       "quotes": 1,
       "quotes_not_on_page": 0,
       "quotes_weak": 0,
-      "cost_usd": 0.00047439999999999993
+      "cost_usd": 0.0004963999999999999
     },
     {
       "id": "57287",
       "q": "What is the phone number of the Registered Office of ITC Limited?",
-      "reply": "033-2288 9371\n\n\"Phone : 033-2288 9371\"",
+      "reply": "033-2288 9371\n\n\"Virginia House 37 Jawaharlal Nehru Road, Kolkata 700 071, India Phone : 033-2288 9371\"",
       "right": true,
       "short_right": true,
       "quotes": 1,
       "quotes_not_on_page": 0,
-      "quotes_weak": 0,
-      "cost_usd": 0.00041779999999999996
+      "quotes_weak": 1,
+      "cost_usd": 0.0004914800000000001
     }
   ]
 }

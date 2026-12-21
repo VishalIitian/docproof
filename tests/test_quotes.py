@@ -1,7 +1,7 @@
 from conftest import AGREEMENT_LINES, make_pdf
 
 from docproof import ingest
-from docproof.quotes import QuoteFinder, status, unsupported_numbers, value_in_quote
+from docproof.quotes import QuoteFinder, differing_numbers, status, unsupported_numbers, value_in_quote
 
 
 def _pages(tmp_path):
@@ -57,3 +57,10 @@ def test_value_in_quote():
     assert value_in_quote("2026-04-01", "from 1 April 2026")
     assert not value_in_quote("three months", "with two months notice")
     assert value_in_quote("refundable", quote)
+
+
+def test_numbers_a_close_quote_gets_different_from_the_page():
+    assert differing_numbers("founded in 1944 by J. Pascrell", "founded in 1044 by J. Paserell") == (["1944"], ["1044"])
+    assert differing_numbers("rent of Rs.25,000/-", "rent of Rs. 25,000") == ([], [])  # same number, other format
+    assert differing_numbers("due on 01/03/2026", "due on 1/3/2026") == ([], [])
+    assert differing_numbers("a deposit of Rs. 1,50,000", "a deposit of Rs.") == (["1,50,000"], [])

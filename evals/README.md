@@ -71,7 +71,7 @@ known answers: totals with filters, a count, an average, the top supplier, the t
 included an item, a GSTIN lookup in the page text, and two questions whose answer is "nothing on file". Results:
 [`results/rag-claude-haiku-5-5.md`](results/rag-claude-haiku-5-5.md).
 
-- Haiku 5.5: **13 of 13**, about $0.01 for all the questions.
+- Haiku 5.5: **13 of 13**, about $0.02 for all the questions.
 - The first run got 11 of 13, and both misses were real gaps. Asked for an average, the model correctly refused to
   divide by itself, since numbers are meant to come from code, but the code didn't compute averages; it does now.
   Asked which invoices included cotton fabric, it found 6 of the 8: text search returns the top 6 matches, so it can
@@ -95,15 +95,22 @@ finder. Results: [`results/docs-claude-haiku-5-5.md`](results/docs-claude-haiku-
 |---|---|---|
 | Type detected (14 documents + 3 invoices) | 17 / 17 | |
 | Tampered statement caught when read | yes, 0 false alarms | |
-| Right answer (46 questions with one) | 45 | 46 |
-| ...where every claim was also proven on the page | 44 | (nothing is checked) |
-| Quoted the sentence that holds the answer | 39 / 40 | 40 / 40 |
-| Quotes not on the page | 0 of 61 | 0 of 68 |
-| Said "not in the document" when it isn't (14) | 14 | 13 |
+| Right answer (46 questions with one) | 46 | 46 |
+| ...where every claim was also proven on the page | 43 | (nothing is checked) |
+| Quoted the sentence that holds the answer | 38 / 40 | 40 / 40 |
+| Quotes not on the page | 0 of 62 | 0 of 71 |
+| Said "not in the document" when it isn't (14) | 14 | 14 |
 | Warned that the tampered statement doesn't add up | 3 of 3 answers | 1 of 3 |
-| Questions across all 17 documents (search finds the document) | 4 / 5 right, 5 / 5 right document | not possible |
-| Custom fields (82 values from 8 documents) | 74 verified and right, 0 verified and wrong | |
-| Cost | $0.08 | $0.05 |
+| Questions across all 17 documents (search finds the document) | 5 / 5 right, 5 / 5 right document | not possible |
+| Custom fields (82 values from 8 documents) | 75 verified and right, 0 verified and wrong | |
+| Cost | $0.09 | $0.05 |
+
+This run came after scanned pages started going to the answer step as images. The run before got 45 right and 44
+fully proven. Of the 3 right answers not fully proven now, one is the Bengaluru deposit: it was read right off the
+photo ("Rs. 1,60,000", where the earlier run gave the OCR's "1,60.000") and flagged, because the OCR text disagrees.
+In the other two, the model added a number nobody asked for (a flat number, an account number) on digital PDFs,
+which get no images, and the claim was marked not proven. That's run-to-run variation, and the number check caught
+it.
 
 **The honest reading.** On short, clean documents the plain chat way answers as well as docproof, and when asked to
 quote, Haiku 5.5 quoted the page exactly every time. The difference isn't that docproof's model is smarter. It's
@@ -145,28 +152,39 @@ is uploaded with no type given and the question asked about that page; the same 
 question the chat way. The pages stay in the gitignored `evals/real/`; `--fetch` downloads them (about 15 MB).
 Results: [`results/docvqa-claude-haiku-5-5.md`](results/docvqa-claude-haiku-5-5.md).
 
-| Haiku 5.5, 50 real pages | docproof | Chat way |
-|---|---|---|
-| Right answer | 34 | 49 |
-| Right, and every claim proven on the page | 29 | (nothing is checked) |
-| Quotes not on the page | 5 of 62 | 15 of 63 |
-| Marked proven but not the people's answer | 6 (below) | |
-| Cost | $0.10 | $0.02 |
+| Haiku 5.5, 50 real pages | docproof, text only (before) | docproof, text and page image | Chat way |
+|---|---|---|---|
+| Right answer | 34 | **42** | 49 |
+| Right, and every claim proven on the page | 29 | **32** | (nothing is checked) |
+| Marked proven but not the people's answer | 6 | **1** | |
+| Quotes not on the page | 5 of 62 | 8 of 59 | 14 of 65 |
+| Cost | $0.10 | $0.12 | $0.02 |
 
-**docproof loses on old scans, and the reason is clear.** Its answer step reads the page's OCR text, not the page
-image. On these pages OCR is poor (a median of 118 words found per page, one page with a single word), so docproof
-often couldn't find the answer, or quoted the OCR's misreading: "Paserell" for Pascrell, "1044" for 1944. The quote
-check then "proved" them, because the OCR text really does say that. The chat way looks at the image itself and got
-49. On the other side, the chat way's quotes were off the page 15 times out of 63, where docproof's were off 5 times.
+**First run: docproof lost on old scans, and the reason was clear.** Its answer step read the page's OCR text, not
+the page image. On these pages OCR is poor (a median of 118 words found per page, one page with a single word), so
+docproof often couldn't find the answer, or quoted the OCR's misreading: "Paserell" for Pascrell, "1044" for 1944. The
+quote check then "proved" them, because the OCR text really does say that. Of its 6 "proven but not the people's
+answer", 2 were those misreadings, 1 a cut-off quote, 1 a wrong answer (the largest number in a column, not the
+project the question meant), 1 half right ("Propose Designation" for "Propose Priority Designation"), and 1 a right
+answer the scoring missed ("Kay Carter" for "Ms. Kay Carter").
 
-Of the 6 "proven but not the people's answer": 2 are OCR misreadings proven against OCR text (above), 1 a cut-off
-quote, 1 a wrong answer (it named the largest number in a column, not the project the question meant), 1 half
-right ("Propose Designation" for "Propose Priority Designation"), and 1 right answer the scoring missed ("Kay
-Carter" for "Ms. Kay Carter").
+**The fix** (`rag.scanned_pages`, `quotes.differing_numbers`): for a search question, up to 4 scanned pages go to the
+answer step as images next to their OCR text, and the model quotes what the image shows. Code still looks for the
+quote among the OCR words. When a quote matches closely but one of its numbers isn't in the matched OCR text, the
+claim is weak with "the page text (OCR) reads 1044 here, not 1944: check the scan": neither reading is taken on
+trust. On a page with a text layer, the same mismatch is a misquote, and the claim isn't proven.
 
-What this calls for: on scans and photos, give the answer step the page images as well as the text, keep checking
-quotes against the OCR words, and when the OCR reads a number differently from the model, mark the claim "check
-this" instead of proven. Not done yet.
+**Second run.** 42 right, and only 1 answer marked proven that isn't the people's answer: "always have plenty of
+Camels ready", where the label is the whole sentence including "when the beach party begins", which the question
+already says. The 1944 date is now right and flagged for a person, not "proven" as 1044. The 10 right but not proven:
+5 read off the image where the OCR text doesn't have those words at all (so the quote can't be found), 2 numbers
+the OCR reads differently (flagged as above), 1 quote only roughly on the page, and 2 where the claim had a number
+its quote doesn't (one of them only the digits in a product name, "B1G4F"). More quotes are off the page (8 against
+5), for the same reason: the model now quotes what the image shows. Each of those is flagged, which is the point.
+The cost went up by 2 cents for the 50 pages.
+
+The chat way still gets more right (49). It is never checked, though: 14 of its 65 quotes aren't on the page, and
+nothing tells the reader which.
 
 The scoring counts an answer right if it contains one of the people's answers, which is looser than DocVQA's own
 ANLS metric, so these numbers can't be compared with published DocVQA results.

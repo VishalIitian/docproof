@@ -174,6 +174,19 @@ def unsupported_numbers(claim: str, quotes: list[str], computed: Any = None) -> 
     return [token for token, n in _claim_tokens(claim).items() if not any(abs(n - a) < 0.005 for a in allowed)]
 
 
+def differing_numbers(quote: str, page_text: str) -> tuple[list[str], list[str]]:
+    """The numbers in the quote that the page text it matched doesn't have, and the page text's numbers that the
+    quote doesn't have, as written. A quote can match a page closely and still get a number wrong ("Rs. 26,000" for
+    "Rs. 25,000"), or the model can read a number right off a scan that OCR misread ("1944" where OCR has "1044")."""
+    on_page = numbers_in(page_text)
+    ours = [t for t, n in _claim_tokens(quote).items() if not any(abs(n - p) < 0.005 for p in on_page)]
+    if not ours:
+        return [], []
+    in_quote = numbers_in(quote)
+    theirs = [t for t, n in _claim_tokens(page_text).items() if not any(abs(n - q) < 0.005 for q in in_quote)]
+    return ours, theirs
+
+
 def _computed_numbers(value: Any) -> set[float]:
     if isinstance(value, bool) or value is None:
         return set()

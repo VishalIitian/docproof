@@ -59,7 +59,7 @@ flowchart LR
     P -->|search| H[hybrid search<br/>BM25 + embeddings, RRF]
     Q -->|chosen agreements, letters...| W2[read them whole<br/>if under 40k characters]
     H --> D[+ summaries; + a short document's<br/>pages when only its summary was found]
-    SQL --> A[answer<br/>claims, each with quotes]
+    SQL --> A[answer<br/>claims, each with quotes<br/>+ scanned pages as images]
     D --> A
     W2 --> A
     A --> V[verify each claim<br/>quote on the page?<br/>numbers in the quote?]
@@ -77,14 +77,22 @@ words in it. Code then checks every claim (`rag.Verifier`):
 | verified | every quote was found on its page (`quotes.QuoteFinder`, fuzzy ≥ 90) and every number in the claim is printed in its quotes |
 | computed | its figures are the ones code computed for this question (sums, counts, the largest payment) |
 | extracted | quoted from an invoice's or statement's summary, which is built from fields that were found on the page and checked |
-| weak | a quote is only roughly on the page (75–90) |
-| not proven | a quote isn't on the page, there's no quote, or the claim has a number its quotes don't |
+| weak | a quote is only roughly on the page (75–90), or the model read a number off a scan that the OCR text reads differently ("1944" where OCR has "1044"): a person checks the scan |
+| not proven | a quote isn't on the page, there's no quote, the claim has a number its quotes don't, or its quote misstates a number on a page with a text layer |
 | note | a caveat: what's missing, or that a document is waiting for review; notes may not carry numbers |
 
 A quote is found by aligning it with the page's words in reading order (`rapidfuzz` partial alignment over
 normalized text), then mapping the match back to the words, which gives one box per printed line. A year printed on
 the quoted page may appear in a claim without being in its quote ("the closing balance for April 2026"); every
 other number must be in the quote.
+
+**Scans and photos are read twice.** Their page text comes from OCR, which misreads old typewritten and faxed
+pages. So for a search question, up to 4 scanned pages go to the answer step as images next to their text
+(`rag.scanned_pages`), and the model quotes what the image shows. Code still looks for the quote among the OCR words.
+If a quote matches closely but one of its numbers isn't in the matched OCR text (`quotes.differing_numbers`), the
+claim is weak with "the page text (OCR) reads 1044 here, not 1944: check the scan". Neither reading is taken on
+trust: a person looks. On a page with a text layer the text is exact, so the same mismatch is a misquote and the
+claim isn't proven.
 
 ## Fields
 

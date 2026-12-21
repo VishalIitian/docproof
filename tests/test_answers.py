@@ -167,3 +167,68 @@ def test_a_year_may_come_from_the_quoted_page_but_nothing_else_may(tmp_path, sta
     answer = rag.ask("What was the closing balance?", store, llm, doc_ids=[doc.document_id])
     # 2026 is printed on that page (the period); 2031 isn't; a day of the month is no year and must be quoted
     assert [c.status for c in answer.claims] == ["verified", "unverified", "unverified"]
+
+
+SCAN_OVERVIEW = {"doc_type": "other", "title": "History of the Riverside Mill", "summary": "A short history.",
+                 "key_facts": []}
+
+
+@pytest.fixture
+def scan(tmp_path, photo, monkeypatch):
+    """A photo whose OCR misread a year: the page says 1944, OCR has 1044."""
+    from docproof import ocr
+    from docproof.models import BBox, Word
+
+    line = "The mill was founded in 1044 by J. Paserell of Leeds."
+    words = [Word(text=t, bbox=BBox(page=1, x0=50 + 60 * i, y0=100, x1=100 + 60 * i, y1=120))
+             for i, t in enumerate(line.split())]
+    monkeypatch.setattr(ocr, "read_words", lambda page: words)
+    store = Store(tmp_path / "data")
+    doc = service.process(photo, store, fake_llm(overview=SCAN_OVERVIEW))
+    assert store.load_pages(doc.document_id)[0].words_source == "ocr"
+    return store, doc.document_id
+
+
+def test_a_scan_is_shown_to_the_model_and_a_number_ocr_reads_differently_is_checked(scan):
+    from docproof.providers import ImagePart
+
+    store, doc_id = scan
+    llm = fake_llm(answer=claims(
+        # read off the image: OCR has 1044, so a person checks it
+        ("The mill was founded in 1944.", "S2", "The mill was founded in 1944"),
+        # OCR misread the name, but closely enough: no numbers disagree
+        ("It was founded by J. Pascrell.", "S2", "founded in 1044 by J. Pascrell of Leeds"),
+        # in neither the quote nor the page
+        ("The mill was founded in 1950.", "S2", "The mill was founded in 1944")))
+    answer = rag.ask("When was the mill founded?", store, llm, doc_ids=[doc_id])
+
+    parts = llm.calls[-1][1]
+    images = [p for p in parts if isinstance(p, ImagePart)]
+    assert len(images) == 1 and "(History of the Riverside Mill, page 1 of 1)" in parts
+    year, name, wrong = answer.claims
+    assert year.status == "weak" and year.problems == [
+        "S2: the page text (OCR) reads 1044 here, not 1944: check the scan"]
+    assert name.status == "verified"
+    assert wrong.status == "unverified" and wrong.problems[0] == "1950 is not in its quotes"
+    assert not answer.verified
+
+
+def test_pages_with_a_text_layer_go_as_text_only_and_a_misquoted_number_is_not_proof(agreement):
+    from docproof.providers import ImagePart
+
+    store, doc_id = agreement
+    llm = fake_llm(answer=claims(
+        ("The monthly rent is Rs. 26,000.", "S2", "The monthly rent is Rs. 26,000 payable on or before"),
+        ("Rent is paid monthly.", "S2", "The monthly rent is Rs. 26,000 payable on or before")))
+    answer = rag.ask("What is the rent?", store, llm, doc_ids=[doc_id])
+    assert not any(isinstance(p, ImagePart) for p in llm.calls[-1][1])
+    rent, monthly = answer.claims
+    # the text layer is exact: a different number there is a misquote, not a misread
+    assert rent.status == "unverified" and "S2: the page reads 25,000 here, not 26,000" in rent.problems
+    assert monthly.status == "weak"
+
+
+def test_at_most_a_few_scanned_pages_are_shown(scan):
+    store, doc_id = scan
+    assert len(rag.scanned_pages(store, [], [doc_id])) == 1
+    assert rag.scanned_pages(store, [], [doc_id], limit=0) == []
