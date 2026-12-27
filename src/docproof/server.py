@@ -30,7 +30,7 @@ from . import export as exporting
 from . import fields as custom
 from .models import DocType, ExtractionResult
 from .providers import LLM, ModelError, get_llm
-from .store import Store
+from .store import Store, open_store
 
 
 class AskRequest(BaseModel):
@@ -56,7 +56,7 @@ class CorrectionRequest(BaseModel):
 
 
 def create_app(store: Store | None = None, llm_factory: Callable[[], LLM] | None = None) -> FastAPI:
-    store = store or Store()
+    store = store or open_store()
     make_llm = llm_factory or get_llm
     app = FastAPI(title="docproof", description="Answers and data from any document, each proven on the page")
 

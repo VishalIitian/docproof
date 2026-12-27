@@ -389,3 +389,12 @@ class Store:
 
 def to_json(obj: Any) -> str:
     return json.dumps(obj, ensure_ascii=False, indent=2, default=str)
+
+
+def open_store(data_dir: str | Path | None = None) -> Store:
+    """The store the settings ask for: SQLite, or with its search index in PostgreSQL (DOCPROOF_PG_URL)."""
+    if os.environ.get("DOCPROOF_PG_URL"):
+        from .pgstore import PgStore
+
+        return PgStore(data_dir)
+    return Store(data_dir)

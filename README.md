@@ -96,7 +96,7 @@ a pile of documents into rows you can export.
 | Custom fields | your fields or a template (rent agreement, offer letter, insurance policy, loan agreement) → one value per field, each with its quote, verified or flagged | `fields.py` |
 | Duplicates | the same invoice arriving again as a different file goes to review | `duplicates.py` |
 | Corrections | a person fixes an invoice or statement value: re-checked, found on the page, recorded, approved again; approved invoices become eval labels | `corrections.py` |
-| Storage | SQLite: documents, invoices, statements, field values, page images, a full-text index and embeddings | `store.py` |
+| Storage | SQLite: documents, invoices, statements, field values, page images, a full-text index and embeddings. Optionally the search index in PostgreSQL with pgvector | `store.py`, `pgstore.py` |
 | Export | Excel and CSV (invoices, line items, statements, transactions, field tables), Tally XML | `export.py`, `fields.py` |
 | Web + API | FastAPI with an optional API key; one page to upload, ask, extract fields, review and export | `server.py`, `static/` |
 | MCP server | `extract_document`, `ask_documents`, `extract_fields`, `list_field_templates`, `search_documents`, `list_documents`, `review_queue` | `mcp_server.py` |
@@ -142,7 +142,7 @@ uv run docproof correct <document-id> total=1575 seller_gstin=27AAPFU0939F1ZV --
 uv run docproof approve <document-id>                # or --reject
 uv run docproof export --format xlsx --out invoices.xlsx   # or csv, csv-items, xlsx-statements, csv-transactions, tally
 uv run docproof serve                                # http://127.0.0.1:8000
-uv run pytest -q                                     # 136 tests, no network or key needed
+uv run pytest -q                                     # 146 tests (6 need PostgreSQL), no key needed
 ```
 
 ### How an answer is proven
@@ -202,6 +202,15 @@ claude mcp add docproof -e FASTROUTER_API_KEY=$FASTROUTER_API_KEY \
 Then ask Claude things like "read ~/Downloads/lease.pdf and tell me the lock-in period and the notice period".
 `ask_documents` returns each claim with its status, so Claude can tell you what was proven.
 
+### Search index in PostgreSQL
+
+SQLite compares a question with every chunk, which is exact but slows down as documents are added. With
+`DOCPROOF_PG_URL` set, the chunks go to PostgreSQL instead, with a pgvector HNSW index. On 20,000 made-up vectors
+(GitHub's runner, 1,536 dimensions, top 10) the median search took 1.8 ms against 160 ms, and found the same
+neighbours; made-up vectors are easier than real text, so expect it to miss a few there
+([pgvector_bench.py](evals/pgvector_bench.py)). The whole test suite runs on both in CI. Chunks already in SQLite are
+not copied over: read the documents again.
+
 ### Settings
 
 | Variable | Default | |
@@ -210,6 +219,7 @@ Then ask Claude things like "read ~/Downloads/lease.pdf and tell me the lock-in 
 | `DOCPROOF_PROVIDER` | `fastrouter` if its key is set, else `anthropic` | |
 | `DOCPROOF_EMBEDDING_MODEL` | `openai/text-embedding-3-small` | FastRouter only |
 | `DOCPROOF_DATA_DIR` | `~/.docproof` | the database and page images |
+| `DOCPROOF_PG_URL` | unset | `postgresql://…`: keep the search index in PostgreSQL with pgvector (`uv sync --extra postgres`) |
 | `DOCPROOF_API_KEY` | unset | when set, every `/api` call needs `Authorization: Bearer <key>` |
 | `DOCPROOF_MAX_FILE_MB` / `DOCPROOF_MAX_PAGES` | 20 / 10 | |
 
@@ -231,6 +241,7 @@ src/docproof/
   guardrails.py    input limits, injection scan, sanity checks, PII masking, review reasons
   pipeline.py      runs the stages in order
   store.py         SQLite: documents, invoices, statements, field values, chunks, full-text and vector search
+  pgstore.py       the same search index in PostgreSQL: pgvector HNSW and full text (optional)
   rag.py           query planning, totals in code, hybrid retrieval, answers in checked claims
   fields.py        custom fields and templates, verified values, field tables
   service.py       read + store + index, with de-duplication

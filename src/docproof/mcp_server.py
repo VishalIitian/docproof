@@ -16,7 +16,7 @@ from mcp.server.mcpserver import MCPServer
 from . import fields, guardrails, ingest, rag, service
 from .models import DOC_TYPES
 from .providers import LLM, get_llm
-from .store import Store
+from .store import Store, open_store
 
 INSTRUCTIONS = """Tools for documents (PDFs, scans, photos): invoices, bank statements, agreements, letters, policies. \
 extract_document reads a file and stores it; ask_documents answers a question across stored documents (or chosen \
@@ -32,7 +32,7 @@ def build_server(store: Store | None = None, llm: LLM | None = None) -> MCPServe
 
     def _store() -> Store:
         if state["store"] is None:
-            state["store"] = Store()
+            state["store"] = open_store()
         return state["store"]
 
     def _llm() -> LLM:

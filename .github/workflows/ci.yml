@@ -8,10 +8,24 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env: { POSTGRES_PASSWORD: ci }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 3s --health-retries 20
+    env:
+      DOCPROOF_TEST_PG_URL: postgresql://postgres:ci@localhost/postgres
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr  # for the OCR tests
       - uses: astral-sh/setup-uv@v5
-      - run: uv sync --locked
+      - run: uv sync --locked --extra postgres
       - run: uv run ruff check .
       - run: uv run pytest -q
+      - name: The same tests with the search index in PostgreSQL
+        run: DOCPROOF_TEST_STORE=postgres uv run pytest -q
+      - name: Speed and recall against exact search
+        run: |
+          psql "$DOCPROOF_TEST_PG_URL" -c "CREATE DATABASE bench"
+          uv run python evals/pgvector_bench.py --url "${DOCPROOF_TEST_PG_URL%/*}/bench" --chunks 20000
