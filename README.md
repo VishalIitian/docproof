@@ -142,7 +142,7 @@ uv run docproof correct <document-id> total=1575 seller_gstin=27AAPFU0939F1ZV --
 uv run docproof approve <document-id>                # or --reject
 uv run docproof export --format xlsx --out invoices.xlsx   # or csv, csv-items, xlsx-statements, csv-transactions, tally
 uv run docproof serve                                # http://127.0.0.1:8000
-uv run pytest -q                                     # 136 tests, no network or key needed
+uv run pytest -q                                     # 146 tests (6 need PostgreSQL), no key needed
 ```
 
 ### How an answer is proven
@@ -201,6 +201,15 @@ claude mcp add docproof -e FASTROUTER_API_KEY=$FASTROUTER_API_KEY \
 
 Then ask Claude things like "read ~/Downloads/lease.pdf and tell me the lock-in period and the notice period".
 `ask_documents` returns each claim with its status, so Claude can tell you what was proven.
+
+### Search index in PostgreSQL
+
+SQLite compares a question with every chunk, which is exact but slows down as documents are added. With
+`DOCPROOF_PG_URL` set, the chunks go to PostgreSQL instead, with a pgvector HNSW index. On 20,000 made-up vectors
+(GitHub's runner, 1,536 dimensions, top 10) the median search took 1.8 ms against 160 ms, and found the same
+neighbours; made-up vectors are easier than real text, so expect it to miss a few there
+([pgvector_bench.py](evals/pgvector_bench.py)). The whole test suite runs on both in CI. Chunks already in SQLite are
+not copied over: read the documents again.
 
 ### Settings
 
