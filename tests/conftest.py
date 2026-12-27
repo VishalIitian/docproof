@@ -1,7 +1,29 @@
+import os
 from pathlib import Path
 
 import pytest
 from PIL import Image
+
+if os.environ.get("DOCPROOF_TEST_STORE") == "postgres":
+    # Run every test with the search index in PostgreSQL. This file loads before the test files do
+    # `from docproof.store import Store`, so they all get this one.
+    import docproof.store
+    from docproof.pgstore import PgStore  # FakeLLM embeds in 64 dimensions
+
+    _open: list[PgStore] = []
+
+    def _fresh_store(data_dir):
+        """One database for all tests: emptied when a test starts on a new data directory, kept when it reopens one."""
+        reopened = bool(_open) and _open[-1].dir == Path(data_dir or os.environ["DOCPROOF_DATA_DIR"])
+        while _open:
+            _open.pop().pg.close()
+        store = PgStore(data_dir, os.environ["DOCPROOF_TEST_PG_URL"], dim=64)
+        if not reopened:
+            store.pg.execute("TRUNCATE chunks RESTART IDENTITY")
+        _open.append(store)
+        return store
+
+    docproof.store.Store = _fresh_store
 
 
 def make_pdf(lines: list[tuple[float, float, str]]) -> bytes:

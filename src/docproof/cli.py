@@ -11,7 +11,7 @@ from . import export as exporting
 from . import fields as custom
 from .models import DOC_TYPES
 from .providers import ModelError, get_llm
-from .store import Store, to_json
+from .store import open_store, to_json
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -111,7 +111,7 @@ def _run(args: argparse.Namespace) -> int:
         if args.no_store:
             result = pipeline.extract(args.file, model=args.model, doc_type=args.doc_type)
         else:
-            result = service.process(args.file, Store(), get_llm(args.model), doc_type=args.doc_type)
+            result = service.process(args.file, open_store(), get_llm(args.model), doc_type=args.doc_type)
         text = result.model_dump_json(indent=2)
         if args.out:
             args.out.write_text(text)
@@ -120,7 +120,7 @@ def _run(args: argparse.Namespace) -> int:
         if result.needs_review:
             print("needs review:\n  " + "\n  ".join(result.review_reasons), file=sys.stderr)
     elif args.command == "ask":
-        answer = rag.ask(args.question, Store(), get_llm(), doc_ids=args.doc_ids, drop_unverified=args.strict)
+        answer = rag.ask(args.question, open_store(), get_llm(), doc_ids=args.doc_ids, drop_unverified=args.strict)
         if args.json:
             print(answer.model_dump_json(indent=2))
         else:
@@ -128,11 +128,11 @@ def _run(args: argparse.Namespace) -> int:
     elif args.command == "fields":
         _fields(args)
     elif args.command == "list":
-        print(to_json(Store().list_documents(doc_type=args.doc_type)))
+        print(to_json(open_store().list_documents(doc_type=args.doc_type)))
     elif args.command == "review":
-        print(to_json(Store().list_documents(needs_review=True)))
+        print(to_json(open_store().list_documents(needs_review=True)))
     elif args.command == "correct":
-        store = Store()
+        store = open_store()
         try:
             llm = get_llm()
         except Exception:  # no key: the correction still works, its chunks just get no embeddings
@@ -146,11 +146,11 @@ def _run(args: argparse.Namespace) -> int:
                        "review_reasons": result.review_reasons,
                        "history": [{k: c[k] for k in ("path", "old_value", "new_value", "note")} for c in changed]}))
     elif args.command == "approve":
-        if not Store().set_review(args.document_id, "rejected" if args.reject else "approved"):
+        if not open_store().set_review(args.document_id, "rejected" if args.reject else "approved"):
             raise ValueError(f"no document {args.document_id}")
         print("rejected" if args.reject else "approved", args.document_id)
     elif args.command == "corrections":
-        store = Store()
+        store = open_store()
         print(to_json(corrections.summary(store)))
         if args.export_labels:
             written, skipped = corrections.export_labels(store, args.export_labels)
@@ -158,7 +158,7 @@ def _run(args: argparse.Namespace) -> int:
             for reason in skipped:
                 print(f"  skipped {reason}", file=sys.stderr)
     elif args.command == "export":
-        out = exporting.export(Store(), args.format, args.date_from, args.date_to, args.include_pending,
+        out = exporting.export(open_store(), args.format, args.date_from, args.date_to, args.include_pending,
                                exporting.TallyLedgers.from_pairs(args.ledger), args.company)
         args.out.write_bytes(out.data)
         what = "suppliers" if args.format == "tally-ledgers" else "invoices"
@@ -207,7 +207,7 @@ def _print_answer(answer: rag.Answer, strict: bool) -> None:
 
 
 def _fields(args: argparse.Namespace) -> None:
-    store = Store()
+    store = open_store()
     if args.fields_command == "templates":
         for name, fs in custom.TEMPLATES.items():
             print(f"{name}: {fs.description}\n  " + "\n  ".join(f"{f.name} ({f.type}): {f.description}"

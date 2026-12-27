@@ -36,8 +36,7 @@ def test_fixing_a_misread_total(store, tmp_path):
     assert store.query_invoices()[0]["total"] == 1575.0  # the rows that answers and exports use
     summary = next(c for c in store.summary_chunks([wrong.document_id]))
     assert "1575.0" in summary.text and "1875" not in summary.text
-    page_chunks = store.db.execute("SELECT COUNT(*) FROM chunks WHERE kind = 'page'").fetchone()[0]
-    assert page_chunks > 0  # the page text was re-indexed, not lost
+    assert "page" in [c.kind for c in store.document_chunks([wrong.document_id])]  # re-indexed, not lost
 
 
 def test_values_are_checked(store, tmp_path):
@@ -82,7 +81,7 @@ def test_documents_stored_before_words_were_kept(store, tmp_path):
         f.unlink()
     fixed = corrections.correct(store, doc, {"total": "1575"})
     assert "total" not in fixed.citations and fixed.confidence["total"] == "high"  # verified by a person
-    kinds = [r[0] for r in store.db.execute("SELECT kind FROM chunks WHERE doc_id = ?", (doc,))]
+    kinds = [c.kind for c in store.document_chunks([doc])]
     assert kinds.count("summary") == 1 and "page" in kinds  # summary rebuilt, old page chunks kept
 
 
